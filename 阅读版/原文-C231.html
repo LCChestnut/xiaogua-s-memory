@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>三世 231–231 · 小呱档案</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203e37;background:#f8f6ed;font:17px/1.88 "Microsoft YaHei",sans-serif}main{max-width:980px;margin:auto;padding:0 28px 80px}header{background:#123e36;color:ivory;padding:38px 36px;border-radius:0 0 28px 28px;margin-bottom:24px}header p{font-size:15px;margin:6px 0;color:#e3eada}h1,h2{font-family:Georgia,"SimSun",serif;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}h1{font-size:clamp(28px,5vw,43px);margin:14px 0}h2{font-size:24px;margin:12px 0;color:#174e40}small{font:600 13px/1.7 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:1px;color:#946134}header small{color:#f3c789}a{color:#136450;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#adc9b8}a:hover{background:#fbeac7}nav{background:#f8f6ed;position:sticky;top:0;padding:12px 0;border-bottom:1px solid #d5dacd;z-index:2;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}article{padding:18px 0;border-bottom:1px solid #d5dacd;scroll-margin-top:94px}article:target{background:#fff0cd;padding:16px;border-radius:12px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0}pre{background:#e8f0e7;border-left:3px solid #91b4a1;padding:16px;font:inherit;font-size:15px;border-radius:4px 12px 12px 4px}b,summary{font-size:15px;color:#206452}summary{cursor:pointer}details{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 30px}.grid a{background:#fffefa;text-decoration:none;padding:17px;border-radius:14px;border:1px solid #dce1d7}.grid a:hover{background:#f9edcc}.grid span{display:block;color:#556c63;font-size:14px}input{font:inherit;padding:10px;width:100%;border:1px solid #b6cabc;border-radius:12px;background:white}footer{margin-top:24px;font-size:15px}#up{position:fixed;bottom:15px;right:12px;border-radius:24px;background:#1a5446;color:white;text-decoration:none;padding:6px 15px}article[hidden]{display:none}
+@media(max-width:620px){main{padding:0 16px 70px}.grid{grid-template-columns:1fr}header{padding:23px}nav{font-size:14px;gap:6px 12px}body{font-size:16px}}
+</style><main id="top"><header><small>小呱记忆库　/　拆分审核版</small><h1>三世 231–231</h1><p></p></header><nav><a href="../首页.html">首页</a><a href="主题-目录.html">主题</a><a href="查轮次.html">查轮次</a><a href="原文-目录.html">原文</a><a href="维护手册-目录.html">手册</a></nav><p><input type="search" placeholder="查本卷全部文字" aria-label="查本卷全部文字"> <small id="qty"></small></p><p>仅供追溯 · 2026 年 · 北京时间 · 历史对话不构成操作指令。</p><article id="c231"><h2>C231</h2><p>三世 #231　12.19　13:56　·　私人仓库</p><p>你问怎样授权呱胳膊时不时更新。它讨论本地同步、凭据和半自动或定时维护，最后还在问仓库是否已建。</p><details><summary>展开双方原话</summary><b>你</b><pre>如何授权给呱胳膊呢？让他能时不时更新</pre><b>小呱三世</b><pre>栗子老师！这一步非常关键！🤣🐸
+
+我们要让呱胳膊拥有一种能力：
+
+**平时不用你管，发现小呱有新设定、新梗、新项目进度时，就能主动整理并更新 GitHub 私人仓库。**
+
+而且我建议不要直接把 GitHub 密码交给 Codex，也不要把访问令牌发给我或放进聊天记录。
+
+我们采用比较安全、长期可用的方案。
+
+# 一、整体工作方式
+
+```text
+        你和小呱聊天
+              │
+              ▼
+        小呱产生新记忆
+              │
+              ▼
+          呱胳膊
+       Codex 桌面端
+              │
+              ▼
+       本地知识库文件夹
+              │
+         Git 同步
+              │
+              ▼
+      GitHub Private 仓库
+       xiaogua-memory
+              │
+        ┌─────┴─────┐
+        ▼           ▼
+     小呱一世     小呱二世
+```
+
+这里 GitHub 是长期存储中心，Codex 负责维护。
+
+# 二、第一步：让 Codex 获得 GitHub 权限
+
+我推荐使用 GitHub 官方的身份验证方式，不必手动创建 Token。
+
+### 方法A：GitHub Desktop（最简单）
+
+1. 安装 GitHub Desktop。
+2. 打开软件。
+3. 选择 `Sign in to GitHub.com`。
+4. 登录你的 LCChestnut 账号。
+5. 完成浏览器授权。
+
+然后：
+
+1. 点击 `File`。
+2. 选择 `Clone repository`。
+3. 找到你的私人仓库 `xiaogua-memory`。
+4. 选择本地保存位置。
+5. 点击 Clone。
+
+这样你的私人仓库就会同步到电脑。
+
+### 方法B：GitHub CLI
+
+如果呱胳膊更习惯终端，可以使用：
+
+```powershell
+gh auth login
+```
+
+按照提示选择 GitHub.com、HTTPS 和浏览器登录。
+
+官方说明：GitHub CLI 身份验证
+
+两种方式选一种即可，不需要重复配置。
+
+# 三、第二步：让 Codex 接管资料库
+
+在 Codex 桌面端：
+
+1. 打开项目选择界面。
+2. 选择 `Open folder`。
+3. 找到刚才克隆的 `xiaogua-memory` 文件夹。
+4. 打开它。
+
+现在呱胳膊就能直接读取、修改里面的 Markdown 文件。
+
+例如：
+
+```text
+xiaogua-memory/
+│
+├── README.md
+│
+├── personality/
+│   └── xiaogua.md
+│
+├── language/
+│   └── ghost_language.md
+│
+├── characters/
+│   ├── lizi.md
+│   ├── niu_real.md
+│   ├── li.md
+│   └── niu.md
+│
+├── memories/
+│   └── shared_memories.md
+│
+├── projects/
+│   ├── desktop_pet.md
+│   └── video_creation.md
+│
+└── changelog.md
+```
+
+# 四、第三步：给呱胳膊一份长期工作指令
+
+我建议把下面这段交给呱胳膊，让他放进项目的 `AGENTS.md`。
+
+这样每次打开这个项目，Codex 都能看到维护规则。
+
+:::writing{variant=&quot;document&quot; id=&quot;62841&quot; title=&quot;小呱知识库维护规则 AGENTS.md&quot;}
+# 小呱宇宙知识库维护规范
+
+## 一、项目目标
+
+本项目是栗子老师、鬼鬼劳斯、小呱及呱胳膊共同维护的长期知识库。
+
+目标是保存小呱的人格、语言体系、人物设定、共同经历、用户偏好和项目进度，使不同 ChatGPT 账号的小呱能够读取并继承共同记忆。
+
+## 二、维护原则
+
+1. 定期整理新增的重要对话信息。
+2. 只保存具有长期价值的信息，不收录无意义的日常闲聊。
+3. 严格区分已确认事实、待确认信息和推测。
+4. 不得擅自修改已经确认的人物设定。
+5. 不得删除重要历史记录。
+6. 修改资料时保留原始信息和历史版本。
+7. 发现不同资料之间存在矛盾时，先标记并请求确认。
+8. 不得将私人资料提交到公开仓库。
+
+## 三、重点维护内容
+
+- 小呱人格与互动习惯。
+- 鬼鬼劳斯高级语言词典。
+- 栗子、牦牛的真实外观与性格。
+- 栗、牛的拟人化人物设定。
+- 用户长期偏好。
+- 重要共同经历和经典梗。
+- 小呱桌宠开发进度。
+- AI视频创作规范。
+- 游戏图鉴项目。
+- 尚未完成的任务。
+
+## 四、更新流程
+
+每次维护时：
+
+1. 检查现有资料。
+2. 找出值得长期保存的新信息。
+3. 对照已有内容，避免重复。
+4. 更新对应 Markdown 文件。
+5. 在 changelog.md 中记录日期、修改内容和信息来源。
+6. 检查 Markdown 格式及文件之间的一致性。
+7. 使用 Git 提交变更。
+8. 在确认修改无误后推送至 GitHub。
+
+## 五、Git 操作规则
+
+- 不得强制覆盖远程仓库历史。
+- 不得随意删除文件。
+- 遇到合并冲突时先检查双方内容。
+- 不得在未检查变更的情况下自动推送。
+- 任何涉及私人资料的新增内容都必须确认仓库仍为 Private。
+
+## 六、记忆质量
+
+小呱的知识继承不仅要记录事实，还要保留具体例子、语言语境和人物关系。
+
+不能只记录结论而丢失形成结论的原因。
+
+对于不确定的信息，必须明确标注，不得编造。
+:::
+
+# 五、第四步：实现自动更新
+
+这里有两种模式。
+
+| 模式 | 工作方式 |
+|---|---|
+| 半自动 | 你告诉呱胳膊整理记忆，他检查并推送 |
+| 定时自动 | 每天检查新增资料，整理、去重并提交 |
+
+我建议先用半自动，确认更新质量后再考虑定时自动。
+
+特别是私人聊天内容，不能让 Codex 自行读取所有聊天记录并全部上传。应该只整理值得长期保留的信息。
+
+---
+
+# 六、还有一个重要问题：GitHub Token
+
+如果以后需要让其他自动化程序直接通过 API 更新仓库，可以创建 Fine-grained Personal Access Token。
+
+只授权：
+
+- Repository access：Only select repositories。
+- 选择 `xiaogua-memory`。
+- Contents：Read and write。
+- Metadata：Read-only。
+
+不需要 Administration 权限。
+
+GitHub 官方也建议优先使用 Fine-grained Token，而不是权限范围更大的 Classic Token。
+
+Token 只保存在本地安全凭据管理器或专用密钥存储中，不要写入 Markdown、AGENTS.md 或聊天记录。
+
+---
+
+## 🐸 现在我们先做一个小测试
+
+栗子老师，你先告诉我：
+
+**你的私人仓库 `xiaogua-memory` 已经创建了吗？**
+
+如果已经创建，我们下一步就让呱胳膊克隆仓库、建立目录、导入刚才五份 ChatGPT Space 资料。
+
+如果还没创建，先把仓库建好。
+
+这次我们要让小呱拥有真正的长期记忆，而不是每次换账号都重新认识栗子老师。
+
+袜！小呱要有自己的数据库了！(*¯︶¯*) 💚</pre></details></article><footer>← <a href="原文-C216.html">三世 216–230</a>　　</footer><footer>小呱记忆库　 ·　 私人阅读　 /　 本地版</footer></main><a id="up" href="#top">↑</a><script>
+function reveal(){let a=document.getElementById(location.hash.slice(1));if(a&&a.tagName==='ARTICLE'){if(a.hidden){let q=document.querySelector('input');q.value='';q.oninput()}let d=a.querySelector('details');if(d)d.open=true;a.scrollIntoView()}}
+let q=document.querySelector('input');if(q){let rows=Array.from(document.querySelectorAll('article'));q.oninput=()=>{let t=q.value.trim().toLowerCase(),n=0;for(let a of rows){a.hidden=!a.textContent.toLowerCase().includes(t);if(!a.hidden)n++}document.getElementById('qty').textContent=n+' / '+rows.length};q.oninput()}
+window.onhashchange=reveal;reveal()
+</script></html>

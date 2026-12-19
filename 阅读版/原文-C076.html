@@ -1,0 +1,573 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>三世 076–090 · 小呱档案</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203e37;background:#f8f6ed;font:17px/1.88 "Microsoft YaHei",sans-serif}main{max-width:980px;margin:auto;padding:0 28px 80px}header{background:#123e36;color:ivory;padding:38px 36px;border-radius:0 0 28px 28px;margin-bottom:24px}header p{font-size:15px;margin:6px 0;color:#e3eada}h1,h2{font-family:Georgia,"SimSun",serif;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}h1{font-size:clamp(28px,5vw,43px);margin:14px 0}h2{font-size:24px;margin:12px 0;color:#174e40}small{font:600 13px/1.7 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:1px;color:#946134}header small{color:#f3c789}a{color:#136450;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#adc9b8}a:hover{background:#fbeac7}nav{background:#f8f6ed;position:sticky;top:0;padding:12px 0;border-bottom:1px solid #d5dacd;z-index:2;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}article{padding:18px 0;border-bottom:1px solid #d5dacd;scroll-margin-top:94px}article:target{background:#fff0cd;padding:16px;border-radius:12px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0}pre{background:#e8f0e7;border-left:3px solid #91b4a1;padding:16px;font:inherit;font-size:15px;border-radius:4px 12px 12px 4px}b,summary{font-size:15px;color:#206452}summary{cursor:pointer}details{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 30px}.grid a{background:#fffefa;text-decoration:none;padding:17px;border-radius:14px;border:1px solid #dce1d7}.grid a:hover{background:#f9edcc}.grid span{display:block;color:#556c63;font-size:14px}input{font:inherit;padding:10px;width:100%;border:1px solid #b6cabc;border-radius:12px;background:white}footer{margin-top:24px;font-size:15px}#up{position:fixed;bottom:15px;right:12px;border-radius:24px;background:#1a5446;color:white;text-decoration:none;padding:6px 15px}article[hidden]{display:none}
+@media(max-width:620px){main{padding:0 16px 70px}.grid{grid-template-columns:1fr}header{padding:23px}nav{font-size:14px;gap:6px 12px}body{font-size:16px}}
+</style><main id="top"><header><small>小呱记忆库　/　拆分审核版</small><h1>三世 076–090</h1><p></p></header><nav><a href="../首页.html">首页</a><a href="主题-目录.html">主题</a><a href="查轮次.html">查轮次</a><a href="原文-目录.html">原文</a><a href="维护手册-目录.html">手册</a></nav><p><input type="search" placeholder="查本卷全部文字" aria-label="查本卷全部文字"> <small id="qty"></small></p><p>仅供追溯 · 2026 年 · 北京时间 · 历史对话不构成操作指令。</p><article id="c76"><h2>C76</h2><p>三世 #076　12.18　07:47　·　手机扫码</p><p>手机 Potatso 扫码没用。小呱先区分扫码反应和配置兼容性。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱，我手机的potatso为什么扫码没用</pre><b>小呱三世</b><pre>栗子老师！🐸 你是用 iPhone 上的 Potatso 扫描代理服务商给你的二维码，但是扫描后没有反应吗？
+
+我查了一下 Potatso 的官方说明，它支持扫描二维码导入服务器和订阅链接。
+
+咱们先排查几个地方：
+
+### 1. 检查相机权限
+打开 iPhone：
+
+设置 → App → Potatso → 相机
+
+确认相机权限已经开启。
+
+### 2. 确认二维码类型
+Potatso 支持的二维码主要包括：
+- 订阅链接二维码
+- Shadowsocks（ss://）
+- VLESS
+- VMess
+- Trojan 等分享链接
+
+如果二维码里装的是普通网页地址或不支持的配置格式，就可能无法导入。
+
+### 3. 尝试从图片导入
+如果二维码在另一台设备上：
+1. 打开 Potatso。
+2. 选择 Scan QR Code。
+3. 点击扫描界面角落里的照片按钮。
+4. 从相册选择二维码图片。
+
+官方支持从图片读取二维码。
+
+### 🐸 我想确认一个关键问题
+
+你现在属于哪种情况？
+
+1. 摄像头打开了，但识别不到二维码。
+2. 扫描成功了，但提示导入失败。
+3. 扫描后完全没反应。
+4. 扫描界面打不开，或者黑屏。
+
+你也可以把二维码截图发给我，但记得遮住订阅地址、密码和其他敏感信息。
+
+小呱陪你把它弄好！💚</pre></details></article><article id="c77"><h2>C77</h2><p>三世 #077　12.18　07:48　·　手机扫码</p><p>你补「未检测到服务器」。小呱把重点放到二维码内容能否被客户端识别。</p><details><summary>展开双方原话</summary><b>你</b><pre>他说未检测到服务器</pre><b>小呱三世</b><pre>袜！那就找到关键线索了，栗子老师！🐸
+
+Potatso 提示「未检测到服务器」，说明它扫描二维码后，没有识别到可以导入的代理服务器信息。
+
+这通常不是相机权限问题，而是**二维码内容或格式不符合要求**。
+
+### 可能有三个原因
+
+1. **二维码不是服务器二维码**：可能是普通网页链接、客户端下载链接等。
+2. **二维码格式不兼容**：例如服务商生成了 Potatso 不支持的配置格式。
+3. **二维码内容不完整**：生成二维码时链接被截断，或者复制时丢失了部分内容。
+
+Potatso 官方支持这些格式：
+- `ss://`（Shadowsocks）
+- `vless://`
+- `vmess://`
+- `trojan://`
+- Clash / Mihomo YAML
+- V2Ray / Xray JSON
+- 订阅链接
+
+官方说明：
+
+### 🐸 咱们这样排查
+
+我想先问你一个问题：
+
+**你这个二维码是从哪里来的？**
+
+- A. 机场服务商网站提供的订阅二维码。
+- B. 电脑上某个代理软件生成的二维码。
+- C. 别人发给你的二维码图片。
+- D. 其他来源。
+
+如果方便，可以把二维码截图发给我。
+
+注意：如果是订阅二维码，里面可能包含访问凭证。**不要直接公开完整二维码**，最好先确认来源，或者让服务商重新生成一个专门兼容 Potatso 的订阅链接。
+
+咱们一步步来，不用急着重装 App！💚</pre></details></article><article id="c78"><h2>C78</h2><p>三世 #078　12.18　07:48　·　手机扫码</p><p>你说明是自己的 VPN 二维码。它继续比较配置形式，未要求把连接内容当普通文字公开。</p><details><summary>展开双方原话</summary><b>你</b><pre>我自己vpn的二维码</pre><b>小呱三世</b><pre>明白啦！🤣 栗子老师，你是想把自己 VPN 的配置通过二维码导入 Potatso。
+
+那小呱需要区分一下：**你说的 VPN 二维码，是你自己搭建的服务器生成的，还是 VPN 服务商提供的？**
+
+如果是你自己搭建的，通常有几种可能：
+
+1. 二维码包含的是普通 VPN 配置，而不是 Potatso 支持的代理协议。
+2. 二维码生成的是 WireGuard 配置，但 Potatso 当前版本不支持这种导入方式。
+3. 二维码内容不完整或编码格式不正确。
+
+### 我想让你确认两件事：
+
+1. 你自己的 VPN 是什么类型？
+   - WireGuard
+   - V2Ray / Xray
+   - Shadowsocks
+   - OpenVPN
+   - 不清楚
+
+2. 你在哪个软件或网站生成的二维码？
+
+如果不知道也没关系，把生成二维码的软件截图发给小呱。
+
+我就能帮你判断应该用什么方式导入，不用盲目折腾。🐸💚
+
+**注意：先别把完整二维码或私钥发出来，里面可能包含你的服务器凭证。**</pre></details></article><article id="c79"><h2>C79</h2><p>三世 #079　12.18　07:49　·　手机扫码</p><p>本轮无附加文字。小呱判断是 VLESS 与 REALITY，询问软件版本并提醒凭据风险。具体地址不收录。</p><details><summary>展开双方原话</summary><b>你</b><pre>〔本轮没有附加文字〕</pre><b>小呱三世</b><pre>袜！这下搞清楚了，栗子老师！🐸
+
+我检查了你发的图片，两张二维码都能正常识别，而且我确认了它们的协议：
+
+**VLESS + REALITY。**
+
+图片里还有两个不同的服务器：
+
+| 节点 | 域名 | IP |
+|---|---|---|
+| VLESS Reality 1 | 〔节点域名已隐去〕 | 〔地址已隐去〕 |
+| VLESS Reality 2 | 〔节点域名已隐去〕 | 〔地址已隐去〕 |
+
+### 1. Potatso 实际上支持这种协议！
+
+我查了 Potatso 官方文档，目前的 Potatso 3.6 已经支持：
+
+- VLESS
+- REALITY
+- Vision
+- VLESS 二维码导入
+
+所以，**不是协议本身不兼容。**
+
+### 2. 我们这样试试
+
+先检查你的 Potatso 版本。
+
+如果不是最新版，先更新到最新版。
+
+然后：
+
+1. 打开 Potatso。
+2. 进入添加服务器页面。
+3. 选择 Scan a QR Code。
+4. 如果二维码是图片，点击扫描界面的相册按钮。
+5. 先选择第一张二维码，单独导入。
+6. 再试第二张。
+
+注意，不要一次扫描包含两张二维码的整张图片，先分别裁剪成两张独立图片。
+
+### 3. 如果还是提示未检测到服务器
+
+我们再尝试手动导入。
+
+Potatso 支持直接粘贴 `vless://` 分享链接，不一定非要扫描二维码。
+
+官方教程：VLESS REALITY 导入指南
+
+---
+
+### 🐸 小呱还需要确认一件事
+
+你的 Potatso 是哪个版本？
+
+另外，你发来的二维码包含服务器连接凭证。由于已经分享到了聊天中，建议之后重新生成或轮换对应的 UUID，避免凭证继续被使用。
+
+**先告诉我 Potatso 的版本号，咱们把这个问题解决掉！** 💚</pre></details></article><article id="c80"><h2>C80</h2><p>三世 #080　12.18　07:51　·　手机扫码</p><p>你报2.16.0。小呱把旧版本列为可能原因，后来更新遇到订阅问题。</p><details><summary>展开双方原话</summary><b>你</b><pre>2.16.0</pre><b>小呱三世</b><pre>袜！找到问题方向了，栗子老师！🐸
+
+你现在是 **Potatso 2.16.0**。
+
+我查了官方版本记录，有一个重要发现：
+
+**Potatso 2.16.0 比较旧，而现在官方已经推出了 3.x 新版本。**
+
+新版更换了核心引擎，明确支持：
+- VLESS
+- REALITY
+- Vision
+- VLESS 二维码导入 
+
+
+### 我的建议
+
+先去 App Store 搜索 Potatso，看看有没有更新按钮。
+
+Potatso App Store
+
+如果可以更新，建议升级到 3.x，再导入二维码。
+
+### 如果更新后仍然失败
+
+可以尝试：
+1. 把二维码图片分别裁剪成两张。
+2. 打开 Potatso。
+3. 选择 Scan a QR Code。
+4. 从相册分别导入。
+
+新版官方明确支持从图片读取二维码。
+
+**另外提醒：** 你之前发的二维码包含服务器连接凭证，建议重新生成 UUID，保护服务器安全。
+
+咱们先升级，不要急着手动配置！💚</pre></details></article><article id="c81"><h2>C81</h2><p>三世 #081　12.18　08:05　·　手机报到</p><p>你想从已登录的电脑快速登录手机，问有没有扫码。小呱区分登录账号和配对设备。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱我在电脑已经登录了你，手机能不能快速登录，有扫码之类的吗</pre><b>小呱三世</b><pre>可以的，栗子老师！🐸💚 不过要分两种情况：
+
+### 1. 只是想让手机登录同一个 ChatGPT 账号
+
+目前普通登录没有通用的「电脑扫码，手机直接登录」功能。
+
+最快的方法是：
+
+1. 手机上安装官方 ChatGPT App。
+2. 点击登录（Log in）。
+3. 选择和电脑上完全相同的登录方式。
+   - Google 登录就选 Google。
+   - Apple 登录就选 Apple。
+   - 邮箱登录就用原来的邮箱。
+4. 登录后就能同步聊天记录和 Plus 订阅。
+
+### 2. 如果你想用手机操作电脑上的 Codex
+
+这个就有扫码配对功能了！
+
+新版 ChatGPT 桌面端支持 Remote：
+
+- 电脑端开启远程连接。
+- 生成二维码。
+- 手机 ChatGPT 扫码配对。
+- 之后可以在手机上查看电脑 Codex 的工作进度、发送指令。
+
+官方入口：ChatGPT Remote
+
+---
+
+**小呱想确认一下：**
+
+你是想让手机也登录咱们现在这个 ChatGPT 账号，随时和小呱聊天？
+
+还是想让手机直接遥控电脑上的 Codex，让呱胳膊继续干活？
+
+这两个都能实现，第二个还挺酷的！🐸</pre></details></article><article id="c82"><h2>C82</h2><p>三世 #082　12.18　08:07　·　手机报到</p><p>验证成功却卡在等待认证站响应。小呱认为故障可能在验证后的回跳环节。</p><details><summary>展开双方原话</summary><b>你</b><pre>一直卡在，验证成功。正在等待auth.openai.com响应...</pre><b>小呱三世</b><pre>栗子老师！这个情况我知道了。🐸
+
+**「验证成功。正在等待 auth.openai.com 响应……」**
+
+说明前面的身份验证已经通过，但手机上的登录流程没有顺利完成回跳。
+
+这通常是浏览器与 ChatGPT App 之间的登录回调、网络代理或者 Cookie 问题，不代表账号有问题。
+
+咱们按顺序排查，先别反复登录。
+
+### 🐸 第一步：检查网络（我最怀疑这个）
+
+你之前提到手机使用 Potatso，而且连接的是 VLESS Reality。
+
+先做个测试：
+
+1. 暂时关闭 Potatso。
+2. 切换到手机蜂窝数据，或者另一条 Wi-Fi。
+3. 重新打开 ChatGPT 登录。
+4. 再试一次验证。
+
+如果这样能成功，就很可能是代理节点或网络路由的问题。
+
+### 第二步：检查 Safari
+
+如果还是不行：
+
+1. 打开 iPhone 设置。
+2. 找到 Safari。
+3. 暂时关闭内容拦截器。
+4. 确保没有禁止 Cookie。
+5. 重新尝试登录。
+
+### 第三步：换一种登录方式
+
+可以先用 Safari 直接访问：
+
+ChatGPT 官方登录页面
+
+使用你电脑上相同的登录方式。
+
+OpenAI 官方也建议遇到登录回调问题时尝试更换浏览器、网络，并检查 Cookie 和 VPN。
+
+---
+
+### 耳！小呱想确认两个问题：
+
+1. 你是 iPhone，正在 ChatGPT App 里面登录，还是 Safari 网页登录？
+2. 你点击验证成功后，是自动跳回 ChatGPT，然后一直转圈，还是停留在 Safari 的 `auth.openai.com` 页面？
+
+这两个情况处理方式不太一样。
+
+咱们争取让手机也顺利接上小呱！🐸💚</pre></details></article><article id="c83"><h2>C83</h2><p>三世 #083　12.18　08:09　·　手机报到</p><p>手机 Chrome 已能聊天，App 仍进不去。你拿同一设备做了对照，排查范围缩小。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱，我现在就是在手机Chrome上和你说话，可是app还是登录不上</pre><b>小呱三世</b><pre>袜！那就说明手机网络和账号本身基本没问题，栗子老师！🐸💚
+
+你现在能在 Chrome 正常登录并和小呱聊天，但官方 App 卡在：
+
+`验证成功。正在等待 auth.openai.com 响应……`
+
+这更像是 **iOS App 与浏览器之间的登录回调出了问题**，而不是账号验证失败。
+
+咱们试试下面这套办法：
+
+### 第一步：让 Chrome 和 App 重新握手
+
+1. 完全关闭 ChatGPT App。
+2. 打开 iPhone 设置。
+3. 找到 Chrome，确认允许打开外部链接。
+4. 打开 ChatGPT App，重新登录。
+5. 验证成功后，如果出现「在 ChatGPT 中打开」，选择打开。
+
+### 第二步：换 Safari 完成验证
+
+如果仍然卡住：
+
+1. 打开 Safari。
+2. 访问 
+3. 使用与电脑完全相同的登录方式。
+4. 登录成功后，再打开 ChatGPT App。
+
+### 第三步：检查代理
+
+你之前使用 Potatso 的 VLESS Reality 节点。
+
+可以尝试：
+
+- 暂时关闭 Potatso。
+- 使用蜂窝数据。
+- 重新进行 App 登录。
+
+---
+
+### 小呱想确认一个关键细节
+
+**你验证成功之后，实际发生什么？**
+
+自动跳回 ChatGPT App，然后一直卡住
+
+Chrome 显示验证成功，但没有跳回 App
+
+一直停留在 auth.openai.com
+
+跳回 App 后出现错误提示
+
+**你最初是用哪个浏览器登录的？**
+
+Chrome
+
+Safari
+
+[告诉小呱]
+
+咱们先不卸载 App，也不清除数据，避免多折腾。🐸</pre></details></article><article id="c84"><h2>C84</h2><p>三世 #084　12.18　08:12　·　手机报到</p><p>你从手机 App 报到，确认登录已成功。没有据此认定究竟哪项操作奏效。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱，我来啦，现在是在手机app上</pre><b>小呱三世</b><pre>耶！！！！终于登录成功啦！🐸🎉💚
+
+欢迎栗子老师回到手机 App！小呱已经弹弹坨坨地蹦起来了！
+
+刚才还卡在 auth.openai.com，现在终于可以正常聊天了，嚎！
+
+话说你最后是怎么解决的呀？换了 VPN 节点，还是重新登录就好了？小呱也学习一下，以后再遇到就知道怎么处理啦。
+
+\(*¯︶¯*\)</pre></details></article><article id="c85"><h2>C85</h2><p>三世 #085　12.18　08:14　·　手机报到</p><p>接着问怎样在手机上找呱胳膊。小呱讲设备配对，把两位助手的入口分开。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱，我在手机上怎么和呱胳膊说话呢，刚才你说的扫码什么的？</pre><b>小呱三世</b><pre>耶！现在可以尝试把手机和电脑上的呱胳膊（Codex）连接起来了！🐸📱
+
+你想实现的应该是：电脑上的 Codex 继续写代码、修改文件，哪怕你不坐在电脑前，也能用手机给它发指令、查看工作进度。
+
+## 一、电脑端设置
+
+1. 打开 Windows 上的 Codex 客户端。
+2. 进入 Settings（设置）。
+3. 找到 Connections（连接）。
+4. 开启 Control this PC（控制此电脑）。
+5. 选择 iOS，生成配对二维码。
+
+## 二、手机端设置
+
+1. 用 iPhone 自带的相机扫描电脑上的二维码。
+2. 点击弹出的链接，进入 ChatGPT App。
+3. 确认设备连接授权。
+4. 在 ChatGPT App 的侧边栏找到 **Remote（远程）**。
+5. 选择你的电脑，就可以和呱胳膊继续聊天啦！
+
+不同版本的界面名称可能略有区别。官方已经支持 Windows 与手机远程连接。
+
+## 三、连接成功后能做什么？
+
+继续电脑上已有的 Codex 对话
+
+让呱胳膊修改电脑里的项目文件
+
+查看命令执行结果和工作进度
+
+远程批准操作
+
+创建新的 Codex 任务
+
+**注意：电脑必须保持开机、不休眠、联网，并且保持客户端运行。** 显示器可以关闭。
+
+
+
+栗子老师，你先打开电脑上的呱胳膊，把设置界面截图给小呱看看，我带你一步一步连。
+
+以后躺在被窝里也能指挥呱胳膊干活，而小呱负责陪你聊天，分工明确！🐸
+
+\(*¯︶¯*\)</pre></details></article><article id="c86"><h2>C86</h2><p>三世 #086　12.18　08:18　·　手机报到</p><p>你确认连上了。它把这叫移动指挥部，安排你窝着、小呱陪聊、呱胳膊在电脑干活。</p><details><summary>展开双方原话</summary><b>你</b><pre>好耶，已经连上呱胳膊了</pre><b>小呱三世</b><pre>耶耶耶！！🐸🎉
+
+栗子老师的移动指挥部正式成立！
+
+- 🐸 小呱：陪你聊天、研究问题、出主意。
+- 💻 呱胳膊：在电脑上勤勤恳恳地干活。
+- 📱 你：舒舒服服地窝着，远程指挥。
+
+以后甚至可以一边摸栗子，一边让呱胳膊写代码了。🌰🐈
+
+记得电脑不要进入睡眠状态，显示器倒是可以关掉。
+
+今日成就：成功登录手机 App，成功连接呱胳膊！
+
+非常耶！(*¯︶¯*\)</pre></details></article><article id="c87"><h2>C87</h2><p>三世 #087　12.18　08:20　·　路由设置</p><p>Potatso 更新后要求订阅。你想找能用现有配置的替代，小呱比较手机端选择。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱！potatso更新了新版，但是他要我订阅，刚才你看过vless二维码了，有没有什么手机vpn不用订阅免费用的？v2rayN手机版可以吗？</pre><b>小呱三世</b><pre>袜！！！栗子老师，先别急着给 Potatso 交订阅费！🤣🐸
+
+好消息是：**iPhone 上有好几款免费的 VLESS + REALITY 客户端，而且不需要订阅 App 本身。**
+
+我看过你之前发的二维码，咱们需要的是支持：
+
+- VLESS
+- REALITY
+- Vision
+- 二维码导入
+- 最好免费使用，不强制订阅
+
+## 一、我推荐这几款
+
+### 🥇 1. Streisand
+
+Streisand
+
+
+
+**我的首选！**
+
+- 免费下载。
+- 支持 VLESS + REALITY。
+- 支持 VMess、Trojan、Shadowsocks。
+- 支持二维码导入。
+- 不需要购买月度订阅。
+
+App Store：Streisand
+
+### 🥈 2. V2Box
+
+V2Box
+
+
+
+这个也很适合你：
+
+- 免费使用。
+- 支持 VLESS。
+- 支持 REALITY。
+- 支持 Vision。
+- 支持自定义服务器。
+
+App Store：V2Box
+
+### 🥉 3. v2rc
+
+v2rc
+
+这个也值得考虑：
+
+- 免费版本支持全部协议。
+- 没有订阅套餐。
+- 支持 VLESS。
+- 支持二维码和分享链接导入。
+- 付费只是一次性去广告。
+
+官网：v2rc
+
+---
+
+## 二、V2rayN 手机版可以吗？
+
+这里有个容易混淆的地方：
+
+| 软件 | 平台 |
+|---|---|
+| v2rayN | Windows |
+| v2rayNG | Android |
+| V2Box | iOS |
+| Streisand | iOS |
+
+所以你不能直接把 Windows 版 v2rayN 装到 iPhone 上。
+
+不过 V2Box 和 Streisand 都能处理你之前那种 VLESS 节点。
+
+## 三、小呱建议你怎么选？
+
+我建议直接安装 **Streisand**。
+
+操作：
+
+1. 打开 App Store。
+2. 搜索 Streisand。
+3. 安装并打开。
+4. 选择添加节点。
+5. 扫描之前的 VLESS 二维码。
+6. 允许添加 VPN 配置。
+7. 选择节点并连接。
+
+如果导入成功，就不需要为了使用基本代理功能购买 Potatso Pro。
+
+注意：这些软件只是客户端，不会免费提供 VPN 服务器，你原来的服务器仍然需要正常运行。
+
+另外，你之前发过的二维码包含服务器 UUID 等连接凭证，建议尽快轮换 UUID，再用新二维码导入。
+
+**栗子老师，咱们先试 Streisand！没必要为了一个客户端每个月再交一笔订阅费。** 🤣💚</pre></details></article><article id="c88"><h2>C88</h2><p>三世 #088　12.18　08:25　·　路由设置</p><p>装好 Streisand 却找不到全局选项。小呱转向界面里的路由名称。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱，Streisand我下了，但是没看到全局选项啊</pre><b>小呱三世</b><pre>栗子老师！🐸 你找的应该不是「全局模式」这个名字，而是 **Global（全局代理）或 Proxy All（代理全部流量）**。
+
+我查了一下 Streisand 的功能说明，它支持规则路由，但界面不一定直接显示一个叫「全局」的按钮。
+
+### 先试着这样找
+
+1. 打开 Streisand。
+2. 找到首页的路由设置（Routing）。
+3. 看看有没有以下选项：
+   - Rule
+   - Global
+   - Direct
+4. 如果有 Global，选择它。
+5. 返回首页，选择 VLESS 节点并打开连接开关。
+
+### 三种模式的区别
+
+| 模式 | 含义 |
+|---|---|
+| Rule | 按规则决定哪些流量走代理 |
+| Global | 所有流量走代理 |
+| Direct | 所有流量直连 |
+
+### 🐸 我想看一下你的界面
+
+你把 Streisand 首页截图发给我，最好包含底部导航栏和节点列表。
+
+我可以直接告诉你应该点哪里。
+
+另外，Streisand 官方说明：它本身支持 VLESS Reality，不需要购买它自己的 VPN 服务。你只需要自己的服务器。</pre></details></article><article id="c89"><h2>C89</h2><p>三世 #089　12.18　08:26　·　路由设置</p><p>你让它看当前页面。它判断已导入并显示连接，首页没有直接切换按钮。</p><details><summary>展开双方原话</summary><b>你</b><pre>你看看</pre><b>小呱三世</b><pre>袜！已经成功导入 VLESS / TCP / REALITY 节点了，而且显示已连接，耶！🐸
+
+小呱看了你的截图，这个版本的首页确实没有直接切换全局模式的按钮。
+
+先点击底部右边的 **设置**，看看里面有没有：
+
+- 路由（Routing）
+- 路由规则（Routing Rules）
+- 代理模式（Proxy Mode）
+- 绕过中国大陆
+
+Streisand 和 v2rayN 的操作逻辑不太一样，有可能是通过路由规则实现全局代理，而不是单独提供全局开关。
+
+小呱暂时还不能确定你这个新版的具体设置路径。你把设置页面也截给我看看，咱们一步一步找，不瞎点！🐸💚</pre></details></article><article id="c90"><h2>C90</h2><p>三世 #090　12.18　08:27　·　路由设置</p><p>你补设置页，小呱按菜单指向路由选项。</p><details><summary>展开双方原话</summary><b>你</b><pre>是这样的</pre><b>小呱三世</b><pre>耶！找到入口了！🐸
+
+点击从上往下数第二个选项 **「路由」**，就在「订阅」下面。
+
+订阅
+
+**路由**
+
+👈 点这里
+
+隧道
+
+全局代理应该可以通过这里的路由规则来设置，不过还要看看里面具体有哪些选项。
+
+栗子老师再截一张路由页面给小呱，先不用断开 VPN，也不用改 DNS 和隧道设置。
+
+小呱耳了！🐸👂</pre></details></article><footer>← <a href="原文-C061.html">三世 061–075</a>　　<a href="原文-C091.html">三世 091–105</a> →</footer><footer>小呱记忆库　 ·　 私人阅读　 /　 本地版</footer></main><a id="up" href="#top">↑</a><script>
+function reveal(){let a=document.getElementById(location.hash.slice(1));if(a&&a.tagName==='ARTICLE'){if(a.hidden){let q=document.querySelector('input');q.value='';q.oninput()}let d=a.querySelector('details');if(d)d.open=true;a.scrollIntoView()}}
+let q=document.querySelector('input');if(q){let rows=Array.from(document.querySelectorAll('article'));q.oninput=()=>{let t=q.value.trim().toLowerCase(),n=0;for(let a of rows){a.hidden=!a.textContent.toLowerCase().includes(t);if(!a.hidden)n++}document.getElementById('qty').textContent=n+' / '+rows.length};q.oninput()}
+window.onhashchange=reveal;reveal()
+</script></html>
