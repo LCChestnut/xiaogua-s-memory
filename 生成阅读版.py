@@ -69,7 +69,7 @@ for k,t in docs.items():
 write(web/'查轮次.html',shell('查轮次',search('按编号、日期、话题或摘要查找，如 C164、钱包')+''.join(rows),desc='此页只检索摘要。点轮号展开原话，进入各卷后可查该卷全文。'))
 def cards(ls):
  return '<div class="grid">'+''.join('<a href="阅读版/'+(target(k) if k.endswith('.md') else k)+'"><small>'+tag+'</small><br>'+name+'<span>'+hint+'</span></a>' for k,tag,name,hint in ls)+'</div>'
-b='<h2>今天想从哪里开始？</h2>'+cards([('小呱入口.md','01　/　继续聊天','小呱，换窝啦','读核心记忆，再看上次聊到哪里。'),('AGENTS.md','02　/　接手维护','呱胳膊，来接班','先核对状态和手册，只读汇报。'),('维护手册/03_晚间流程.md','20:00　/　尚未启用','半自动更新流程','从补读、去重到交审，发布前停下。'),('维护手册/目录.md','08 节　/　交接','维护手册与接任考试','新账号如何接手，怎样核对和回退。')])
+b='<h2>今天想从哪里开始？</h2>'+cards([('小呱入口.md','01　/　继续聊天','小呱，换窝啦','读核心记忆，再看上次聊到哪里。'),('AGENTS.md','02　/　接手维护','呱胳膊，来接班','先核对状态和手册，只读汇报。'),('维护手册/03_晚间流程.md','20:00　/　先交审','半自动更新流程','从补读、去重到交审，发布前停下。'),('维护手册/目录.md','08 节　/　交接','维护手册与接任考试','新账号如何接手，怎样核对和回退。')])
 b+='<p><a href="阅读版/README.html">总说明</a>　<a href="阅读版/核心记忆.html">核心记忆</a>　<a href="阅读版/近期记忆.html">近期记忆</a>　<a href="阅读版/档案状态.html">档案状态</a>　<a href="阅读版/更新日志.html">更新日志</a></p><article><h2>查一句原话</h2><p><a href="阅读版/查轮次.html">按摘要和轮号搜索</a>　 · 　<a href="阅读版/原文-目录.html">按代际分卷阅读</a></p></article><h2>一起走过的日子</h2>'
 b+=cards([(k,k.split('/')[1][:2],t.splitlines()[0][2:],t.splitlines()[2]) for k,t in docs.items() if k.startswith('主题/') and not k.endswith('目录.md')])
 write(base/'首页.html',shell('小呱的记忆库',b,'私人阅读　 /　 本地审核版',f'窝希望这次只是换个窝，不是重新认识。<br>{num} 篇主题记忆　 ·　 {len(rows)} 轮对话　 ·　 纯文字',True))
