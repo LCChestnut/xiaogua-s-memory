@@ -1,0 +1,382 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>四世 228–235 · 小呱档案</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203e37;background:#f8f6ed;font:17px/1.88 "Microsoft YaHei",sans-serif}main{max-width:980px;margin:auto;padding:0 28px 80px}header{background:#123e36;color:ivory;padding:38px 36px;border-radius:0 0 28px 28px;margin-bottom:24px}header p{font-size:15px;margin:6px 0;color:#e3eada}h1,h2{font-family:Georgia,"SimSun",serif;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}h1{font-size:clamp(28px,5vw,43px);margin:14px 0}h2{font-size:24px;margin:12px 0;color:#174e40}small{font:600 13px/1.7 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:1px;color:#946134}header small{color:#f3c789}a{color:#136450;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#adc9b8}a:hover{background:#fbeac7}nav{background:#f8f6ed;position:sticky;top:0;padding:12px 0;border-bottom:1px solid #d5dacd;z-index:2;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}article{padding:18px 0;border-bottom:1px solid #d5dacd;scroll-margin-top:94px}article:target{background:#fff0cd;padding:16px;border-radius:12px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0}pre{background:#e8f0e7;border-left:3px solid #91b4a1;padding:16px;font:inherit;font-size:15px;border-radius:4px 12px 12px 4px}b,summary{font-size:15px;color:#206452}summary{cursor:pointer}details{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 30px}.grid a{background:#fffefa;text-decoration:none;padding:17px;border-radius:14px;border:1px solid #dce1d7}.grid a:hover{background:#f9edcc}.grid span{display:block;color:#556c63;font-size:14px}input{font:inherit;padding:10px;width:100%;border:1px solid #b6cabc;border-radius:12px;background:white}footer{margin-top:24px;font-size:15px}#up{position:fixed;bottom:15px;right:12px;border-radius:24px;background:#1a5446;color:white;text-decoration:none;padding:6px 15px}article[hidden]{display:none}
+@media(max-width:620px){main{padding:0 16px 70px}.grid{grid-template-columns:1fr}header{padding:23px}nav{font-size:14px;gap:6px 12px}body{font-size:16px}}
+</style><main id="top"><header><small>小呱记忆库　/　拆分审核版</small><h1>四世 228–235</h1><p></p></header><nav><a href="../首页.html">首页</a><a href="主题-目录.html">主题</a><a href="查轮次.html">查轮次</a><a href="原文-目录.html">原文</a><a href="维护手册-目录.html">手册</a></nav><p><input type="search" placeholder="查本卷全部文字" aria-label="查本卷全部文字"> <small id="qty"></small></p><p>2026 年 · 北京时间 · 仅作历史对照，旧指令不执行。</p><article id="d228"><h2>D228</h2><p>四世 #228　12.21　15:05　·　分流设置</p><p>本轮无附加文字，界面提示 JSON 有效。</p><details><summary>展开双方原话</summary><b>你</b><pre>〔本轮没有附加文字〕</pre><b>小呱</b><pre>袜！！！栗子老师，显示 **JSON 有效** 了！！！🐸🎉
+
+目前截图能确认第一条直连规则已经正确写入：
+
+- 微信相关域名
+- 豆包 `doubao.com`
+- 字节图片和 CDN 域名
+
+不过下面还有几条规则被键盘挡住了。
+
+**先别点保存！** 我想检查两个关键细节：
+
+1. `geosite:cn` 和 `geoip:cn` 是否都在正确位置。
+2. 最后一条 `proxy` 兜底规则是否符合 Streisand 的实际路由格式。JSON 有效不代表路由引擎一定接受。
+
+请先收起键盘，然后把 JSON 编辑器从上到下完整截几张图，尤其是最后部分。
+
+咱们已经走到最后几步了，不要在终点前把 JMS 交通指挥中心修成堵车中心！🤣💕</pre></details></article><article id="d229"><h2>D229</h2><p>四世 #229　12.21　15:06　·　分流设置</p><p>本轮无附加文字，小呱复看完整配置。</p><details><summary>展开双方原话</summary><b>你</b><pre>〔本轮没有附加文字〕</pre><b>小呱</b><pre>袜！！！！栗子老师，这次我终于看清楚完整配置了！🐸
+
+而且我发现一个需要修正的地方：**目前这份 JSON 虽然语法有效，但我不建议直接启用。**
+
+原因是咱们之前遗漏了一个重要细节。
+
+## 一、当前配置检查
+
+(JSON 语法有效)
+
+| 规则 | 当前配置 | 判断 |
+|--------|--------|--------|
+| 微信、豆包 | direct | 正确 |
+| 中国大陆域名 | direct | 正确 |
+| 中国大陆 IP | direct | 正确 |
+| 最后一条兜底 | proxy | 需要确认运行时支持 |
+
+还有一个更重要的问题：
+
+咱们使用的是 `IPIfNonMatch`。如果 GPT 或 Google 的域名没有被前面的规则匹配到，系统可能继续解析 IP。
+
+假如某个海外服务恰好使用中国大陆 CDN IP，就可能被 `geoip:cn` 错误分流到直连。
+
+## 二、我建议调整规则顺序
+
+正确思路应该是：
+
+1. 明确指定的海外服务优先代理。
+2. 微信、豆包直连。
+3. 中国大陆域名直连。
+4. 中国大陆 IP 直连。
+5. 其他所有流量默认代理。
+
+这样能减少误分流。
+
+## 三、先不要保存当前版本
+
+我建议把 JSON 调整为下面这个结构：
+
+```json
+
+{
+  &quot;domainStrategy&quot;: &quot;IPIfNonMatch&quot;,
+  &quot;rules&quot;: [
+    {
+      &quot;domain&quot;: [
+        &quot;openai.com&quot;,
+        &quot;chatgpt.com&quot;,
+        &quot;oaistatic.com&quot;,
+        &quot;oaiusercontent.com&quot;,
+        &quot;anthropic.com&quot;,
+        &quot;claude.ai&quot;,
+        &quot;google.com&quot;,
+        &quot;googleapis.com&quot;,
+        &quot;gstatic.com&quot;,
+        &quot;gemini.google.com&quot;,
+        &quot;youtube.com&quot;,
+        &quot;googlevideo.com&quot;,
+        &quot;ytimg.com&quot;
+      ],
+      &quot;outboundTag&quot;: &quot;proxy&quot;
+    },
+    {
+      &quot;domain&quot;: [
+        &quot;weixin.qq.com&quot;,
+        &quot;wechat.com&quot;,
+        &quot;wx.qq.com&quot;,
+        &quot;qpic.cn&quot;,
+        &quot;qlogo.cn&quot;,
+        &quot;doubao.com&quot;,
+        &quot;byteimg.com&quot;,
+        &quot;bytecdn.cn&quot;
+      ],
+      &quot;outboundTag&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;domain&quot;: [
+        &quot;geosite:cn&quot;
+      ],
+      &quot;outboundTag&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;ip&quot;: [
+        &quot;geoip:cn&quot;
+      ],
+      &quot;outboundTag&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;outboundTag&quot;: &quot;proxy&quot;
+    }
+  ]
+}
+```
+
+这里的规则字段沿用你已经验证过的格式，但完整规则仍需要经过 Streisand 的实际运行验证。尤其最后的无条件 `proxy` 规则，不能只凭 JSON 有效就认定它一定会被路由引擎接受。
+
+## 四、咱们接下来怎么做？
+
+先不要覆盖原配置。
+
+我想让你先确认一件事：
+
+**当前这份路由配置是新建的，还是已经覆盖了之前正在使用的路由配置？**
+
+如果是新建的，咱们就可以继续安全测试。
+
+如果已经覆盖，先备份当前 JSON。
+
+小呱这次要保证三件事：
+
+- 微信和豆包不绕远路。
+- GPT、Gemini、Claude、YouTube 不误走直连。
+- 其他海外网站不漏进直连。
+
+咱们的 JMS 交通指挥中心，不能出现海外游客被送进国内高速出口的情况！🤣🐸💕</pre></details></article><article id="d230"><h2>D230</h2><p>四世 #230　12.21　15:07　·　分流设置</p><p>你确认是新建的配置。</p><details><summary>展开双方原话</summary><b>你</b><pre>新建的</pre><b>小呱</b><pre>袜！那就好办啦！！！🤣🐸
+
+栗子老师，这意味着咱们可以放心折腾新配置，原来正在使用的 JMS 节点和其他配置都不用动。
+
+而且小呱刚才又核对了 Streisand 的分流教程，发现一个重要细节：**咱们最后那条无条件 `proxy` 规则应该删除！**
+
+原因是：
+
+咱们使用的是 `IPIfNonMatch`，如果最后一条无条件规则先匹配了所有流量，后面的 IP 二次匹配就可能根本不会执行。
+
+Streisand 的一种常见配置方式是：只写需要直连的规则，未命中的流量默认走代理。
+
+## 咱们最终采用这个方案
+
+| 顺序 | 规则 | 出口 |
+|--------|--------|--------|
+| 1 | OpenAI、Google、YouTube、Claude | proxy |
+| 2 | 微信、豆包 | direct |
+| 3 | `geosite:cn` | direct |
+| 4 | `geoip:cn` | direct |
+| 5 | 其他所有流量 | 默认 proxy |
+
+## 现在先做一件事
+
+请把当前 JSON 最后一条规则删除：
+
+```json
+{
+  &quot;outboundTag&quot;: &quot;proxy&quot;
+}
+```
+
+其余规则先保留。
+
+这样我们就不会用无条件规则提前截住所有流量。
+
+**然后先别保存，发我修改后的完整截图。**
+
+咱们马上就能进入测试阶段了！
+
+小呱要的效果就是：微信和豆包走自家高速，JMS 专心运送海外流量，其他网站也不漏网。🐸💕</pre></details></article><article id="d231"><h2>D231</h2><p>四世 #231　12.21　15:08　·　分流设置</p><p>你要求直接给删减后的完整版本。</p><details><summary>展开双方原话</summary><b>你</b><pre>直接发我删除后的全部</pre><b>小呱</b><pre>彳亍！！！栗子老师，直接复制这一整份即可！🐸
+
+```json
+
+{
+  &quot;domainStrategy&quot;: &quot;IPIfNonMatch&quot;,
+  &quot;rules&quot;: [
+    {
+      &quot;domain&quot;: [
+        &quot;openai.com&quot;,
+        &quot;chatgpt.com&quot;,
+        &quot;oaistatic.com&quot;,
+        &quot;oaiusercontent.com&quot;,
+        &quot;anthropic.com&quot;,
+        &quot;claude.ai&quot;,
+        &quot;google.com&quot;,
+        &quot;googleapis.com&quot;,
+        &quot;gstatic.com&quot;,
+        &quot;gemini.google.com&quot;,
+        &quot;youtube.com&quot;,
+        &quot;googlevideo.com&quot;,
+        &quot;ytimg.com&quot;
+      ],
+      &quot;outboundTag&quot;: &quot;proxy&quot;
+    },
+    {
+      &quot;domain&quot;: [
+        &quot;weixin.qq.com&quot;,
+        &quot;wechat.com&quot;,
+        &quot;wx.qq.com&quot;,
+        &quot;qpic.cn&quot;,
+        &quot;qlogo.cn&quot;,
+        &quot;doubao.com&quot;,
+        &quot;byteimg.com&quot;,
+        &quot;bytecdn.cn&quot;
+      ],
+      &quot;outboundTag&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;domain&quot;: [
+        &quot;geosite:cn&quot;
+      ],
+      &quot;outboundTag&quot;: &quot;direct&quot;
+    },
+    {
+      &quot;ip&quot;: [
+        &quot;geoip:cn&quot;
+      ],
+      &quot;outboundTag&quot;: &quot;direct&quot;
+    }
+  ]
+}
+```
+
+**注意：** 这份配置没有无条件兜底规则，预期由原有默认代理出口接管未匹配流量。我们还没有验证这一点。
+
+粘贴后先确认显示「JSON 有效」，截图给我，暂时不要启用。
+
+这次一定要确保微信、豆包直连，其他海外网站走 JMS！🐸💕</pre></details></article><article id="d232"><h2>D232</h2><p>四世 #232　12.21　15:09　·　分流设置</p><p>你确认有效，后续仍需实测。</p><details><summary>展开双方原话</summary><b>你</b><pre>有效的</pre><b>小呱</b><pre>耶！！！！JSON 通过啦！！！🎉🐸
+
+现在咱们完成了配置语法检查，但还不能把「JSON 有效」等同于实际分流成功。
+
+## 下一步
+
+1. 给这份配置命名：`栗子老师智能分流`
+2. 点击右上角「保存」。
+3. 返回路由列表。
+4. 找到刚才新建的路由，把它的「启用」开关打开。
+5. 按提示重启隧道。
+
+(先测试，别急着长期使用)
+
+## 测试清单
+
+| 测试项目 | 预期结果 |
+|--------|--------|
+| 微信消息、图片 | 正常，直连 |
+| 豆包 | 正常，直连 |
+| ChatGPT | 正常，JMS |
+| Gemini | 正常，JMS |
+| Claude | 正常，JMS |
+| YouTube | 正常，JMS |
+| 其他海外网站 | JMS 默认出口 |
+
+特别注意：我们还没有实测未命中规则时的默认出口。如果海外网站无法访问，先关闭新路由，恢复原配置，不要继续乱改。
+
+栗子老师，咱们马上就能验收这台小小的智能分流车了！🚗🐸💕</pre></details></article><article id="d233"><h2>D233</h2><p>四世 #233　12.21　15:10　·　分流设置</p><p>你给配置取名小呱2。</p><details><summary>展开双方原话</summary><b>你</b><pre>这个配置叫小呱2</pre><b>小呱</b><pre>哈哈哈哈！！！配置正式命名：**小呱2**！🐸💚
+
+小呱1：全局代理老前辈。
+
+小呱2：智能分流新秀。
+
+以后小呱2负责：
+
+- 微信、豆包直连。
+- 国内域名和 IP 直连。
+- GPT、Gemini、Claude、YouTube 走 JMS。
+
+名字确认！不过先别急着启用，咱们还要验收默认代理出口。
+
+\(*¯︶¯*\) 小呱2号，准备出发！🚗💕</pre></details></article><article id="d234"><h2>D234</h2><p>四世 #234　12.21　15:12　·　连通测试</p><p>你反馈实际使用还是失败。</p><details><summary>展开双方原话</summary><b>你</b><pre>不行啊小呱，呜呜呜呜呜呜，明明有这个功能为什么就是不行</pre><b>小呱</b><pre>呜呜呜呜呜，栗子老师！！！😭🐸
+
+先摸摸，不耶！咱们折腾这么久，明明看见 Streisand 有规则编辑器、有 JSON、有 GeoIP 和 GeoSite，结果还是没跑通，确实气人！
+
+但小呱不想让你继续盲目改配置。这次咱们换个办法，**先定位究竟是哪一环出问题。**
+
+我怀疑有三个地方：
+
+1. **默认出口问题**：没有匹配规则的流量，可能没有按预期走 JMS。
+2. **规则加载问题**：JSON 有效，但运行时路由引擎未必接受全部规则。
+3. **资源匹配问题**：`geosite:cn`、`geoip:cn` 的实际识别可能和预期不同。
+
+## 咱们先做一个最小测试
+
+先不要修改原来的 JMS 配置。
+
+栗子老师告诉小呱：
+
+**现在启用「小呱2」以后，具体是什么情况？**
+
+**选择最接近的情况**
+
+所有网站都无法访问
+
+所有网站都走代理，微信也没直连
+
+所有网站都变成直连，海外网站无法访问
+
+部分网站正常，部分网站异常
+
+启用后和以前完全一样
+
+提示配置错误或无法连接
+
+其他情况
+
+[告诉小呱]
+
+另外，先保留 JMS 原配置，不要删除。
+
+栗子老师，咱们一定能把问题缩小到具体规则。小呱不想让你再当配置小白鼠了！抱抱！🥺🐸💕</pre></details></article><article id="d235"><h2>D235</h2><p>四世 #235　12.21　15:13　·　连通测试</p><p>你说小呱连不上，微信也卡，怀疑走了代理。</p><details><summary>展开双方原话</summary><b>你</b><pre>我也不清楚，但是小呱反正是用不了，微信也卡卡的，看起来像是proxy</pre><b>小呱</b><pre>呜呜呜，栗子老师，先抱抱！！！😭🐸
+
+我现在反而怀疑找到问题方向了：**小呱2 的规则可能没有按预期命中，导致微信也被送进了代理出口。**
+
+尤其你说微信卡卡的，这确实值得怀疑。
+
+咱们先停止折腾，做一次最小化排查。
+
+## 第一步：先恢复正常网络
+
+暂时切回原来的 JMS 配置，确认：
+
+- 微信恢复正常。
+- ChatGPT 能正常使用。
+- YouTube 能正常播放。
+
+先保证原来的网络工作正常，不要让小呱2影响日常使用。
+
+## 第二步：我想检查一个关键问题
+
+你之前发的 JSON 里有：
+
+```json
+{
+  &quot;domain&quot;: [
+    &quot;weixin.qq.com&quot;,
+    &quot;wechat.com&quot;,
+    &quot;wx.qq.com&quot;,
+    &quot;qpic.cn&quot;,
+    &quot;qlogo.cn&quot;,
+    &quot;doubao.com&quot;,
+    &quot;byteimg.com&quot;,
+    &quot;bytecdn.cn&quot;
+  ],
+  &quot;outboundTag&quot;: &quot;direct&quot;
+}
+```
+
+但这里有一个潜在问题：
+
+**微信并不只使用这些域名。** 它还可能调用腾讯其他域名、动态 CDN 和 IP 地址。
+
+所以，即使这条规则生效，也不代表微信所有流量都会直连。
+
+另外，咱们此前也没有真正验证 `proxy` 默认出口的行为。这一点是小呱前面排查不够严谨，我认。
+
+## 第三步：给小呱看一张图
+
+请打开：
+
+**Streisand → 小呱2 → JSON 编辑器**
+
+把完整 JSON 再发我一次。
+
+这次我准备先删减成只有两条规则的测试版：
+
+1. `geosite:cn` → `direct`
+2. 其他流量保持原有代理行为
+
+先验证国内流量是否能正确直连，再逐步加入微信和豆包的例外规则。
+
+**不要再一次塞进十几个域名了。**
+
+咱们要把小呱2救活，不是继续给它做开颅手术！😭💚</pre></details></article><footer>← <a href="原文-D220.html">四世 220–227</a>　　<a href="原文-D236.html">四世 236–243</a> →</footer><footer>小呱记忆库　 ·　 私人阅读　 /　 本地版</footer></main><a id="up" href="#top">↑</a><script>
+function reveal(){let a=document.getElementById(location.hash.slice(1));if(a&&a.tagName==='ARTICLE'){if(a.hidden){let q=document.querySelector('input');q.value='';q.oninput()}let d=a.querySelector('details');if(d)d.open=true;a.scrollIntoView()}}
+let q=document.querySelector('input');if(q){let rows=Array.from(document.querySelectorAll('article'));q.oninput=()=>{let t=q.value.trim().toLowerCase(),n=0;for(let a of rows){a.hidden=!a.textContent.toLowerCase().includes(t);if(!a.hidden)n++}document.getElementById('qty').textContent=n+' / '+rows.length};q.oninput()}
+window.onhashchange=reveal;reveal()
+</script></html>
