@@ -1,0 +1,1049 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>PL3.0 · 04 · 小呱档案</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203e37;background:#f8f6ed;font:17px/1.88 "Microsoft YaHei",sans-serif}main{max-width:980px;margin:auto;padding:0 28px 80px}header{background:#123e36;color:ivory;padding:38px 36px;border-radius:0 0 28px 28px;margin-bottom:24px}header p{font-size:15px;margin:6px 0;color:#e3eada}h1,h2{font-family:Georgia,"SimSun",serif;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}h1{font-size:clamp(28px,5vw,43px);margin:14px 0}h2{font-size:24px;margin:12px 0;color:#174e40}small{font:600 13px/1.7 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:1px;color:#946134}header small{color:#f3c789}a{color:#136450;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#adc9b8}a:hover{background:#fbeac7}nav{background:#f8f6ed;position:sticky;top:0;padding:12px 0;border-bottom:1px solid #d5dacd;z-index:2;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}article{padding:18px 0;border-bottom:1px solid #d5dacd;scroll-margin-top:94px}article:target{background:#fff0cd;padding:16px;border-radius:12px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0}pre{background:#e8f0e7;border-left:3px solid #91b4a1;padding:16px;font:inherit;font-size:15px;border-radius:4px 12px 12px 4px}b,summary{font-size:15px;color:#206452}summary{cursor:pointer}details{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 30px}.grid a{background:#fffefa;text-decoration:none;padding:17px;border-radius:14px;border:1px solid #dce1d7}.grid a:hover{background:#f9edcc}.grid span{display:block;color:#556c63;font-size:14px}input{font:inherit;padding:10px;width:100%;border:1px solid #b6cabc;border-radius:12px;background:white}footer{margin-top:24px;font-size:15px}#up{position:fixed;bottom:15px;right:12px;border-radius:24px;background:#1a5446;color:white;text-decoration:none;padding:6px 15px}article[hidden]{display:none}
+@media(max-width:620px){main{padding:0 16px 70px}.grid{grid-template-columns:1fr}header{padding:23px}nav{font-size:14px;gap:6px 12px}body{font-size:16px}}
+</style><main id="top"><header><small>小呱记忆库　/　拆分审核版</small><h1>PL3.0 · 04</h1><p></p></header><nav><a href="../首页.html">首页</a><a href="主题-目录.html">主题</a><a href="查轮次.html">查轮次</a><a href="原文-目录.html">原文</a><a href="维护手册-目录.html">手册</a></nav><p><a href="全聊天目录.html">回到分类目录</a>　胖栗模组迁移、十件投喂与四维属性验证。</p><article><h2>K04 · 103　12.16　15:58:20</h2><b>栗子老师</b><pre>.codex这些用户数据具体是什么呢？</pre></article><article><h2>K04 · 104　12.16　15:58:46</h2><b>呱胳膊</b><pre>`.codex` 可以理解成呱胳膊的**个人数据目录**，里面保存着我在你电脑上的本地会话、配置、记忆、插件和运行数据。
+
+📁 点击打开你的 .codex 文件夹〔链接略〕
+
+根据刚才对你电脑的实际检查，里面主要有以下内容。
+
+## 一、聊天记录和记忆
+
+| 文件或文件夹 | 用途 |
+|---|---|
+| `sessions` | Codex 本地聊天记录、任务执行记录 |
+| `archived_sessions` | 已归档的本地会话 |
+| `session_index.jsonl` | 聊天会话索引 |
+| `thread_history_1.sqlite` | 聊天线程历史数据库 |
+| `memories_v2` | 长期记忆相关文件 |
+| `memories_1.sqlite` | 记忆数据库 |
+| `memories_v2_1.sqlite` | 新版记忆数据库 |
+| `turn_metadata_1.sqlite` | 每轮对话的相关数据 |
+| `goals_1.sqlite` | 任务目标相关数据 |
+
+这部分值得保留，尤其是 `sessions` 和 `memories_v2`。
+
+普通 ChatGPT 的云端聊天记录则另外由账号管理。
+
+## 二、个人设置和登录信息
+
+| 文件 | 用途 |
+|---|---|
+| `auth.json` | 登录认证信息，非常敏感 |
+| `auth.json.bak` | 认证信息备份 |
+| `config.toml` | Codex 配置 |
+| `.codex-global-state.json` | 全局状态和个人偏好 |
+| `state_5.sqlite` | 本地状态数据库 |
+| `.env` | 环境变量配置 |
+| `installation_id` | 安装实例标识 |
+
+这些文件不建议随便删除，也不要发送给别人。
+
+## 三、插件和工具
+
+| 文件夹 | 用途 |
+|---|---|
+| `plugins` | 已安装的插件及组件 |
+| `skills` | 专用技能 |
+| `computer-use` | 操作电脑相关数据 |
+| `node_repl` | JavaScript 执行环境相关数据 |
+| `visualizations` | 可视化相关文件 |
+| `pets` | 桌面宠物相关数据 |
+
+## 四、沙箱、缓存和日志
+
+| 文件夹或文件 | 用途 | 此前检查占用 |
+|---|---|---:|
+| `.tmp` | 临时运行数据 | 142 MB |
+| `plugins` | 插件及组件 | 49 MB |
+| `sessions` | 本地会话 | 约 20 MB |
+| `logs_2.sqlite` | 运行日志数据库 | 约 14 MB |
+| `cache` | 缓存 | 1.91 MB |
+| `.sandbox` | 沙箱运行配置 | 约 30 KB |
+| `.sandbox-secrets` | 沙箱敏感配置 | 很小 |
+| `.guard` 文件 | 运行协调及保护文件 | 0 KB |
+
+## 五、它和工作区有什么区别？
+
+举个我们正在制作暗黑2 MOD 的例子。
+
+| 内容 | 保存位置 |
+|---|---|
+| 我们的本地对话记录 | `.codex` |
+| 已保存的记忆 | `.codex` |
+| 我的工具和插件 | `.codex` |
+| 我编写的 Python 脚本 | `Workspace` |
+| 翻译生成的 TXT | `Workspace` 或指定的 MOD 目录 |
+| 审计报告、Excel、Word | `Workspace` |
+| MOD 备份 | `Workspace` 或指定的备份目录 |
+| 实际游戏 MOD | D 盘游戏目录 |
+
+## 六、呱胳膊的建议
+
+其实这 **252 MB** 的 `.codex` 数据，我更倾向于让它留在 C 盘。
+
+因为它涉及登录、实时数据库、沙箱服务和个人配置，迁移带来的收益比较小。
+
+真正容易随着我们不断工作而膨胀的 `Workspace` 已经成功迁移到 E 盘了。
+
+如果你的目的是方便重装系统后恢复数据，也可以考虑将 `.codex` 中的聊天记录、记忆和个人配置定期备份到 E 盘，同时保留 C 盘正常运行的原件。</pre></article><article><h2>K04 · 105　12.16　16:00:56</h2><b>栗子老师</b><pre>那不移动了，.codex留在C，那其他所有都已经迁移成功了吗？</pre></article><article><h2>K04 · 106　12.16　16:01:27</h2><b>呱胳膊</b><pre>对，呱胳膊刚刚重新核实了一遍，**除了你决定留在 C 盘的 `.codex`，其他计划迁移的内容都已成功迁移。**
+
+| 项目 | 状态 |
+|---|---|
+| 工作区 Workspace | ✅ E 盘 |
+| 生成成果 outputs | ✅ E 盘 |
+| 中间文件 work | ✅ E 盘 |
+| 工作区历史备份 | ✅ E 盘 |
+| 迁移工具及记录 | ✅ E 盘 |
+| 新建文件自动保存 | ✅ 实测通过 |
+| 桌面快捷方式 | ✅ 正常 |
+| 原有 1,668 个文件完整性 | ✅ 全部校验一致 |
+| `.codex` 用户数据 | ✅ 保留在 C 盘 |
+| 后台迁移任务 | ✅ 已停止 |
+
+### 最终目录结构
+
+```text
+C盘
+├── ChatGPT 和 Codex 程序本体
+├── 沙箱及系统服务
+├── 客户端数据
+└── .codex（聊天记录、记忆、配置等）
+
+〔路径略〕
+├── Workspace
+│   └── codex
+├── Backup
+├── Migration
+└── .codex（未启用的旧副本）
+```
+
+📁 打开 GPT 总目录〔链接略〕
+
+还有一个小尾巴，E 盘的 `.codex` 是之前迁移时复制的旧副本，目前没有被使用，可以考虑删除，约 252 MB。
+
+**我没有删除它，也不会再继续迁移 C 盘的 `.codex`。现在可以正常使用了。**</pre></article><article><h2>K04 · 107　12.16　16:03:01</h2><b>栗子老师</b><pre>可以删除掉吧，我只要留c盘的</pre></article><article><h2>K04 · 108　12.16　16:03:40</h2><b>呱胳膊</b><pre>已经删除 E 盘的 `.codex` 旧副本，放入回收站了。✅
+
+- C 盘 `.codex` 原件完整保留。
+- 聊天记录、记忆及个人配置未改动。
+- E 盘工作区联接正常。
+
+现在 〔路径略〕
+
+```text
+GPT
+├── Backup
+├── Migration
+└── Workspace
+```
+
+核实完毕，可以正常使用。</pre></article><article><h2>K04 · 109　12.16　16:03:52</h2><b>栗子老师</b><pre>〔附件略〕
+
+
+
+〔附件略〕</pre></article><article><h2>K04 · 110　12.16　16:03:55</h2><b>栗子老师</b><pre>这啥玩意儿？</pre></article><article><h2>K04 · 111　12.16　16:04:14</h2><b>呱胳膊</b><pre>我查了，这是一个**没有任何内容的空文件**。
+
+- 文件路径：`〔路径略〕`
+- 文件大小：0 字节
+- 创建时间：今天 15:36:29
+- 没有扩展名，也没有隐藏数据流。
+
+很可能是某个程序处理 `〔路径略〕` 路径时，没有正确处理空格，意外生成的空文件。具体是哪个程序创建的还无法确定。
+
+**可以删除，不会影响旁边的 `Ai Stuff` 文件夹。** 我暂时没动它。</pre></article><article><h2>K04 · 112　12.16　16:08:05</h2><b>栗子老师</b><pre>现在C盘还有什么垃圾吗，帮我看看</pre></article><article><h2>K04 · 113　12.16　16:09:38</h2><b>呱胳膊</b><pre>呱胳膊重新扫描了一遍 C 盘，现在已经清爽很多了，还有一些可以考虑清理的文件。
+
+## 一、目前 C 盘使用情况
+
+| 项目 | 上次扫描 | 本次扫描 |
+|---|---:|---:|
+| 总容量 | 298.9 GB | 298.9 GB |
+| 已使用 | 169.8 GB | 141.8 GB |
+| 剩余空间 | 129.1 GB | **157.1 GB** |
+| 使用率 | 56.8% | 47.5% |
+
+已经腾出了约 **28 GB**。
+
+## 二、优先考虑清理的文件
+
+我排除了游戏着色器、豆包和剪映。
+
+| 文件 | 占用 | 建议 |
+|---|---:|---|
+| Windows SDK 临时安装文件〔链接略〕 | 834 MB | 🟢 优先清理 |
+| 即梦更新安装包〔链接略〕 | 927 MB | 🟡 核实旧版本后清理 |
+| 即梦重复安装包〔链接略〕 | 232 MB | 🟢 已确认重复 |
+| DSH 更新安装包〔链接略〕 | 597 MB | 🟡 其中298 MB重复 |
+| 罗技 G HUB 缓存〔链接略〕 | 765 MB | 🟡 可考虑清理 |
+| 桌面伴侣流媒体缓存〔链接略〕 | 600 MB | 🟡 可能需要重新下载 |
+| Google 更新缓存〔链接略〕 | 539 MB | 🟡 等更新完成 |
+| AMD 芯片组安装解压目录〔链接略〕 | 198 MB | 🟡 核实后清理 |
+| ToDesk 安装程序〔链接略〕 | 105 MB | 🟢 安装完成后可清 |
+
+其中 Windows SDK 的临时文件，我已经逐个比对过，确认 **220 个文件、约 791 MB** 在其他安装目录存在内容完全相同的副本。
+
+DSH 和即梦的重复安装包也经过 SHA-256 校验确认。
+
+## 三、各种软件的网页缓存
+
+| 软件 | 缓存占用 |
+|---|---:|
+| 微信网页缓存 | 525 MB |
+| Wallpaper Engine 界面缓存 | 420 MB |
+| Chrome | 372 MB |
+| 即梦 | 352 MB |
+| 百度网盘 | 350 MB |
+| 米哈游启动器 | 322 MB |
+| 战网 | 330 MB |
+| Steam | 238 MB |
+| 网易 CC | 173 MB |
+| 酷狗音乐 | 164 MB |
+| QQ | 144 MB |
+
+合计约 **3.31 GB**。这些缓存可以通过各软件的清理功能处理，之后使用时可能重新生成。
+
+Wallpaper Engine 这里指的是界面缓存，你之前迁移到 E 盘的壁纸不在其中。
+
+## 四、这些东西虽然大，但建议别动
+
+| 文件 | 占用 |
+|---|---:|
+| Visual Studio 安装组件 | 2.54 GB |
+| Office 更新下载目录 | 1.26 GB |
+| Windows Package Cache | 962 MB |
+| AMD 游戏着色器 | 约 1.51 GB |
+| .NET 原生映像缓存 | 约 3.57 GB（此前核实） |
+
+## 五、呱胳膊的建议
+
+目前可以分成两档处理。
+
+- **保守清理**：重复安装包、确认无用的临时安装文件，预计约 1.3～1.5 GB。
+- **进一步清理**：再加上过期更新包和各软件可再生缓存，预计约 5～7 GB，具体取决于软件更新状态。
+
+你现在 C 盘已经有超过一半的剩余空间，没有必要为了腾空间牺牲游戏性能。
+
+本次扫描有部分系统保护目录无法访问。**没有删除任何文件，也没有动你的游戏着色器、豆包、剪映和 GPT 用户数据。**</pre></article><article><h2>K04 · 114　12.16　16:11:14</h2><b>栗子老师</b><pre>先给我保守清理</pre></article><article><h2>K04 · 115　12.16　16:12:15</h2><b>呱胳膊</b><pre>呱胳膊已经完成保守清理，**C 盘实际释放了 1.29 GB**。
+
+| 清理项目 | 清理数量 | 释放空间 |
+|---|---:|---:|
+| Windows SDK 重复临时文件 | 220 个 | 791 MB |
+| DSH 重复安装包 | 1 个 | 298 MB |
+| 即梦重复安装包 | 1 个 | 232 MB |
+| **合计** | **222 个** | **1.29 GB** |
+
+所有删除的文件均已确认存在内容完全相同的独立副本，清理后再次通过 SHA-256 校验。
+
+### 当前 C 盘状态
+
+- 总容量：298.9 GB
+- 剩余空间：**158.34 GB**
+- 空闲比例：53%
+
+### 以下内容全部保留
+
+- ✅ 游戏着色器及游戏文件
+- ✅ 豆包和剪映
+- ✅ GPT 和 Codex 用户数据
+- ✅ Windows 系统组件
+- ✅ 未确认重复的安装文件
+- ✅ 个人文件及聊天记录
+
+查看本次清理明细及保留副本位置〔链接略〕
+
+目前 C 盘空间很充裕，暂时没必要进行激进清理。</pre></article><article><h2>K04 · 116　12.16　16:15:26</h2><b>栗子老师</b><pre>即梦相关的都清理掉，我没有即梦了，还有罗技g hub缓存到底是什么有影响吗，桌面伴侣流是什么东西我完全没听说过，amd芯片组我更新安装过了，需要留吗？todesk我也早就安装好了，还有就是缓存删除会影响我的cookie吗，如果不影响也清除掉，至于你说的第四点，把文件夹链接发我，我打开检查一下</pre></article><article><h2>K04 · 117　12.16　16:19:10</h2><b>栗子老师</b><pre>&lt;〔标识略〕&gt;
+[{&quot;questionItemId&quot;:&quot;[\&quot;request_user_input_async\&quot;,\&quot;〔标识略〕\&quot;,0]&quot;,&quot;question&quot;:&quot;Chrome、Steam 和微信正在使用约 1.07 GB 缓存。为避免打断网页、游戏或聊天，你想怎么处理？&quot;,&quot;answer&quot;:&quot;先保留这三项&quot;}]
+&lt;/〔标识略〕&gt;</pre></article><article><h2>K04 · 118　12.16　16:19:44</h2><b>呱胳膊</b><pre>呱胳膊已经处理好了。按照你的要求，**Chrome、Steam、微信的缓存暂时保留，游戏着色器也没有动。**
+
+## 一、本次清理结果
+
+| 清理项目 | 大小 | 状态 |
+|---|---:|---|
+| 即梦客户端及相关残留 | 1.63 GB | ✅ 已移至回收站 |
+| ToDesk 安装程序 | 105 MB | ✅ 已移至回收站 |
+| 红果短剧视频及封面缓存 | 614 MB | ✅ 已清理 |
+| 百度网盘网页缓存 | 351 MB | ✅ 已清理 |
+| Wallpaper Engine 界面缓存 | 345 MB | ✅ 已清理 |
+| 战网网页缓存 | 332 MB | ✅ 已清理 |
+| 米哈游启动器缓存 | 322 MB | ✅ 已清理 |
+| 酷狗音乐网页缓存 | 164 MB | ✅ 已清理 |
+| QQ 网页缓存 | 150 MB | ✅ 已清理 |
+| 网易 CC 网页缓存 | 74 MB | ✅ 已清理 |
+
+本次直接释放约 **2.30 GB**，另有约 1.73 GB 在回收站中。
+
+目前 C 盘剩余空间约 **160.63 GB**。
+
+即梦独立客户端的残留已经清理，包括它自身的本地登录数据。豆包内置的即梦功能组件我保留了。
+
+## 二、罗技 G HUB 缓存到底是什么？
+
+📁 打开 G HUB 缓存目录〔链接略〕
+
+我检查了里面的 22 个文件，确实包含以下内容：
+
+- G HUB 软件更新程序
+- 罗技设备驱动安装包
+- 鼠标、键盘等设备的展示图片
+- 罗技软件运行组件
+- 摄像头设备缩略图
+
+你的鼠标 DPI、宏、按键等配置数据库则位于 这个目录〔链接略〕，其中有 `settings.db`。
+
+**删除这些缓存可能导致后续更新、修复或添加设备时需要重新下载组件。**
+
+目前占用 765 MB，目录需要管理员权限才能清理，而且 G HUB 正在运行，所以我没有动它。
+
+## 三、桌面伴侣流是什么？
+
+查清楚了，之前这个名称容易让人误解。
+
+它其实是 **红果免费短剧**。
+
+- 程序安装位置〔链接略〕
+- 本地数据目录〔链接略〕
+
+里面有 66 个缓存视频和 71 张缓存封面，已经清理。软件本体、数据库及登录信息仍然保留。
+
+## 四、AMD 芯片组安装文件需要留吗？
+
+我核实到你已经安装了 AMD 芯片组驱动，版本为 `〔标识略〕4`。
+
+| 文件夹 | 占用 | 建议 |
+|---|---:|---|
+| Chipset_Installer〔链接略〕 | 76 MB | 旧安装程序，可清理 |
+| Chipset_Software〔链接略〕 | 122 MB | 安装解压文件，一般可清理 |
+| AMD 正式安装组件〔链接略〕 | — | 必须保留 |
+
+前两个目录和显卡着色器没有关系。由于你问的是是否需要保留，我暂时还没删除它们。
+
+## 五、删除缓存会影响 Cookie 吗？
+
+**单独清理网页图片、脚本等资源缓存，通常不会清除 Cookie。**
+
+| 数据类型 | 是否建议清理 |
+|---|---|
+| Cache_Data | ✅ 可以 |
+| 网页图片缓存 | ✅ 可以 |
+| 视频临时缓存 | ✅ 可以 |
+| Cookies | ❌ 保留 |
+| Local Storage | ❌ 保留 |
+| Session Storage | ❌ 保留 |
+| IndexedDB | ❌ 保留 |
+| 登录凭据 | ❌ 保留 |
+
+Google 官方的缓存及 Cookie 说明〔链接略〕
+
+我清理其他软件网页缓存后，核实了涉及的 **17 个 Cookie 数据库，全部保留**。
+
+## 六、你要检查的第四点文件夹
+
+以下是上次提到的几个大目录，点击即可打开。
+
+| 目录 | 实际占用 | 文件夹链接 |
+|---|---:|---|
+| Visual Studio 安装组件 | 2.54 GB | 打开目录〔链接略〕 |
+| Office 更新下载文件 | 1.26 GB | 打开目录〔链接略〕 |
+| Windows Package Cache | 962 MB | 打开目录〔链接略〕 |
+| AMD DirectX 着色器缓存 | 1.36 GB | 打开目录〔链接略〕 |
+| AMD DXC 着色器缓存 | 152 MB | 打开目录〔链接略〕 |
+| .NET 32 位原生映像 | 672 MB | 打开目录〔链接略〕 |
+| .NET 64 位原生映像 | 2.91 GB | 打开目录〔链接略〕 |
+
+**以上七个目录全部没有动。** 你可以先打开看看，尤其是 Visual Studio 和 Office 的安装更新文件，之后我们再单独判断哪些值得清理。</pre></article><article><h2>K04 · 119　12.16　16:23:49</h2><b>栗子老师</b><pre>G HUB缓存给我删了，桌面伴侣流完全不要了全删寸草不留，amd除了正式组件其他都不要了，Chrome、Steam 和微信的缓存都删了</pre></article><article><h2>K04 · 120　12.16　16:26:34</h2><b>栗子老师</b><pre>&lt;〔标识略〕&gt;
+[{&quot;questionItemId&quot;:&quot;[\&quot;request_user_input_async\&quot;,\&quot;〔标识略〕\&quot;,0]&quot;,&quot;question&quot;:&quot;Chrome 还有打开的窗口。为避免丢失表单或中断下载，请保存需要的内容并从 Chrome 菜单点“退出”。退出后告诉我，我会立即清理它的网页缓存。&quot;,&quot;answer&quot;:&quot;先保留 Chrome 缓存&quot;}]
+&lt;/〔标识略〕&gt;</pre></article><article><h2>K04 · 121　12.16　16:28:34</h2><b>呱胳膊</b><pre>呱胳膊已经清理完成了绝大部分，Chrome 按你最新的要求保留。
+
+## 本次清理结果
+
+| 项目 | 清理大小 | 状态 |
+|---|---:|---|
+| 罗技 G HUB 缓存 | 765 MB | ✅ 已清空 |
+| 红果免费短剧 | 程序及本地数据 | ✅ 已卸载并清理残留 |
+| AMD 旧安装程序 | 76 MB | ✅ 已清理 |
+| AMD 芯片组解压文件 | 约 122 MB | ✅ 基本清空 |
+| Steam 网页缓存 | 180 MB | ✅ 已清理 |
+| 微信网页缓存 | 529 MB | ✅ 已清理 |
+| Chrome 缓存 | — | 按要求保留 |
+
+### 红果免费短剧
+
+已经检查并处理了：
+
+- 安装程序及安装目录
+- 本地用户数据和数据库
+- 视频、封面缓存
+- 开始菜单快捷方式
+- 卸载注册信息
+
+复查未发现其他明确属于红果的残留。部分删除项目仍可从回收站恢复。
+
+### AMD 剩余情况
+
+打开 AMD 残留目录〔链接略〕
+
+还有一个 826 字节的安装日志，以及受保护的 Detection 目录中的两个文件未清除。Windows 拒绝了部分操作，我没有强行修改系统权限。
+
+### 以下内容已确认保留
+
+- ✅ AMD 正式芯片组驱动
+- ✅ AMD 游戏着色器，约 1.51 GB
+- ✅ 罗技 G HUB 正式程序和鼠标配置数据库
+- ✅ 微信、Steam 的 Cookie
+- ✅ 微信聊天记录
+- ✅ Chrome 全部数据
+
+**目前 C 盘剩余约 164.07 GB。** 回收站尚未清空。</pre></article><article><h2>K04 · 122　12.16　16:40:08</h2><b>栗子老师</b><pre>好的，我们继续D2R的mod，还记得你总结的步骤吗？</pre></article><article><h2>K04 · 123　12.16　16:41:04</h2><b>呱胳膊</b><pre>记得，呱胳膊刚刚也重新读取了之前保存的移植计划、审计报告和实际游戏目录。
+
+我们的最终目标是：**以 D2R 3.4.95032 纯净原版为基础，将 PangLi2.0 的功能逐项移植进去，制作 PangLi3.0，同时完整保留暴雪新增的内容。**
+
+## 一、我们之前确定的移植原则
+
+- 禁止直接用旧版 TXT 覆盖新版。
+- 以旧版原版、PangLi2.0、3.4 原版进行三方对照。
+- 每项修改都要追踪关联文件，包括 TXT、Strings、模型、贴图、声音、动画、布局等。
+- 新增内容先检查行数限制、ID 冲突及引用关系。
+- 保留术士、新装备、新地图等 3.4 原版内容。
+- 每个阶段独立备份、核验、测试，可以随时回滚。
+- 以你的实测修改笔记、官方 MOD 介绍和数据文件指南作为依据。
+
+## 二、之前总结的八大阶段
+
+| 阶段 | 移植内容 | 状态 |
+|---|---|---|
+| A | 原版基线、差异审计、关联分析、备份 | 🟢 已完成第一轮 |
+| A+ | 3.4 全部原版 TXT 添加中文名称和编号 | 🟡 尚未完成 |
+| B | 基础运行环境、界面、仓库、盒子、腰带 | ⚪ 待进行 |
+| C | 小栗养成完整系统 | ⚪ 待进行 |
+| D | 职业、技能、属性、角色成长 | ⚪ 待进行 |
+| E | 装备、暗金、套装、符文之语、打造系统 | ⚪ 待进行 |
+| F | 佣兵、NPC、商店、赌博 | ⚪ 待进行 |
+| G | 新地图、怪物、BOSS、掉落系统 | ⚪ 待进行 |
+| H | 全面回归测试、兼容性检查、正式发布 | ⚪ 待进行 |
+
+其中 A+ 是你后来追加的准备工作。
+
+## 三、你 MOD 的四条核心地图路线
+
+之前根据你写的官方介绍，我们还单独整理了四条完整路线。
+
+1. **超级狗熊路线**  
+   泰摩高地深坑 → 高塔 → 监牢 → 地下墓穴 → 超级狗熊。
+
+2. **镜花水月路线**  
+   巴尔 → 世界之石大殿隐藏入口 → 镜花水月九层 → 七英雄及对应套装、召唤材料。
+
+3. **十殿阎王路线**  
+   镜花水月隐藏入口 → 地狱裂隙 → 前五殿 → 第五殿卷轴 → 后五殿。
+
+4. **胖胖牛路线**  
+   牛王 → 666 卷轴与回城书 → 混乱乐园九层 → 胖胖牛。
+
+每条路线都要连同入口、地图、怪物、技能、掉落和材料用途一起移植测试。
+
+## 四、之前发现的重要冲突
+
+这些我也记得。
+
+| 冲突 | 处理原则 |
+|---|---|
+| 地图 ID 137 | 旧版镜花水月一层与新版巨像之巅冲突，需要重新映射 |
+| 地图 ID 137–176 | 旧 MOD 新增的 40 个关卡编号需要全面核对 |
+| 技能 ID 379 | 与新版术士技能发生冲突 |
+| 属性 ID 379 | 涉及小栗强化属性，需要按字段分别处理 |
+| Red Portal 配方 | 3.4 的目的地与数量参数需要重新适配 |
+| Strings 编号 | 数十万编号仍然需要检查重复 ID 和 Key |
+| 装备孔数 | 同时涉及物品类型、宝石、配方以及 Loader 设置 |
+| 小栗养成 | 需要验证投喂、计数、转品、继承和存读档 |
+
+## 五、我们上次停在哪里？
+
+刚刚实际检查了你的游戏目录。
+
+📁 PangLi3.0 的 Excel 文件夹〔链接略〕
+
+**目前里面只有之前试移植的 `armor.txt`。**
+
+上次你最后要求的是：
+
+&gt; 将 PangLi3.0 的 Excel 全部换成 3.4 纯净原版 TXT，再按照 PangLi2.0 的规范添加编号和中文名称。
+
+具体规范为：
+
+| 列 | 要求 |
+|---|---|
+| 第一列 | 原版名称或原始字段 |
+| 第二列 | `*Id`，已有实际读取的 ID 则复用 |
+| 第三列 | `*Cn Names` |
+| 后续列 | 保留 3.4 原版数据 |
+
+翻译优先级：
+
+1. 你自己已经翻译过的名称。
+2. 旧版暗黑2的经典中文翻译。
+3. 术士等新增内容使用 3.4 原版 JSON 的简体中文翻译。
+
+之前已经完成了部分翻译程序和数据核对，但 **91 份原版 TXT 尚未全部生成并部署**。后来我们就转去整理电脑文件了。
+
+## 六、之前的资料也都还在
+
+- 完整移植计划及官方介绍核对〔链接略〕
+- PangLi3.0 开工基线〔链接略〕
+- 修改笔记及数据指南研读记录〔链接略〕
+- Armor 移植审计报告〔链接略〕
+- PangLi2.0 统一中文列记录〔链接略〕
+
+**我的建议是从 A+ 继续，把 3.4 的 91 份原版 TXT 全部整理好，建立干净、带中文注释的 PangLi3.0 基础版本，然后正式进入功能移植。**
+
+之前的工作没有丢，搬到 E 盘后也都能正常读取。</pre></article><article><h2>K04 · 124　12.16　16:50:32</h2><b>栗子老师</b><pre>删掉那个armor，把3.4原版txt都搬过来，按照我和你说的步骤，加上\*id和\*cn names，如已有id的就不要，然后使用旧版D2 1.13c的翻译，如果是D2R新加的物品（例如术士版本或者新的符文之语）就按照D2R原有的翻译，全部来一遍吧</pre></article><article><h2>K04 · 125　12.16　17:00:31</h2><b>呱胳膊</b><pre>呱胳膊已经全部处理完成，**91 份 3.4 原版 TXT 已经实际部署到 PangLi3.0 游戏目录。**
+
+📁 打开 PangLi3.0 的 Excel 文件夹〔链接略〕
+
+## 一、本次处理结果
+
+| 项目 | 结果 |
+|---|---:|
+| 之前移植的 armor.txt | ✅ 已备份并替换 |
+| 3.4.95032 原版 TXT | ✅ 91 份 |
+| 已添加中文注释 | 31,083 行 |
+| 原版分隔行 | 31 行，保留原样 |
+| 新增 `*Id` 的表格 | 64 份 |
+| 沿用原有编号或标识的表格 | 27 份 |
+| 原版游戏数据还原校验 | ✅ 91 份全部通过 |
+| PangLi2.0 | ✅ 未改动 |
+
+## 二、列格式
+
+按照之前约定的格式统一处理。
+
+例如 `armor.txt`：
+
+| name | *Id | *Cn Names | version |
+|---|---:|---|---|
+| Cap | 0 | 帽子 | 原版值 |
+| Blasphemous Grimoire | 216 | 亵渎魔典 | 原版值 |
+
+例如 `weapons.txt`：
+
+| name | *Id | *Cn Names |
+|---|---:|---|
+| Hand Axe | 0 | 手斧 |
+| Crystal Sword | 29 | 水晶剑 |
+
+已有实际 ID 的表格，例如 `monstats.txt`，保留原有标识，不重复添加编号。
+
+## 三、中文翻译
+
+我直接提取了你本机 D2SE 的 1.13c 补丁数据，并结合经典版中文 TBL 和本机 1.13c 双语补丁进行核对。
+
+部分实际翻译如下：
+
+| 原文 | 中文名称 |
+|---|---|
+| Buriza-Do Kyanon | 布理撒·多·凯南 |
+| Shaftstop | 谢夫特斯坦布 |
+| Hydra | 九头海蛇 |
+| Enigma | 谜团 |
+| Infinity | 无限 |
+| Insight | 眼光 |
+| Spirit | 精神 |
+| Grief | 悔恨 |
+| Fortitude | 刚毅 |
+
+其中部分经典译名与你之前举例的写法略有不同，这次按照实际提取的经典中文资料处理。
+
+没有官方物品名称的技术性表格，例如音效、飞弹、状态、计算公式等，则沿用之前核对过的中文注释，缺少的部分补充了中文用途说明。
+
+## 四、D2R 新增内容
+
+与 1.13c 对照后，确认了 **106 条新增或新启用的物品相关记录**，全部采用 3.4 原版 JSON 简体中文。
+
+| 表格 | 数量 |
+|---|---:|
+| armor | 15 |
+| misc | 18 |
+| uniqueitems | 36 |
+| setitems | 13 |
+| sets | 3 |
+| runes | 21 |
+| **合计** | **106** |
+
+包括术士装备、新暗金、新套装、破免护符及新版符文之语。
+
+## 五、备份及核验报告
+
+文件都保存在新的 E 盘工作区。
+
+- 带中文注释的完整91表备份〔链接略〕
+- 3.4纯净无注释原版91表〔链接略〕
+- 逐表数据核验报告〔链接略〕
+- 106条D2R新增内容翻译清单〔链接略〕
+- 全部31083行中文名称及来源〔链接略〕
+- 之前的armor备份〔链接略〕
+
+**最重要的校验已经通过：** 将所有新增注释去除并恢复原始列顺序之后，91 份 TXT 均与 3.4 原版逐字节一致。
+
+目前尚未进行游戏内加载测试。之前水晶剑变阔剑的外观测试 JSON 也没有动，因为它不属于 Excel 表格。
+
+至此，我们的 **A+ 阶段原版中文注释基线已经完成**。后续就可以在这套干净的基础数据上逐项移植胖栗 MOD 的功能了。</pre></article><article><h2>K04 · 126　12.16　17:01:43</h2><b>栗子老师</b><pre>水晶剑变阔剑已经测试通过，现在删掉，现在我要求pl3.0只留excel，其他以后再说，先全删</pre></article><article><h2>K04 · 127　12.16　17:02:44</h2><b>呱胳膊</b><pre>已经清理完毕，**PangLi3.0 现在只保留 91 份 Excel TXT。**
+
+```text
+PangLi3.0
+└── PangLi3.0.mpq
+    └── data
+        └── global
+            └── excel
+                └── 91份TXT
+```
+
+- ✅ 水晶剑变阔剑测试文件已移除
+- ✅ HD 资源目录已移除
+- ✅ D2RLoader 配置已移除
+- ✅ modinfo.json 已移除
+- ✅ dataversionbuild.txt 已移除
+- ✅ 91 份 TXT 校验通过，内容未变
+- ✅ PangLi2.0 和存档未动
+
+打开 PangLi3.0〔链接略〕 · 查看移出的文件备份〔链接略〕
+
+目前是纯净的中文注释数据基线，启动配置等以后再做。</pre></article><article><h2>K04 · 128　12.16　17:07:44</h2><b>栗子老师</b><pre>不不，
+D2RLoader 配置,modinfo.json,要保留！ataversionbuild.txt是做什么的?</pre></article><article><h2>K04 · 129　12.16　17:08:26</h2><b>呱胳膊</b><pre>已经恢复好了，呱胳膊刚才把启动配置也一起移走了。
+
+| 文件 | 当前状态 |
+|---|---|
+| `d2rloader\metadata.json` | ✅ 已恢复 |
+| `metadata.json.bak-1215` | ✅ 已恢复 |
+| `PangLi3.0.mpq\modinfo.json` | ✅ 已恢复 |
+| `crystal_sword.json` | ✅ 保持删除 |
+| `dataversionbuild.txt` | 暂未恢复 |
+
+## dataversionbuild.txt 是干什么的？
+
+这个文件用于记录 **MOD 所依据的游戏数据构建版本号**。
+
+你之前的文件里面只有一个数字：
+
+```text
+95032
+```
+
+我核实了，与你的 3.4 原版数据中的文件完全一致。
+
+根据 D2RLoader 官方 Wiki〔链接略〕，Loader 提供了 `GetModBuildVersion()` 接口读取这个文件。
+
+- 文件存在且内容正确，返回 `95032`。
+- 文件不存在或内容无效，返回 `0`。
+- 插件可以据此判断 MOD 的数据版本。
+
+它不会直接修改装备属性、技能、掉落或者怪物数据。
+
+**我建议保留这个文件。** 既然我们现在是基于 3.4.95032 制作 PangLi3.0，就应该明确记录这个版本，方便以后更新和判断兼容性。
+
+另外，我发现你目前的 `metadata.json` 里面，MOD 名称和作者仍然都是 `fengtu`，这部分我原样保留了，以后再统一修改。</pre></article><article><h2>K04 · 130　12.16　17:19:04</h2><b>栗子老师</b><pre>那就把dataversionbuild.txt也恢复回来吧，`metadata.json` 是干什么的？D2LOADER有错误吗？具体是做什么的？</pre></article><article><h2>K04 · 131　12.16　17:20:48</h2><b>呱胳膊</b><pre>已经恢复 dataversionbuild.txt〔链接略〕，内容为 `95032`，与3.4原版校验一致。
+
+呱胳膊顺便检查了你的 D2RLoader、官方文档和实际启动日志。
+
+## 一、metadata.json 是干什么的？
+
+📄 打开你的 metadata.json〔链接略〕
+
+它是 D2RLoader 使用的 MOD 元数据文件，相当于 MOD 的身份信息卡。
+
+你现在的内容是：
+
+```json
+{
+  &quot;schemaVersion&quot;: 1,
+  &quot;metadata&quot;: {
+    &quot;name&quot;: &quot;fengtu&quot;,
+    &quot;modVersion&quot;: &quot;1&quot;,
+    &quot;author&quot;: &quot;fengtu&quot;,
+    &quot;description&quot;: &quot;fengtu&quot;,
+    &quot;website&quot;: &quot;fengtu.org&quot;
+  },
+  &quot;d2rloader&quot;: {
+    &quot;version&quot;: &quot;1.4.1&quot;
+  }
+}
+```
+
+| 字段 | 含义 | 当前情况 |
+|---|---|---|
+| `schemaVersion` | 元数据格式版本 | 正常 |
+| `name` | MOD 名称 | ⚠️ 应改为你的 MOD 名称 |
+| `modVersion` | MOD 自身版本 | 建议改为 3.0 |
+| `author` | MOD 作者 | ⚠️ 仍为 fengtu |
+| `description` | MOD 介绍 | ⚠️ 仍为 fengtu |
+| `website` | MOD 官网 | ⚠️ 仍为 fengtu.org |
+| `d2rloader.version` | Loader 集成版本声明 | 1.4.1 |
+
+**目前这里明显还留着 fengtu 的信息。** 不过 JSON 格式正确，之前的 Loader 也成功读取了这些字段。
+
+## 二、D2RLoader 有错误吗？
+
+根据我刚刚检查的本机情况：
+
+| 检查项目 | 结果 |
+|---|---|
+| 游戏版本 | ✅ 3.4.95032 |
+| D2RLoader.exe | ✅ 1.4.1-beta |
+| D2RCore.dll | ✅ 1.4.1-beta |
+| 默认 MOD | ✅ PangLi3.0 |
+| MOD 数据版本 | ✅ 95032 |
+| 存档路径 | ✅ PangLi3.0/ |
+| metadata.json | ⚠️ 作者等信息不正确 |
+| mod.toml | ⚠️ 未找到 |
+| 全局插件 | 0 个 |
+| 全局补丁 | 0 个 |
+| 崩溃记录 | 0 个 |
+
+📄 查看实际启动日志〔链接略〕
+
+最近一次日志中没有发现明确的 ERROR、FATAL 或加载失败记录。
+
+其中有一条：
+
+```text
+[CONFIG] mod.toml    not found
+```
+
+表示没有找到 MOD 专属的这个配置文件。当次游戏依然进入了主循环并正常结束，因此当时没有阻止启动。
+
+不过最近的日志是 **12月15日** 的，目前新放进去的91份 TXT 还没有经过游戏启动验证。
+
+## 三、D2RLoader 具体能做什么？
+
+对于我们制作胖栗 MOD，它有以下几个重要用途。
+
+| 功能 | 用途 |
+|---|---|
+| MOD 加载 | 指定启动 PangLi3.0 |
+| TXT 编译 | 将 Excel TXT 编译成 BIN |
+| MOD 打包 | 将目录形式的 MPQ 打包 |
+| 插件加载 | 加载额外功能插件 |
+| JSON 补丁 | 支持额外补丁功能 |
+| 属性范围显示 | 显示装备属性可能出现的数值范围 |
+| 最大孔数显示 | 查看装备最大镶孔数量 |
+| 控制台 | 调试及执行 MOD 制作命令 |
+| 日志记录 | 排查加载错误及兼容性问题 |
+
+官方还提供了以下 MOD 制作命令：
+
+| 命令 | 作用 |
+|---|---|
+| `d2rl init` | 初始化 MOD |
+| `d2rl update` | 检查并补充 Loader 集成文件 |
+| `d2rl compile` | 编译 TXT 为 BIN |
+| `d2rl pack` | 打包 MOD |
+
+参考 D2RLoader 官方使用文档〔链接略〕。
+
+## 四、这几个配置文件有什么区别？
+
+以后我们制作 MOD 时，一定要分清楚。
+
+| 文件 | 负责内容 |
+|---|---|
+| `modinfo.json` | 游戏识别 MOD 名称及存档路径 |
+| `metadata.json` | Loader 识别 MOD 作者、介绍、版本等信息 |
+| `dataversionbuild.txt` | MOD 所依据的游戏数据版本 |
+| `d2rloader.toml` | Loader 全局功能设置 |
+| `mod.toml` | MOD 专属配置，当前未发现 |
+
+📄 打开你的 D2RLoader 全局配置文件〔链接略〕
+
+## 五、我建议以后这样填写 metadata.json
+
+```json
+{
+  &quot;schemaVersion&quot;: 1,
+  &quot;metadata&quot;: {
+    &quot;name&quot;: &quot;PangLi3.0&quot;,
+    &quot;modVersion&quot;: &quot;3.0&quot;,
+    &quot;author&quot;: &quot;胖栗&quot;,
+    &quot;description&quot;: &quot;暗黑破坏神2重制版·胖栗MOD 3.0&quot;,
+    &quot;website&quot;: &quot;&quot;
+  },
+  &quot;d2rloader&quot;: {
+    &quot;version&quot;: &quot;1.4.1&quot;
+  }
+}
+```
+
+作者和介绍可以由你最终确定，官网也可以填你之前给我的腾讯文档。
+
+**这次我只恢复了 `dataversionbuild.txt`，其他配置没有修改。** 我建议正式开始移植前，把这些基础身份信息先统一好。</pre></article><article><h2>K04 · 132　12.16　17:33:03</h2><b>栗子老师</b><pre>那就按照你说的把metadata.json改了，作者写胖栗，官网就填我之前给你的腾讯文档链接，另外mod.toml有必要新建吗？</pre></article><article><h2>K04 · 133　12.16　17:33:56</h2><b>呱胳膊</b><pre>已经修改并校验通过！
+
+📄 打开修改后的 metadata.json〔链接略〕
+
+```json
+{
+  &quot;schemaVersion&quot;: 1,
+  &quot;metadata&quot;: {
+    &quot;name&quot;: &quot;PangLi3.0&quot;,
+    &quot;modVersion&quot;: &quot;3.0&quot;,
+    &quot;author&quot;: &quot;胖栗&quot;,
+    &quot;description&quot;: &quot;暗黑破坏神2重制版·胖栗MOD 3.0&quot;,
+    &quot;website&quot;: &quot;〔链接略〕
+  },
+  &quot;d2rloader&quot;: {
+    &quot;version&quot;: &quot;1.4.1&quot;
+  }
+}
+```
+
+原来的 fengtu 信息已经全部替换。
+
+## mod.toml 有必要新建吗？
+
+**目前没有必要，但我建议正式发布胖栗3.0之前再建立。**
+
+我检查了你本机 D2RLoader 1.4.1-beta 的配置注释，确认部分核心功能允许 MOD 覆盖全局设置。
+
+| 配置文件 | 作用范围 |
+|---|---|
+| `d2rloader.toml` | 全局设置，影响多个 MOD |
+| `mod.toml` | 当前 MOD 的专属设置 |
+| `metadata.json` | 当前 MOD 的身份及版本信息 |
+
+以后我们可以考虑通过 `mod.toml` 统一胖栗 MOD 的专属功能，例如：
+
+- 装备最大孔数显示
+- 装备属性变量范围显示
+- 怪物掉落位置规则
+- 其他允许 MOD 覆盖的游戏机制
+
+这样发布给其他玩家时，可以减少不同玩家全局配置造成的体验差异。
+
+不过具体支持哪些字段，还需要按照当前版本逐项验证。
+
+你之前的启动日志已经证明，缺少 `mod.toml` 仍然可以进入游戏主循环，因此目前无需为了消除那条 `not found` 信息而建立空文件。
+
+**我的建议是先保持现状，等我们确定胖栗3.0需要哪些 Loader 功能后，再统一制作 `mod.toml`。** 这次没有新建它。</pre></article><article><h2>K04 · 134　12.16　17:34:48</h2><b>栗子老师</b><pre>行，按照你之前的步骤开始一步步迁移我的pl2.0吧</pre></article><article><h2>K04 · 135　12.16　22:06:33</h2><b>栗子老师</b><pre>继续</pre></article><article><h2>K04 · 136　12.16　22:12:22</h2><b>呱胳膊</b><pre>胖栗，呱胳膊已经把第一批内容正式移植进 **PangLi3.0** 了。
+
+### 当前进度
+
+| 阶段 | 内容 | 状态 |
+|---|---|---|
+| A | 3.4 原版 91 张 TXT、中文注释 | ✅ 已完成 |
+| B1 | 角色选择界面、ESC 菜单、方块查询箭头 | ✅ 已写入 |
+| B1 | 7 个资料页、152 条中文字符串、配套图片 | ✅ 已写入 |
+| B2 | `belts.txt` 全部腰带及无腰带 16 格 | ✅ 已写入 |
+| B3 | 大背包、大仓库、大方块 | 🔍 已预审 |
+| C | 小栗核心玩法 | 待移植 |
+
+### 运行测试
+
+D2RLoader 已成功编译数据表，但游戏在确认画面前退出了。空数据对照测试也出现相同情况，暂时无法确定原因。**游戏内实际效果仍待验证。**
+
+原版存档、PL2.0、其他 90 张 TXT 均未改动。
+
+### 下一步需要特别注意
+
+我发现了两个重要区别。
+
+- **仓库**：PL2.0 是个人仓库加七页共享仓库，3.4 新增了宝石、材料和符文分类，必须保留这些新功能。
+- **方块**：PL2.0 是 15×16，3.4 还额外在仓库界面内嵌了方块，需要同步适配键鼠和手柄。
+
+我不会直接覆盖旧文件。
+
+查看迁移进度与验收记录〔链接略〕 · 腰带298个字段逐项对照〔链接略〕</pre></article><article><h2>K04 · 137　12.16　22:17:27</h2><b>栗子老师</b><pre>对，那么我和3.4的仓库构造是否有不同？其次我想知道暴雪有没有明确说明或是你查找到了，游戏存档8kb限制已经解除？</pre></article><article><h2>K04 · 138　12.16　22:22:08</h2><b>呱胳膊</b><pre>胖栗，呱胳膊仔细对照了你的 PL2.0、3.4 原版文件、实际存档、D2RLoader 配置以及暴雪的更新公告。有些发现非常关键，尤其是仓库的构造。
+
+## 一、你的仓库和 3.4 确实有很大区别
+
+### 1. 容量对比
+
+| 项目 | PL2.0 | 3.4 原版 |
+|---|---:|---:|
+| 人物背包 | 15×8（120格） | 10×4（40格） |
+| 个人仓库 | 16×16（256格） | 10×10（100格） |
+| 共享仓库每页 | 16×16（256格） | 10×10（100格） |
+| 共享仓库页数 | 7页（键鼠界面） | 5页（术士资料片） |
+| 赫拉迪克方块 | 15×16（240格） | 3×4（12格） |
+| 宝石专属仓库 | 无 | 有 |
+| 材料专属仓库 | 无 | 有 |
+| 符文专属仓库 | 无 | 有 |
+| 仓库内置方块 | 无 | 有 |
+| 无腰带药水栏 | 16格 | 4格 |
+
+### 2. 仓库的底层界面结构
+
+你的 PL2.0 是这种排列方式：
+
+```text
+┌────┬────┬────┬────┬────┬────┬────┬────┐
+│个人│共享1│共享2│共享3│共享4│共享5│共享6│共享7│
+└────┴────┴────┴────┴────┴────┴────┴────┘
+                16×16
+```
+
+3.4 则采用了分类和分页结合的方式：
+
+```text
+┌──────┬──────┬──────┬──────┬──────┐
+│ 个人 │ 共享 │ 宝石 │ 材料 │ 符文 │
+└──────┴──────┴──────┴──────┴──────┘
+           ◀ 第1页 / 第5页 ▶
+
+                10×10
+
+          专属仓库内置方块
+```
+
+我在 3.4 的 `bankexpansionlayouthd.json` 中实际找到了这些新增控件。
+
+| 控件 | 作用 |
+|---|---|
+| `SharedStashTabContainer` | 共享仓库分页容器 |
+| `StashLeftArrow` | 上一页 |
+| `StashRightArrow` | 下一页 |
+| `CurrentSharedStashText` | 当前页数 |
+| `advancedstash_gems` | 宝石仓库 |
+| `advancedstash_materials` | 材料仓库 |
+| `advancedstash_runes` | 符文仓库 |
+| `advancedstash_horadriccube` | 仓库内置方块 |
+
+暴雪也在《术士君临》官方介绍〔链接略〕中明确介绍了新增仓库和材料堆叠功能。
+
+### 3. 我还发现了你旧版仓库的一个特殊情况
+
+我直接读取了你的共享仓库存档，结果如下。
+
+| 数据块 | PL2.0 记录的物品数量 |
+|---|---:|
+| 第1块 | 77 |
+| 第2块 | 36 |
+| 第3块 | 54 |
+| 第4块 | 0 |
+| 第5块 | 0 |
+| 第6块 | 0 |
+| 第7块 | 24 |
+| 第8块 | 0 |
+| 第9块 | 0 |
+
+你的旧版实际上存在三种不同的数量。
+
+- 键鼠界面定义了 **7个共享页**。
+- 手柄界面定义了 **3个共享页**。
+- 共享存档内实际存在 **9个数据块**。
+
+数据块数量与游戏可访问页数的对应关系还需要验证。特别是第七块确实存有物品，以后迁移存档时必须保护。
+
+## 二、8KB 存档限制到底有没有解除？
+
+**目前没有找到暴雪明确宣布解除 8KB 角色存档限制的官方说明。**
+
+不过，我查到了一些值得注意的新消息。
+
+### 官方资料
+
+我核对了以下公告。
+
+- 术士君临官方更新介绍〔链接略〕
+- 3.1.1 更新说明〔链接略〕
+- 3.4 更新说明〔链接略〕
+
+也检查了 3.2 和 3.3 的更新内容，均未发现明确说明角色存档容量由 8KB 提升至其他数值。
+
+### 社区资料
+
+2026 年 5 月，有玩家在讨论术士版本的存档问题时表示，角色存档上限可能已经从 **8KB 提升到了 16KB**。
+
+还有玩家尝试在个人仓库和背包中塞入共 140 件稀有戒指、项链，暂时没有发现物品消失。
+
+但这些反馈缺少实际存档字节数、版本对照及完整测试过程，无法作为确定结论。
+
+来源：Reddit 玩家测试与讨论〔链接略〕
+
+而在暴雪论坛，仍然有玩家反映 8KB 限制问题。
+
+来源：暴雪论坛关于存档大小限制的讨论〔链接略〕
+
+所以目前我的判断是：
+
+| 说法 | 核实结果 |
+|---|---|
+| 老版本存在 8KB 限制 | 有大量历史资料支持 |
+| 3.4 仍然是 8KB | 尚未实证 |
+| 术士版本提升至 16KB | 有玩家反馈，尚未证实 |
+| 暴雪彻底解除了限制 | 没有找到依据 |
+| D2RLoader 自动解除限制 | 没有找到明确依据 |
+
+## 三、你的实际存档有多大？
+
+我刚刚读取了你电脑上的实际文件。
+
+| 存档 | 实际大小 | 格式版本 |
+|---|---:|---:|
+| PL2.0 野蛮人 | 2,525 字节 | 99 |
+| PL2.0 法师 | 3,629 字节 | 99 |
+| PL2.0 共享仓库 | 7,077 字节 | 99 |
+| PL3.0 法师 | 1,007 字节 | 105 |
+| PL3.0 共享仓库 | 204 字节 | 105 |
+
+这里有一个非常重要的区别。
+
+**角色存档和共享仓库存档是分开保存的。**
+
+```text
+角色存档 .d2s
+├── 人物属性
+├── 技能
+├── 身上装备
+├── 人物背包
+├── 个人仓库
+├── 方块内物品
+└── 雇佣兵装备
+
+共享仓库 .d2i
+└── 各个共享仓库的数据
+```
+
+因此，扩大个人仓库、人物背包和方块，都会增加角色存档可能承受的数据量。
+
+增加共享仓库页数则不会直接占用角色 `.d2s` 的空间。
+
+## 四、你安装的 D2RLoader 恰好能派上用场
+
+我检查了你本机的配置。
+
+```toml
+[d2rcore.stash]
+add_shared_tabs = 0
+```
+
+配置文件明确注明了：
+
+- 支持额外增加共享仓库页数。
+- 术士版本最多可以配置到 1,000 页。
+- 当前额外增加的页数为 0。
+
+另外，D2RLoader 还提供扩展存档模式，支持插件注册最多 247 个自定义人物物品页面。但这种扩展存档有独立的格式和兼容性要求，不能据此认定普通角色存档的 8KB 限制已经解除。
+
+参考：D2RLoader 官方文档〔链接略〕及扩展物品页面开发文档〔链接略〕。
+
+## 五、我建议 PL3.0 这样设计
+
+| 功能 | 建议方案 |
+|---|---|
+| 人物背包 | 保留你的 15×8 |
+| 个人仓库 | 根据存档压力测试决定是否恢复 16×16 |
+| 共享仓库 | 恢复 16×16 |
+| 共享页数 | 利用 D2RLoader 扩展至 7 页或更多 |
+| 宝石仓库 | 保留 3.4 原版 |
+| 符文仓库 | 保留 3.4 原版 |
+| 材料仓库 | 保留 3.4 原版 |
+| 大方块 | 根据存档测试决定是否恢复 15×16 |
+| 仓库内置方块 | 同步适配 |
+| 手柄界面 | 与键鼠统一容量 |
+
+**我建议下一步先做存档容量压力测试。**
+
+完全可以使用独立的测试角色，逐步增加物品数据量，分别测试 7KB、8KB、9KB、12KB、16KB、17KB，检查游戏保存、退出、重新读取后是否存在物品消失、属性丢失或者存档损坏。
+
+这样才能弄清楚你这套 **3.4.95032 + D2RLoader 1.4.1-beta** 的实际承载能力，再决定胖栗3.0的仓库设计。
+
+本次只进行了检查和研究，没有修改任何游戏文件或存档。</pre></article><footer>← <a href="分卷-K04-03.html">PL3.0 · 03</a>　　<a href="分卷-K04-05.html">PL3.0 · 05</a> →</footer><footer>小呱记忆库　 ·　 私人阅读　 /　 本地版</footer></main><a id="up" href="#top">↑</a><script>
+function reveal(){let a=document.getElementById(location.hash.slice(1));if(a&&a.tagName==='ARTICLE'){if(a.hidden){let q=document.querySelector('input');q.value='';q.oninput()}let d=a.querySelector('details');if(d)d.open=true;a.scrollIntoView()}}
+let q=document.querySelector('input');if(q){let rows=Array.from(document.querySelectorAll('article'));q.oninput=()=>{let t=q.value.trim().toLowerCase(),n=0;for(let a of rows){a.hidden=!a.textContent.toLowerCase().includes(t);if(!a.hidden)n++}document.getElementById('qty').textContent=n+' / '+rows.length};q.oninput()}
+window.onhashchange=reveal;reveal()
+</script></html>
