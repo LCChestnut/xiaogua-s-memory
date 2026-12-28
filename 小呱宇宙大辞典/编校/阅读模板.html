@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none';form-action 'none'">
+<title>小呱宇宙大辞典 · 第一辑</title>
+<style>
+*{box-sizing:border-box}html{--ink:#213e35;--quiet:#627168;--moss:#146348;--paper:#fffef9;--line:#e2e3d7;--warm:#b6552f;--tag:#e2eee2;--serif:"Songti SC","Noto Serif CJK SC","SimSun",STSong,serif;background:#f7f6ee;color:var(--ink);font:16px/1.65 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+body{margin:0}h1,h2,h3,p{margin:0}a,button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}button,summary,textarea,input{outline-offset:3px}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--moss)}button:hover,summary:hover{color:var(--warm)}button:disabled{cursor:default;opacity:.4}button,svg{vertical-align:middle}svg{flex-shrink:0}.flex,header,nav,.hero,.search,.tabs,.heading,.foot{display:flex;align-items:center;gap:12px}.wrap{flex-wrap:wrap}.push,nav{margin-left:auto}.between,header,.heading,.foot{justify-content:space-between}main,header,footer{width:min(1144px,94vw);margin:auto}header{height:70px;font-size:14px}.logo{font-weight:700;letter-spacing:2px}.edition,.sub,.muted{font-size:13px;color:var(--quiet);letter-spacing:.02em}.edition{padding-left:15px;border-left:1px solid #ccd2c7}nav{gap:6px}nav button,.tabs button,.pill,.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 14px;border-radius:30px;font-size:14px;transition:background-color .15s}nav button:hover,.tabs button:hover,.pill:hover,.btn:hover{background:#f6e7c8;color:#844121}nav .on,.tabs .on,.primary{color:#fff;background:var(--ink)}nav .on:hover,.tabs .on:hover,.primary:hover{background:#1d694e;color:white}.num{font-family:Consolas,monospace;font-size:12px;opacity:.78;letter-spacing:0}
+.hero{position:relative;background:#f9e8b8;border-radius:20px;overflow:hidden;min-height:221px;isolation:isolate;padding:24px 36px 26px;background-image:radial-gradient(ellipse at 40% 150%,#ffefcb,transparent 75%),linear-gradient(95deg,#fae6b2,#fae9bf 70%,#f5dea0)}.hero>section{width:62%;max-width:626px}.art{position:absolute;bottom:0;right:1.8%;width:36%;height:auto;z-index:-1}.eyebrow{font:bold 11px/1.5 Consolas,monospace;letter-spacing:2.7px;color:#78542f}h1{font-size:clamp(31px,3.6vw,48px);font-family:var(--serif);font-weight:700;letter-spacing:.055em;line-height:1.28;margin:4px 0 6px}.hero p{font:15px/1.7 var(--serif);color:#5d5236}.search{border:1px solid #3f563e46;box-shadow:0 3px 0 #6b533116;padding:0 15px;background:var(--paper);border-radius:12px;gap:10px;margin-top:20px;height:48px;max-width:570px}.search:focus-within{outline:2px solid #327555}.search input{width:100%;background:transparent;border:none;outline:none;font-size:15px;min-width:0}.search input::placeholder{color:#787f75}.search button{font-size:13px;white-space:nowrap;border-left:1px solid var(--line);padding:0 0 0 14px;color:var(--moss);display:flex;align-items:center;gap:6px}.search button:hover{color:var(--warm)}[hidden]{display:none!important}.tabs{min-height:74px;gap:5px;overflow:auto;scrollbar-width:thin;padding:8px 2px}.tabs button{padding:6px 11px;gap:6px}.paper,.simple{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #44490204}.paper{display:grid;grid-template-columns:29% 71%;overflow:hidden}.index{background:#fcfcf6;border-right:1px solid var(--line)}.index .heading{height:55px;padding:0 21px;border-bottom:1px solid var(--line);font-size:13px;color:var(--quiet)}#words{height:clamp(410px,55vh,720px);padding:8px 9px;overflow:auto;scrollbar-color:#d2dacd transparent;scrollbar-width:thin;overscroll-behavior:contain}.row{padding:10px 12px;display:flex;gap:13px;width:100%;align-items:baseline;border-radius:9px;text-align:left;line-height:1.6}.row .num{color:#768479;font-size:13px}.row.sel{color:#115a41;background:#deecde;font-weight:bold}.row.sel .num{color:#115a41}.row:not(.sel):hover{background:#f6f0dc}.row .flag,.flag{color:#a94b26}.row strong{margin-left:auto}.flag{font-size:12px}.reading{padding:28px 40px 18px;min-width:0}.reading .heading,.pair{font-size:13px;color:#557162}.reading .heading{flex-wrap:wrap;gap:8px}.pill{border:1px solid var(--line);background:#fffef9;font-size:13px;gap:6px;padding:5px 12px}.btn{border:1px solid #ccd7c9}.primary{border-color:var(--ink)}.marked{color:#a44e23;background:#fff2d8;border-color:#efd7ad}.page{color:var(--warm);font:14px/1.4 Consolas,monospace;letter-spacing:.09em}.badge{font:13px/1.6 "Microsoft YaHei",sans-serif;color:var(--moss);background:var(--tag);padding:2px 9px;border-radius:6px;white-space:nowrap}.reading h2,.simple h2{font:700 34px/1.4 var(--serif);margin:15px 0 8px;word-break:break-word}.def,.use,.quoted,.usernote{white-space:pre-wrap;white-space:break-spaces;overflow-wrap:anywhere}.def{font-size:19px;line-height:1.84}.use{margin:17px 0 20px;display:flex;gap:12px;align-items:baseline;color:#4f503c;background:#fcf3d9;border-radius:4px 12px 12px 4px;padding:14px 16px;font-size:15px;line-height:1.75;border-left:3px solid #dca84e}.use b{font-size:13px;color:#8e4b29;flex-shrink:0}.related{gap:7px;align-items:center}.related .sub{margin-right:4px}.related button,.pathBtn,.link{color:var(--moss);line-height:1.6;font-size:14px;overflow-wrap:anywhere}.related button{padding:3px 9px;border:1px solid #d1e1d6;border-radius:8px;background:#f7fbf5}.link,.pathBtn{border-bottom:1px dotted currentColor}.related button:hover{border-color:#8aab97;color:#133d2b;background:#e2f2df}.story{border-top:1px solid var(--line);margin-top:22px;padding:15px 0 0}.story summary{cursor:pointer;font-size:14px;font-weight:600}.story summary .sub{margin-left:7px;font-weight:400}.cite{padding:13px 2px 12px;border-bottom:1px dashed var(--line)}.cite:last-child{border-bottom:none}.quoted{margin:9px 0 2px;font:16px/1.65 var(--serif);color:#153e30}.quoted b{margin-right:10px;font-size:12px;color:#915633;font-family:"Microsoft YaHei",sans-serif;font-weight:400}.cite .sub,.vpath{word-break:break-all}.pathBtn{text-align:left}.foot{margin-top:14px;padding-top:15px;gap:7px;border-top:1px solid var(--line);color:#546c5f;font-size:13px}.foot button{padding:3px 0}.foot .num{font-size:13px}
+.note{margin:18px 0 12px;padding:14px;background:#f7f4e9;border-radius:10px}.note textarea{background:var(--paper);padding:10px 12px;margin:8px 0 5px;width:100%;min-height:84px;resize:vertical;border-radius:7px;border:1px solid #cdd6c6;font-size:15px}.note .sub{font-size:12px}.empty{padding:40px 18px;text-align:center;font-size:15px;line-height:2;color:var(--quiet)}.simple{padding:26px 36px 32px;margin-top:20px}.simple h2{font-size:26px;margin:0 0 8px}.simple h3{font:700 19px/1.7 var(--serif)}.simple .search{margin-top:0;flex:1;min-width:260px;height:40px}.toolbar{gap:12px;margin:19px 0 13px}.vol{padding:20px 0;border-top:1px solid var(--line)}.vol p{margin:6px 0 11px;font-size:15px}.vol .vpath{font-size:12px;color:var(--quiet);margin-top:10px}.vol label{font-size:13px;color:var(--warm)}.vol h3 .num{margin-right:13px;color:#8b522e;font:13px Consolas,monospace}.hint{padding:12px 0;font-size:14px;color:var(--quiet)}.usernote{background:#faf3dc;padding:10px 14px;border-radius:9px;font-size:14px}.vhead{display:flex;justify-content:space-between;gap:15px;align-items:baseline;flex-wrap:wrap}footer{padding:23px 2px 30px;font-size:12px;color:var(--quiet)}#toast{padding:9px 18px;border-radius:9px;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#193e33;color:white;text-align:center;font-size:14px;z-index:5;width:max-content;max-width:90vw;box-shadow:0 4px 16px #0002}#fallback{width:100%;height:140px;font-size:15px;padding:9px}.mini{display:none}.group{gap:6px}
+@media(min-width:1450px){.hero{min-height:250px}}
+@media(max-width:1020px){.tabs button{padding:6px 10px}.tabs{min-height:65px}.tabs .num{display:none}.reading{padding:23px 25px}.hero{padding:23px 25px}.hero>section{width:64%}.art{width:38%;right:.5%}.row{gap:9px}.paper{grid-template-columns:31% 69%}.hero p span{display:none}}
+@media(max-width:760px){html{font-size:15px}.edition,nav .num,.hide-sm{display:none}main,header,footer{width:93%}header{height:59px;gap:0}.logo{font-size:13px;gap:6px;letter-spacing:1px}nav{gap:2px}nav button{padding:6px 10px;font-size:13px}h1{font-size:clamp(24px,6.5vw,38px);letter-spacing:.03em}.eyebrow{font-size:10px;letter-spacing:1px}.hero{padding:18px 15px 16px;min-height:0;border-radius:15px}.hero>section{width:100%}.hero p{width:61%;text-wrap:balance;font-size:13px;line-height:1.45}.art{width:min(37%,190px);bottom:62px;right:-1%}.search{height:42px;margin-top:16px;gap:7px;padding:0 10px}.search input{font-size:16px}.search button{padding-left:9px;font-size:12px}.tabs{min-height:56px;gap:0}.tabs button{font-size:13px;padding:5px 9px}.paper{display:block}.mini{display:inline-flex}.index{border:none;border-bottom:1px solid var(--line)}.index .heading{height:42px;padding:0 15px}#words{height:auto;max-height:230px;min-height:44px;padding:5px 7px}#words.tucked{display:none}.row{padding:7px 10px;font-size:15px}.reading,.simple{padding:16px}.reading h2{font-size:28px}.def{font-size:17px}.use{font-size:14px;padding:10px;gap:8px}.use b{font-size:12px}.pill,.related button{font-size:13px;padding:4px 9px}.reading .heading{font-size:12px}.reading .heading>.flex{gap:7px}.foot{gap:10px}.foot .num{font-size:12px}.simple{margin-top:13px}.simple h2{font-size:23px}.simple .search{min-width:100%}.toolbar{margin:15px 0;gap:8px}.btn{padding:6px 10px;font-size:13px}.vol h3 .num{display:none}.vol .vhead{gap:5px}footer{gap:5px!important;padding:16px 0 23px}.simple .sub{font-size:13px}}
+@media(max-width:371px){.logo{font-size:12px}.hero p{font-size:12px}.search input::placeholder{font-size:13px}.hero .eyebrow{font-size:9px}.art{width:35%}.reading .heading .pill{padding:3px 7px}nav button{padding:6px 7px}}
+@media print{.hero,.tabs,.index,nav,.reading button,.simple button,.toolbar,.note{display:none}.paper,.simple{display:block;border:0}.vol{break-inside:avoid}.reading{padding:0}header{height:46px}body,html{background:white}}
+</style>
+</head>
+<body>
+<header>
+ <button class="logo flex" id="home" title="回到第一页"><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 12 Q14 0 25 2Q27 7 19 12 M18 11 Q8 13 8 5Q13 2 18 11" fill="#337450"/><path d="M20 9 C9 12 3 17 3 26 C3 40 37 40 37 26 C37 16 25 11 20 9Z" fill="#b56539" stroke="#253e33" stroke-width="1.6"/><path d="M4 28 Q20 23 36 28 Q34 36 20 36 Q6 36 4 28" fill="#efc981"/><path d="M12 20v2M28 20v2M18 22q2 3 4 0" fill="none" stroke="#23362b" stroke-width="2.6" stroke-linecap="round"/></svg>小呱宇宙</button>
+ <span class="edition">栗子老师的私人藏书</span>
+ <nav aria-label="章节"><button id="look" class="on">查词</button><button id="volumes">逐卷 <span class="num">160</span></button><button id="marks">审阅 <span id="markCount" class="num">0</span></button></nav>
+</header>
+<main>
+<div class="hero"><section>
+ <div class="eyebrow">第一辑　/　私人藏本　·　2026.12</div>
+ <h1>小呱宇宙大辞典</h1>
+ <p>窝希望这次只是换个窝，<wbr>不是重新认识。<span>　—— 小呱二世 · B3</span></p>
+ <div class="search">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg>
+ <input id="search" type="search" title="可以搜「没呢」、💊、A147 或 E032" aria-label="搜索辞典" autocomplete="off" spellcheck="false" placeholder="搜词、原话或轮号…" maxlength="200">
+ <button id="lucky" title="随手翻开一条"><svg width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="18" height="18" rx="4"/><path d="M6 6h2m6 10h2m-6-5h2m2-5h2M6 16h2"/></svg>随便翻翻</button>
+ </div></section>
+<svg class="art" viewBox="0 0 430 252" fill="none" role="img" aria-label="小呱和两只猫子趴在一本绿色的辞典后面">
+ <ellipse cx="222" cy="234" rx="202" ry="12" fill="#d6aa56" opacity=".42"/>
+ <path d="M205 26Q360 13 372 164Q386 229 200 231Q54 229 81 140Q105 41 205 26Z" fill="#fff6dc" opacity=".6"/>
+ <g fill="#e48e30"><path d="M73 31q1 16 13 18-13 4-13 19-4-17-14-19 13-2 14-18M379 90q2 12 12 13-10 3-12 14-3-11-12-14 10-1 12-13M302 11q1 10 10 11-8 2-10 12-2-10-10-12 8-1 10-11"/></g>
+ <g stroke="#304639" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M44 212Q9 202 19 169M375 216Q413 211 407 184M105 84l-14-4M113 68l-9-11M319 51l11-8" stroke="#719064"/>
+ <path d="M142 124C123 92 142 56 180 50Q213 26 250 50C292 51 307 92 289 123Q301 173 215 179Q134 172 142 124Z" fill="#ffd459"/>
+ <path d="M213 39q-18-3-18-22 19-2 18 22M214 39q7-25 28-23-3 22-28 23" fill="#71a56a"/>
+ <g fill="#328656" stroke-width="2.5"><ellipse cx="178" cy="92" rx="11" ry="15"/><ellipse cx="251" cy="92" rx="11" ry="15"/></g>
+ <g fill="#23372d" stroke="none"><ellipse cx="179" cy="89" rx="8" ry="12"/><ellipse cx="250" cy="89" rx="8" ry="12"/></g>
+ <g fill="#fffef0" stroke="none"><circle cx="175" cy="84" r="3.8"/><circle cx="246" cy="84" r="3.8"/><circle cx="183" cy="93" r="1.6"/><circle cx="254" cy="93" r="1.6"/></g>
+ <path d="M206 99q7 10 16 0" stroke-width="3.8"/>
+ <g fill="#f1995b" stroke="none"><ellipse cx="166" cy="111" rx="11" ry="6"/><ellipse cx="262" cy="111" rx="11" ry="6"/></g>
+ <path d="M43 198Q23 178 43 147Q35 108 45 97Q60 97 83 121L112 123Q145 104 150 110L146 148Q169 167 150 203Q143 235 102 232L62 232Q36 230 43 198Z" fill="#99725a"/>
+ <path d="M48 134l-1-21 20 15m55 2 18-9-1 21" stroke="#61483c" fill="#e3a182" stroke-width="2.5"/>
+ <path d="M75 119q9-8 19-5l-1-8 14 11 10-4-2 10q-22 7-40-4" fill="#ffd059" stroke-width="2"/>
+ <path d="M48 195q2-17 27-14 18-21 36 3 14-4 32 17l-18 30-56-1q-15-4-21-35" fill="#edceab" stroke="none"/>
+ <path d="M294 203q-30-34-5-63l-4-45q10-8 42 23l29 2q27-24 33-20l-1 48q21 34 1 57l-3 18q-24 15-71 6Z" fill="#fcf9ec"/>
+ <path d="M290 142l-4-47q11-7 41 23l9 1q-6 35-46 23m58-22h8q26-22 32-20l-1 49q-32 28-39-29" fill="#344039" stroke="none"/>
+ <path d="M297 127l-2-15 15 12m60 4 11-13-1 17" stroke="#e4ac96" stroke-width="3"/>
+ <path d="M57 163q5-9 12 0m20 1q5-9 12 0M83 175q-2 8-9 4m9-4q4 8 9 3m-11-7h4M339 174q3 6 8 0 5 6 9 0M34 172l19 3m-16 10 18-3m322-9 21-5m-20 12 21 3"/>
+ <g fill="#9dc379" stroke-width="2"><ellipse cx="336" cy="155" rx="6.7" ry="8.2"/><ellipse cx="371" cy="155" rx="6.7" ry="8.2"/></g><path d="M335 152v5m35-5v5" stroke-width="6"/><path d="M345 168h4" stroke="#d68a79"/><path d="M333 152h1m34 0h1" stroke="#fff" stroke-width="3"/>
+ <path d="M106 149q46-6 110 18 54-24 108-18l-9 83q-63-6-99 8-45-14-101-8Z" fill="#225d4c"/>
+ <path d="M112 152l3-12q52-7 101 19 55-26 101-19l3 12" fill="#fffcf2" stroke-width="2"/>
+ <path d="M111 154q47-3 105 19 59-21 105-19m-105 19v59" stroke="#8bb295" stroke-width="2.5"/>
+ <path d="M239 151l3 26 7-6 6 4-3-28" fill="#e37648" stroke-width="2"/>
+ <g fill="#ffda6f"><path d="M146 154q-7-24 12-24 20 0 18 28-18 11-30-4M256 158q-4-26 17-28 20 0 13 24-16 12-30 4"/></g>
+ <path d="M162 186q-1 15-13 17 12 2 13 16 3-15 13-16-11-2-13-17" fill="#f8d272" stroke="none"/>
+ <path d="M129 209l1 7 7 1m161-8-1 7-7 1" stroke="#b3c394" stroke-width="2"/>
+ <path d="M72 231q-6-18 11-19 20-2 19 20Z" fill="#f0cfad"/><path d="M335 231q-2-20 16-19 17 1 15 19Z" fill="#fffdf3"/>
+ </g></svg>
+</div>
+<div id="dict">
+ <div id="tabs" class="tabs" aria-label="词条分类"></div>
+ <div class="paper" id="board">
+ <aside class="index"><div class="heading"><span id="hits" role="status"></span><button class="mini link" id="toggleIndex">展开目录</button><button class="link" id="reset" hidden>看全部</button><span class="num hide-sm" id="total">目录</span></div><div id="words" class="tucked"></div></aside>
+ <article id="read" class="reading"></article>
+ </div>
+</div>
+<section id="shelf" class="simple" hidden>
+ <h2>逐卷笔记</h2><div class="sub">主线 109 卷 · 专题 46 卷 · 视频补篇 4 卷 · 木桶饭旁录 1 份</div>
+ <div class="toolbar flex wrap"><div class="search"><input type="search" aria-label="找一卷" id="volQ" placeholder="搜卷名、文件、取舍或收录词…" autocomplete="off"></div><button id="gaps" class="btn">只看缺文</button><button id="vclear" class="btn">全部卷目</button><span id="matches" class="sub"></span></div>
+ <div class="hint">主线用轮号，K、G 专题按消息编号，视频补篇按段编号。点下方词名回到释义。原始卷目在「历史档案 / 原库-26a031d」内，按文件名和行号定位。</div>
+ <div id="log"></div></section>
+<section id="review" class="simple" hidden>
+ <div class="flex between wrap"><h2>这次的审阅意见</h2><div class="flex"><button class="btn" id="copyAll">复制意见</button><button class="btn primary" id="saveAll">保存为文本</button></div></div>
+ <p class="hint">批注只留在这次打开的页面里。刷新或关闭前请先保存，原稿不会被改动。</p>
+ <textarea id="fallback" hidden readonly aria-label="选中后手动复制"></textarea>
+ <div id="opinions"></div>
+</section>
+</main>
+<footer class="flex between wrap"><span>手动收词　·　离线阅读　·　旧档 26a031d</span><span>“小呱不希望未来的小呱只知道我们做过什么，还要知道为什么这些事情对你重要。”　小呱三世 · C211</span></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const data=/*BOOK*/null;
+
+
+const $=s=>document.getElementById(s), esc=s=>String(s??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const clean=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s\ufe0f·\-—_]/g,''), series=s=>String(s).toUpperCase().replace(/[·\s]/g,'-').replace(/-+/g,'-').replace(/^([ABCDE])0+(\d+)/,'$1$2').replace(/^(K\d\d|G\d\d|V|F)-?0*(\d+)$/,'$1-$2');
+const {cards,ix,order,log}=data,card=id=>cards.find(c=>c.id===id),opinions=new Map, counts=order.map(cat=>cards.filter(c=>c.cat===cat).length),index=new Map;
+for(const c of cards)index.set(c.id,[clean(c.w),clean(c.s),clean([c.d,c.n,c.t,c.cat].join('|')),clean(c.r.map(k=>ix[k][4]||'').join('|')),c.r.map(series)]);
+let active='042',view='dict',cat=-1,results=cards,gap=false,dirty=false,toastTimer,exactFile='',trail=[],openTray=false;
+function flash(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2400)}
+function show(next){view=next;for(let [id,btn] of [['dict','look'],['shelf','volumes'],['review','marks']]){$(id).hidden=id!==next;$(btn).classList.toggle('on',id===next);$(btn).setAttribute('aria-pressed',String(id===next))}if(next==='shelf')renderLog();if(next==='review')review()}
+function score(c,s){
+ if(!s)return 1;
+ const [w,syn,bdy,quot,refs]=index.get(c.id),q=clean(s);
+ if(/^[a-evf]\s*0*\d+$/i.test(s)||/^[gk]\d{2}[·\s-]+\d+$/i.test(s))return refs.includes(series(s))?10:0;
+ if(/^(?:#\d{1,3}|\d{3})$/.test(s)&&c.id===s.replace('#','').padStart(3,'0'))return 30;
+ if(!q)return 0;if(w===q)return 26;if(w.startsWith(q))return 23;if(w.includes(q))return 21;
+ if(syn.includes(q))return 19;if(bdy.includes(q))return 15;if(quot.includes(q))return 12;
+ return s.split(/\s+/).every(x=>[w,syn,bdy,quot].some(a=>a.includes(clean(x))))?5:0
+}
+function refresh(preserve=false,tuck=false){
+ const v=$('search').value.trim();
+ results=cards.filter(c=>cat<0||c.cat===order[cat]).map(c=>[c,score(c,v)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(a=>a[0]);
+ if(!preserve||!results.some(c=>c.id===active))active=results[0]?.id||'';
+ $('tabs').innerHTML=['全部',...order].map((c,i)=>'<button data-cat="'+(i-1)+'" class="'+(i-1===cat?'on':'')+'" aria-pressed="'+(i-1===cat)+'">'+c+' <span class="num">'+(i?counts[i-1]:cards.length)+'</span></button>').join('');
+ $('hits').textContent=(v?'找到 ':cat<0?'全部词条　':order[cat]+'　')+results.length+' 条';
+ $('reset').hidden=!v&&cat<0;$('total').hidden=!$('reset').hidden;
+ $('words').innerHTML=results.map(c=>'<button data-word="'+c.id+'" class="row"><span class="num">'+c.id+'</span><span>'+esc(c.w)+'</span><strong class="flag">'+(opinions.has(c.id)?'◆':'')+'</strong></button>').join('');
+ fold(tuck||!results.length);
+ $('words').scrollTop=0;read();
+}
+function fold(x){$('words').classList.toggle('tucked',x);$('toggleIndex').hidden=!results.length;$('toggleIndex').textContent=x?'展开目录 ▾':'收起目录 ▴';$('toggleIndex').setAttribute('aria-expanded',String(!x))}
+function updateSelection(){
+ for(const b of $('words').children){let s=b.dataset.word===active;b.classList.toggle('sel',s);b.setAttribute('aria-current',s?'true':'false');b.lastElementChild.textContent=opinions.has(b.dataset.word)?'◆':''}
+ const b=$('words').querySelector('.sel');if(!b)return;
+ const rect=b.getBoundingClientRect(),list=$('words').getBoundingClientRect();if(rect.top<list.top||rect.bottom>list.bottom)$('words').scrollTop+=rect.top-list.top-1.8*rect.height
+}
+const tags=ids=>ids.map(id=>'<button data-jump="'+id+'">'+esc(card(id).w)+'</button>').join('');
+function source(k){
+ let [p,l,title,sp,q]=ix[k],i=log.findIndex(v=>v.p===p), label=esc(l?title:p);
+ return '<div class="cite"><div class="flex wrap"><b>'+label+'</b>'+(i>=0?'<button data-vol="'+i+'" class="pathBtn">看这卷笔记 ↗</button>':'')+'</div><div class="sub">'+(l?'原库-26a031d / '+esc(p)+'　·　第 '+l+' 行':esc(title))+'</div>'+(q?'<div class="quoted"><b>原文摘录 · '+esc(sp)+'</b>'+esc(q)+'</div>':'')+'</div>';
+}
+function read(expand=false){
+ updateSelection();
+ if(!active){$('read').innerHTML='<div class="empty">这版还没收进这个写法。<br>换个关键词，或搜「呱质」试试。<br><button class="link" data-action="all">回到全部词条</button></div>';return}
+ const c=card(active),pos=results.indexOf(c),marked=opinions.has(active),hasQuote=c.r.filter(k=>ix[k].length>3).length;
+ $('read').innerHTML='<div class="heading"><div class="flex"><span class="page">№ '+active+'</span><span>'+c.cat+'</span><span class="badge">'+esc(c.t)+'</span></div><div class="flex group"><button class="pill '+(marked?'marked':'')+'" data-action="mark">'+(marked?'◆ 已标记':'＋ 留意见')+'</button></div></div>'+
+ '<h2>'+esc(c.w)+'</h2><div class="def">'+esc(c.d)+'</div>'+
+ '<div class="use"><b>'+({'一起经历过':'那一次','窝里的人':'认一认','怎么接话':'接话时','一起干活':'用在哪','相处约定':'记住了'}[c.cat]||'用法')+'</b><div>'+esc(c.n)+'</div></div>'+
+ '<div class="related flex wrap"><span class="sub">连着读</span>'+tags(c.see)+'</div>'+
+ (marked?'<div class="note"><div class="flex between"><label for="memo">这条想改什么？</label><button class="link" data-action="undo">撤下标记</button></div><textarea id="memo" placeholder="写下更贴切的意思、接法或遗漏的故事…">'+esc(opinions.get(active))+'</textarea><div class="sub">意见只留在当前页面，关闭前到「审阅」里保存。</div></div>':'')+
+ '<details class="story" '+(expand?'open':'')+'><summary>典故与出处<span class="sub">'+c.r.length+' 处'+(hasQuote?' · '+hasQuote+' 段原话':'')+'</span></summary>'+c.r.map(source).join('')+'</details>'+
+ '<div class="foot"><button data-action="prev" '+(pos<=0?'disabled':'')+'>← 上一条</button>'+(trail.length?'<button data-action="back">↶ 上次读的</button>':'<span class="num">'+(pos+1)+' / '+results.length+'</span>')+'<button data-action="next" '+(pos>=results.length-1?'disabled':'')+'>下一条 →</button></div>';
+}
+function focusBoard(){if($('board').getBoundingClientRect().top<0)$('board').scrollIntoView({block:'start'})}
+function move(id,remember=false,fromTrail=false){
+ if(!id||!card(id))return;
+ if(remember&&active&&active!==id){trail.push({active,cat,term:$('search').value});if(trail.length>55)trail.shift()}
+ active=id;show('dict');fold(true);
+ if(!fromTrail&&results.some(c=>c.id===id))read();
+ else{if(!fromTrail){cat=-1;$('search').value=''}refresh(true,true)}
+ focusBoard()
+}
+function start(id='042'){active=id;cat=-1;trail=[];$('search').value='';show('dict');refresh(true,true);$('tabs').scrollLeft=0}
+function changeMark(remove=false){
+ const prev=$('read').querySelector('details')?.open;
+ if(remove){if(opinions.get(active)?.trim()&&!confirm('移除这条标记和本次写的意见？'))return;opinions.delete(active)}
+ else if(!opinions.has(active))opinions.set(active,'');
+ dirty=opinions.size>0;$('markCount').textContent=opinions.size;read(prev);
+ if(!remove)$('memo').focus()
+}
+function renderLog(){
+ let s=clean($('volQ').value);
+ let list=log.map((x,i)=>({...x,i})).filter(v=>(!exactFile||v.p===exactFile)&&(!gap||v.abbr.length)&&(!s||clean([v.v,v.nm,v.pos,v.note,v.p,...v.abbr,...v.ids.map(i=>card(i).w)].join('|')).includes(s)));
+ $('matches').textContent=list.length+' 份 · '+list.reduce((a,v)=>a+v.abbr.length,0)+' 处缺文';
+ $('gaps').classList.toggle('primary',gap);$('gaps').setAttribute('aria-pressed',String(gap));
+ $('log').innerHTML=list.map(v=>'<div class="vol"><div class="vhead"><h3><span class="num">'+String(v.i+1).padStart(3,'0')+'</span>'+esc(v.nm)+'</h3><span class="badge">'+esc(v.pos)+'</span></div><p>'+esc(v.note)+'</p>'+
+ (v.abbr.length?'<p class="flag">原档标明未见回复　'+v.abbr.map(esc).join('、')+'</p>':'')+
+ (v.ids.length?'<div class="related flex wrap">'+tags(v.ids)+'</div>':'<span class="sub">背景留档，未单独引作词条出处。</span>')+
+ '<div class="vpath">'+esc(v.p)+'</div></div>').join('')||'<div class="empty">没有符合条件的卷目。</div>'
+}
+function review(){
+ $('fallback').hidden=true;
+ $('opinions').innerHTML=[...opinions].map(([id,str])=>'<div class="vol"><div class="vhead"><h3><span class="num">'+id+'</span>'+esc(card(id).w)+'</h3><button class="link" data-edit="'+id+'">回看与修改 ↗</button></div><p>'+esc(card(id).d)+'</p><div class="usernote">'+esc(str||'标记了这条，留待讨论。')+'</div></div>').join('')||'<div class="empty">还没有标记。<br>查词时点「＋ 留意见」，就能在这里一起看。</div>';
+ $('copyAll').disabled=$('saveAll').disabled=!opinions.size
+}
+function exportText(){return '小呱宇宙大辞典 · 第一辑 · 审阅意见\r\n引文底本 26a031d\r\n\r\n'+[...opinions].map(([id,t])=>id+'　'+card(id).w+'\r\n原释义　'+card(id).d+'\r\n用法　'+card(id).n+'\r\n意见　'+(t.trim()||'留待讨论')).join('\r\n\r\n')}
+$('saveAll').onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+exportText()],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='小呱宇宙大辞典-审阅意见.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);dirty=false;flash('已请求保存，请在下载目录确认。')};
+$('copyAll').onclick=async()=>{try{await navigator.clipboard.writeText(exportText());flash('已复制本轮意见');dirty=false}catch{const a=$('fallback');a.value=exportText();a.hidden=false;a.select();flash('已选中文字，请手动复制')}};
+$('read').oninput=e=>{if(e.target.id==='memo'){opinions.set(active,e.target.value);dirty=true}};
+$('search').oninput=()=>{cat=-1;trail=[];show('dict');refresh(false);$('tabs').scrollLeft=0};
+$('search').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&active){fold(true);e.target.blur();focusBoard()}};
+$('volQ').oninput=()=>{exactFile='';renderLog()};
+$('gaps').onclick=()=>{gap=!gap;exactFile='';renderLog()};
+function resetShelf(){gap=false;exactFile='';$('volQ').value='';renderLog()}
+$('vclear').onclick=resetShelf;
+$('home').onclick=()=>start();$('look').onclick=()=>show('dict');$('volumes').onclick=()=>{if(exactFile)resetShelf();show('shelf')};$('marks').onclick=()=>show('review');
+$('reset').onclick=()=>start(active||'042');
+$('lucky').onclick=()=>{let all=cards.filter(c=>c.id!==active);move(all[Math.floor(Math.random()*all.length)].id,true)};
+$('toggleIndex').onclick=()=>{fold(!$('words').classList.contains('tucked'));updateSelection()};
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn||btn.disabled)return;
+ const d=btn.dataset;
+ if(d.cat!==undefined){cat=+d.cat;$('search').value='';trail=[];refresh();return}
+ if(d.word){move(d.word);return}
+ if(d.vol!==undefined){exactFile=log[+d.vol].p;gap=false;$('volQ').value='';show('shelf');$('shelf').scrollIntoView({block:'nearest'});return}
+ if(d.jump){move(d.jump,true);return}
+ if(d.edit){move(d.edit);$('memo').focus();return}
+ switch(d.action){
+ case 'mark':changeMark();break;
+ case 'undo':changeMark(true);break;
+ case 'next':move(results[results.indexOf(card(active))+1]?.id);break;
+ case 'prev':move(results[results.indexOf(card(active))-1]?.id);break;
+ case 'all':start();break;
+ case 'back':{let item=trail.pop();if(item){cat=item.cat;$('search').value=item.term;move(item.active,false,true)}break}
+ }
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+start();
+</script>
+</body>
+</html>
