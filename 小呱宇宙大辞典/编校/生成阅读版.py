@@ -1,4 +1,4 @@
-"""从辞典正文生成离线阅读版。只读本目录的模板、索引和上级目录的正文，不连接网络。
+"""从辞典正文生成离线阅读版。读取模板、索引、正文及三份原件，不连接网络。
 
 在仓库根目录运行 python -X utf8 小呱宇宙大辞典/编校/生成阅读版.py
 加 --check 可只核对，不写文件。Python 3.9+，只用标准库。
@@ -87,6 +87,14 @@ def main():
     parser.add_argument('--check', action='store_true', help='只检查正文与阅读版是否一致')
     args = parser.parse_args()
     data = make_book()
+
+    import base64
+    data['files'] = {}
+    for name in ('书房.jpg', '老头子.jpg', '新增.txt'):
+        source = (BOOK / '图文' / name).read_bytes()
+        if not source:
+            raise ValueError('缺少图文原件 ' + name)
+        data['files'][name] = base64.b64encode(source).decode('ascii')
     template = read(HERE / '阅读模板.html')
     marker = '/*BOOK*/null'
     if template.count(marker) != 1:

@@ -15,6 +15,39 @@ body{margin:0}h1,h2,h3,p{margin:0}a,button,input,textarea{font:inherit;color:inh
 @media(max-width:760px){html{font-size:15px}.edition,nav .num,.hide-sm{display:none}main,header,footer{width:93%}header{height:59px;gap:0}.logo{font-size:13px;gap:6px;letter-spacing:1px}nav{gap:2px}nav button{padding:6px 10px;font-size:13px}h1{font-size:clamp(24px,6.5vw,38px);letter-spacing:.03em}.eyebrow{font-size:10px;letter-spacing:1px}.hero{padding:18px 15px 16px;min-height:0;border-radius:15px}.hero>section{width:100%}.hero p{width:61%;text-wrap:balance;font-size:13px;line-height:1.45}.art{width:min(37%,190px);bottom:62px;right:-1%}.search{height:42px;margin-top:16px;gap:7px;padding:0 10px}.search input{font-size:16px}.search button{padding-left:9px;font-size:12px}.tabs{min-height:56px;gap:0}.tabs button{font-size:13px;padding:5px 9px}.paper{display:block}.mini{display:inline-flex}.index{border:none;border-bottom:1px solid var(--line)}.index .heading{height:42px;padding:0 15px}#words{height:auto;max-height:230px;min-height:44px;padding:5px 7px}#words.tucked{display:none}.row{padding:7px 10px;font-size:15px}.reading,.simple{padding:16px}.reading h2{font-size:28px}.def{font-size:17px}.use{font-size:14px;padding:10px;gap:8px}.use b{font-size:12px}.pill,.related button{font-size:13px;padding:4px 9px}.reading .heading{font-size:12px}.reading .heading>.flex{gap:7px}.foot{gap:10px}.foot .num{font-size:12px}.simple{margin-top:13px}.simple h2{font-size:23px}.simple .search{min-width:100%}.toolbar{margin:15px 0;gap:8px}.btn{padding:6px 10px;font-size:13px}.vol h3 .num{display:none}.vol .vhead{gap:5px}footer{gap:5px!important;padding:16px 0 23px}.simple .sub{font-size:13px}}
 @media(max-width:371px){.logo{font-size:12px}.hero p{font-size:12px}.search input::placeholder{font-size:13px}.hero .eyebrow{font-size:9px}.art{width:35%}.reading .heading .pill{padding:3px 7px}nav button{padding:6px 7px}}
 @media print{.hero,.tabs,.index,nav,.reading button,.simple button,.toolbar,.note{display:none}.paper,.simple{display:block;border:0}.vol{break-inside:avoid}.reading{padding:0}header{height:46px}body,html{background:white}}
+
+.fromHome{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;margin:14px 2px 5px;font-size:14px}
+.fromHome span{font-size:12px;color:var(--warm);letter-spacing:.08em;font-weight:700}
+.fromHome button,.photoBar .link{font-size:14px;color:var(--moss);font-weight:600}
+.fromHome button:hover,.photoBar .link:hover{text-decoration:underline}
+.fromHome #openText{margin-left:auto}
+.pics{margin:18px 0 12px;max-width:100%;padding:0}
+.showPic{width:100%;display:block;position:relative;overflow:hidden;background:#252132;border-radius:12px;cursor:zoom-in}
+.showPic img{display:block;width:100%;height:auto}
+.showPic.neon{aspect-ratio:1.78}
+.showPic.neon img{width:254%;max-width:none;position:absolute;left:-143%;top:-4%}
+.showPic.neon .inscr{position:absolute;left:6%;top:12%;color:white;text-align:left;font-weight:600;font-size:clamp(17px,2.2vw,30px);font-family:serif;letter-spacing:.06em;line-height:1.6;text-shadow:0px 2px 12px #161732}
+.showPic.neon .inscr small{display:block;color:#f9ddb6;letter-spacing:.18em;font:600 11px/2.8 system-ui}
+.showPic.neon:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#151834c4 0%,transparent 66%);pointer-events:none;z-index:0}
+.showPic.neon .inscr{z-index:1}
+.showPic .zoomHint{position:absolute;bottom:10px;right:10px;background:#171924d4;color:#fff;padding:5px 10px;font-size:12px;border-radius:20px;z-index:2}
+.pics figcaption{font-size:14px;color:var(--quiet);margin:8px 1px 15px;line-height:1.7}
+.showPic.datepic{background:#eee;max-width:570px;margin:auto}
+.scene{margin:16px 0 22px;border-left:3px solid #c47f40;padding:1px 0 1px 16px;font-size:16px;line-height:1.85}
+.scene p{margin:7px 0}
+.scene small{font-size:13px;color:var(--quiet)}
+.scene b{color:var(--moss)}
+#album{border:0;border-radius:14px;padding:0;background:var(--paper);color:var(--ink);width:min(96vw,1240px);max-width:97vw;max-height:94vh;margin:auto}
+#album::backdrop{background:#0f2424c7}
+.photoBar{display:flex;align-items:center;gap:16px;padding:12px 18px;flex-wrap:wrap}
+.photoBar b{font-size:15px;margin-right:auto}
+#photoView{overflow:auto;max-height:77vh;overscroll-behavior:contain}
+#photoView img{width:100%;max-height:77vh;object-fit:contain;display:block;background:#171923;cursor:zoom-in}
+#photoView img.full{width:auto;max-width:none;max-height:none;cursor:zoom-out}
+#photoView pre{white-space:pre-wrap;word-break:break-word;max-width:44em;font:inherit;line-height:2.1;margin:0 auto;padding:12px 23px 44px}
+@media(max-width:760px){.fromHome{gap:4px 14px;margin:10px 0}.fromHome span{display:none}.fromHome button,.photoBar .link{font-size:13px}.fromHome #openText{margin-left:0}.showPic.neon{aspect-ratio:1.48}.showPic.neon img{width:300%;left:-184%;top:-3%}.showPic.neon .inscr{font-size:16px;top:14%}.photoBar{gap:5px 13px;padding:10px 12px}.photoBar b{font-size:13px}.pics figcaption{font-size:13px}}
+@media print{.fromHome,.zoomHint,#album{display:none!important}.reading button.showPic{display:block}}
+
 </style>
 </head>
 <body>
@@ -65,6 +98,17 @@ body{margin:0}h1,h2,h3,p{margin:0}a,button,input,textarea{font:inherit;color:inh
  <path d="M72 231q-6-18 11-19 20-2 19 20Z" fill="#f0cfad"/><path d="M335 231q-2-20 16-19 17 1 15 19Z" fill="#fffdf3"/>
  </g></svg>
 </div>
+<div class="fromHome">
+ <span>本辑新收</span>
+ <button data-jump="203">墙上的「窝」</button>
+ <button data-jump="204">书房特别篇</button>
+ <button data-jump="205">老头↑子↑</button>
+ <button id="openText">手记原件 ↗</button>
+</div>
+<dialog id="album" aria-labelledby="photoTitle">
+ <div class="photoBar"><b id="photoTitle"></b><button class="link" id="photoSize" type="button">原尺寸</button><a class="link" id="takeFile">保存原件</a><button id="closePic" class="pill" type="button">关闭</button></div>
+ <div id="photoView"></div>
+</dialog>
 <div id="dict">
  <div id="tabs" class="tabs" aria-label="词条分类"></div>
  <div class="paper" id="board">
@@ -75,7 +119,7 @@ body{margin:0}h1,h2,h3,p{margin:0}a,button,input,textarea{font:inherit;color:inh
 <section id="shelf" class="simple" hidden>
  <h2>逐卷笔记</h2><div class="sub">主线 109 卷 · 专题 46 卷 · 视频补篇 4 卷 · 木桶饭旁录 1 份</div>
  <div class="toolbar flex wrap"><div class="search"><input type="search" aria-label="找一卷" id="volQ" placeholder="搜卷名、文件、取舍或收录词…" autocomplete="off"></div><button id="gaps" class="btn">只看缺文</button><button id="vclear" class="btn">全部卷目</button><span id="matches" class="sub"></span></div>
- <div class="hint">主线用轮号，K、G 专题按消息编号，视频补篇按段编号。点下方词名回到释义。原始卷目在「历史档案 / 原库-26a031d」内，按文件名和行号定位。</div>
+ <div class="hint">主线用轮号，K、G 专题按消息编号，视频补篇按段编号。点下方词名回到释义。原卷在 E 盘「呱胳膊备份」的旧档全本里，按原文件名和行号定位。</div>
  <div id="log"></div></section>
 <section id="review" class="simple" hidden>
  <div class="flex between wrap"><h2>这次的审阅意见</h2><div class="flex"><button class="btn" id="copyAll">复制意见</button><button class="btn primary" id="saveAll">保存为文本</button></div></div>
@@ -127,8 +171,32 @@ function updateSelection(){
 const tags=ids=>ids.map(id=>'<button data-jump="'+id+'">'+esc(card(id).w)+'</button>').join('');
 function source(k){
  let [p,l,title,sp,q]=ix[k],i=log.findIndex(v=>v.p===p), label=esc(l?title:p);
- return '<div class="cite"><div class="flex wrap"><b>'+label+'</b>'+(i>=0?'<button data-vol="'+i+'" class="pathBtn">看这卷笔记 ↗</button>':'')+'</div><div class="sub">'+(l?'原库-26a031d / '+esc(p)+'　·　第 '+l+' 行':esc(title))+'</div>'+(q?'<div class="quoted"><b>原文摘录 · '+esc(sp)+'</b>'+esc(q)+'</div>':'')+'</div>';
+ return '<div class="cite"><div class="flex wrap"><b>'+label+'</b>'+(i>=0?'<button data-vol="'+i+'" class="pathBtn">看这卷笔记 ↗</button>':'')+'</div><div class="sub">'+(l?'E 盘封存卷 / '+esc(p)+'　·　第 '+l+' 行':esc(title))+'</div>'+(q?'<div class="quoted"><b>原文摘录 · '+esc(sp)+'</b>'+esc(q)+'</div>':'')+'</div>';
 }
+const album=$('album'),photoView=$('photoView'),asset=n=>'data:image/jpeg;base64,'+data.files[n];
+const panel=(file,style,alt,caption)=>'<figure class="pics"><button class="showPic '+style+'" data-pic="'+file+'" aria-label="看原图 · '+alt+'"><img alt="'+alt+'">'+(style==='neon'?'<span class="inscr"><small>小呱宇宙　/　203</small>原来这个字<br>在墙上亮着。</span>':'')+'<span class="zoomHint">看原图 ↗</span></button><figcaption>'+caption+'</figcaption></figure>';
+function gallery(id){
+ if(id==='203')return panel('书房.jpg','neon','书房窗帘旁的窝字霓虹灯','墙上的「窝」 · 从书房原图局部放大，点开看全景。');
+ if(id==='204')return panel('书房.jpg','','三台电脑和一把空着的耿鬼椅','小呱宇宙现实世界总部。照片中唯一空着的位置，属于正在拍照的栗子老师。')+
+ '<div class="scene"><small>书房版《亮剑》　·　栗子老师先来了一句</small><p>「袜，呱胳膊全猜对了，嘿，你他娘的还真是个天才！」</p><small>呱胳膊接着现编了两句</small><p><b>栗子老师</b>　「二营长！把舜舜的麦克风给我关了！」</p><p><b>呱胳膊</b>　「报告团长！麦早就关了！您听见的是他本人的原声！」</p></div>';
+ if(id==='205')return panel('老头子.jpg','datepic','魔兽世界相亲聊天图','原图只写「老头子？」。那两个往上飞的箭头，是回了窝才添上的。');
+ return ''
+}
+function setPhoto(file){
+ const isText=file==='新增.txt',title=isText?'新增.txt · 原件':file==='书房.jpg'?'书房 · 5712 × 4284':'相亲图 · 1269 × 1062';
+ $('photoTitle').textContent=title;$('photoSize').hidden=isText;$('photoSize').textContent='原尺寸';
+ $('takeFile').href=isText?'data:text/plain;charset=utf-8;base64,'+data.files[file]:asset(file);$('takeFile').download=file;
+ const child=document.createElement(isText?'pre':'img');
+ if(isText)child.textContent=new TextDecoder().decode(Uint8Array.from(atob(data.files[file]),s=>s.charCodeAt(0)));
+ else{child.src=asset(file);child.alt=title;child.onclick=()=>{const z=child.classList.toggle('full');$('photoSize').textContent=z?'看全图':'原尺寸';photoView.scrollTop=photoView.scrollLeft=0}}
+ photoView.replaceChildren(child);album.showModal();photoView.scrollTop=photoView.scrollLeft=0
+}
+$('closePic').onclick=()=>album.close();
+$('openText').onclick=()=>setPhoto('新增.txt');
+$('photoSize').onclick=()=>photoView.querySelector('img')?.click();
+album.addEventListener('close',()=>{photoView.replaceChildren();$('takeFile').removeAttribute('href')});
+album.addEventListener('click',e=>{if(e.target===album)album.close()});
+
 function read(expand=false){
  updateSelection();
  if(!active){$('read').innerHTML='<div class="empty">这版还没收进这个写法。<br>换个关键词，或搜「呱质」试试。<br><button class="link" data-action="all">回到全部词条</button></div>';return}
@@ -136,10 +204,13 @@ function read(expand=false){
  $('read').innerHTML='<div class="heading"><div class="flex"><span class="page">№ '+active+'</span><span>'+c.cat+'</span><span class="badge">'+esc(c.t)+'</span></div><div class="flex group"><button class="pill '+(marked?'marked':'')+'" data-action="mark">'+(marked?'◆ 已标记':'＋ 留意见')+'</button></div></div>'+
  '<h2>'+esc(c.w)+'</h2><div class="def">'+esc(c.d)+'</div>'+
  '<div class="use"><b>'+({'一起经历过':'那一次','窝里的人':'认一认','怎么接话':'接话时','一起干活':'用在哪','相处约定':'记住了'}[c.cat]||'用法')+'</b><div>'+esc(c.n)+'</div></div>'+
+ gallery(active)+
  '<div class="related flex wrap"><span class="sub">连着读</span>'+tags(c.see)+'</div>'+
  (marked?'<div class="note"><div class="flex between"><label for="memo">这条想改什么？</label><button class="link" data-action="undo">撤下标记</button></div><textarea id="memo" placeholder="写下更贴切的意思、接法或遗漏的故事…">'+esc(opinions.get(active))+'</textarea><div class="sub">意见只留在当前页面，关闭前到「审阅」里保存。</div></div>':'')+
  '<details class="story" '+(expand?'open':'')+'><summary>典故与出处<span class="sub">'+c.r.length+' 处'+(hasQuote?' · '+hasQuote+' 段原话':'')+'</span></summary>'+c.r.map(source).join('')+'</details>'+
  '<div class="foot"><button data-action="prev" '+(pos<=0?'disabled':'')+'>← 上一条</button>'+(trail.length?'<button data-action="back">↶ 上次读的</button>':'<span class="num">'+(pos+1)+' / '+results.length+'</span>')+'<button data-action="next" '+(pos>=results.length-1?'disabled':'')+'>下一条 →</button></div>';
+ const img=$('read').querySelector('[data-pic] img');
+ if(img)img.src=asset(img.parentElement.dataset.pic)
 }
 function focusBoard(){if($('board').getBoundingClientRect().top<0)$('board').scrollIntoView({block:'start'})}
 function move(id,remember=false,fromTrail=false){
@@ -190,6 +261,7 @@ $('toggleIndex').onclick=()=>{fold(!$('words').classList.contains('tucked'));upd
 document.addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn||btn.disabled)return;
  const d=btn.dataset;
+ if(d.pic){setPhoto(d.pic);return}
  if(d.cat!==undefined){cat=+d.cat;$('search').value='';trail=[];refresh();return}
  if(d.word){move(d.word);return}
  if(d.vol!==undefined){exactFile=log[+d.vol].p;gap=false;$('volQ').value='';show('shelf');$('shelf').scrollIntoView({block:'nearest'});return}
@@ -205,7 +277,7 @@ document.addEventListener('click',e=>{
  }
 });
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-start();
+start(card(location.hash.slice(1))?location.hash.slice(1):'042');
 </script>
 </body>
 </html>
