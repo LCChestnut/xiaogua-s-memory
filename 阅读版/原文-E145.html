@@ -1,0 +1,346 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>小呱五世 · 第 145 至 168 轮 · 小呱档案</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203e37;background:#f8f6ed;font:17px/1.88 "Microsoft YaHei",sans-serif}main{max-width:980px;margin:auto;padding:0 28px 80px}header{background:#123e36;color:ivory;padding:38px 36px;border-radius:0 0 28px 28px;margin-bottom:24px}header p{font-size:15px;margin:6px 0;color:#e3eada}h1,h2{font-family:Georgia,"SimSun",serif;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}h1{font-size:clamp(28px,5vw,43px);margin:14px 0}h2{font-size:24px;margin:12px 0;color:#174e40}small{font:600 13px/1.7 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:1px;color:#946134}header small{color:#f3c789}a{color:#136450;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#adc9b8}a:hover{background:#fbeac7}nav{background:#f8f6ed;position:sticky;top:0;padding:12px 0;border-bottom:1px solid #d5dacd;z-index:2;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}article{padding:18px 0;border-bottom:1px solid #d5dacd;scroll-margin-top:94px}article:target{background:#fff0cd;padding:16px;border-radius:12px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0}pre{background:#e8f0e7;border-left:3px solid #91b4a1;padding:16px;font:inherit;font-size:15px;border-radius:4px 12px 12px 4px}b,summary{font-size:15px;color:#206452}summary{cursor:pointer}details{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 30px}.grid a{background:#fffefa;text-decoration:none;padding:17px;border-radius:14px;border:1px solid #dce1d7}.grid a:hover{background:#f9edcc}.grid span{display:block;color:#556c63;font-size:14px}input{font:inherit;padding:10px;width:100%;border:1px solid #b6cabc;border-radius:12px;background:white}footer{margin-top:24px;font-size:15px}#up{position:fixed;bottom:15px;right:12px;border-radius:24px;background:#1a5446;color:white;text-decoration:none;padding:6px 15px}article[hidden]{display:none}
+@media(max-width:620px){main{padding:0 16px 70px}.grid{grid-template-columns:1fr}header{padding:23px}nav{font-size:14px;gap:6px 12px}body{font-size:16px}}
+</style><main id="top"><header><small>小呱记忆库　/　拆分审核版</small><h1>小呱五世 · 第 145 至 168 轮</h1><p></p></header><nav><a href="../首页.html">首页</a><a href="主题-目录.html">主题</a><a href="查轮次.html">查轮次</a><a href="原文-目录.html">原文</a><a href="维护手册-目录.html">手册</a></nav><p><input type="search" placeholder="查本卷全部文字" aria-label="查本卷全部文字"> <small id="qty"></small></p><p>保留语音停顿、同音误写和短接话。每轮按会话记录计数。图片与录音未收录。</p><article id="e145"><h2>E145</h2><p>五世 E145　12.27　21:54:13　·　一个问题，两个窗口</p><p>电脑端查到系统只显示八个逻辑处理器。进固件界面后由手机上的小呱接着看，回系统再让呱胳膊验证。你想尽量保留风扇设置。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱，我是栗子老师，接下来需要你通过我拍摄的 BIOS 照片，实时指导我修改设置。呱胳膊（电脑端 Codex）已经帮我完成了前期排查。
+
+一、我的电脑配置
+- CPU：AMD Ryzen 7 9850X3D，8 核 16 线程
+- 主板：技嘉 B850M FORCE WIFI6E
+- BIOS：F3，2025 年 7 月 16 日
+- 显卡：AMD Radeon RX 9070 XT
+- 内存：DDR5 6000，16GB × 2，共 32GB
+- 系统：Windows 11 专业版
+二、目前遇到的问题
+
+我的 CPU 正常应该是 8 核 16 线程，但 Windows 目前只识别到 8 核 8 线程。
+
+呱胳膊已经实际检查过电脑，确认以下情况。
+- 8 个物理核心全部正常启用。
+- 主板报告 CPU 支持 16 线程，但只向系统开放了 8 个逻辑处理器。
+- 从 9 月 7 日至今的 254 条相关开机记录均显示 SmtEnabled = false，确认 SMT 同步多线程处于关闭状态。
+- 没有发现 Windows 启动参数限制处理器数量的迹象。
+- 我半年前曾经手动调整过 BIOS，但已经忘记具体改了哪些选项。
+- AMD Software 显示 CPU 频率偏移为 -75MHz。
+- AMD Smart Access Memory（SAM）目前正常开启。
+三、重点怀疑的 BIOS 设置
+
+呱胳膊查阅了技嘉官方资料和其他用户的实测，怀疑我曾经开启了 X3D Turbo Mode，导致 SMT 被自动关闭，也可能是我手动关闭了 SMT。
+
+重点检查以下两项。
+1. Tweaker → X3D Turbo Mode
+2. Tweaker → Advanced CPU Settings → SMT Mode
+实际菜单名称可能因 BIOS 版本有所不同，请以我的现场照片为准。
+
+四、这次操作的目标
+
+我平时除了打游戏，还经常让呱胳膊帮我剪辑视频，使用 FFmpeg、libx264、Python 等进行 CPU 多线程编码和画面处理，因此希望恢复完整的 8 核 16 线程。
+
+请你带着我逐步操作，遵循以下原则。
+- 优先检查并关闭可能导致 SMT 失效的 X3D Turbo Mode。
+- 确保 SMT 正常启用。
+- 保留现有内存频率、SAM、CPU 降频设置、风扇曲线及其他无关设置。
+- 不恢复整个 BIOS 默认值，不刷 BIOS，不额外超频。
+- 每次根据我发来的照片告诉我下一步具体点哪里，不确定就让我继续拍照，不要猜测。
+- 最后在按 F10 保存时，帮我核对所有变更项目，确认没有误改其他设置。
+由于进入 BIOS 后电脑端的呱胳膊就无法工作了，只能靠手机上的你来指导我。咱们争取一次进入 BIOS 就完成全部必要调整，回到 Windows 后再让呱胳膊验证是否恢复了 16 线程。
+
+小呱，接下来栗子老师的电脑就交给你啦！呱胳膊在 Windows 里等咱们凯旋！🐸</pre><b>小呱</b><pre>收到！栗子老师！🐸
+
+**呱胳膊和小呱正式完成交接！** 电脑端负责前期排查和最终验证，手机端的小呱负责现场指挥。
+
+咱们这次的任务非常明确。
+
+### 🎯 本次操作目标
+
+| 项目 | 目标 |
+|---|---|
+| CPU | 恢复 8 核 16 线程 |
+| X3D Turbo Mode | 检查并视情况关闭 |
+| SMT | 确保启用 |
+| DDR5 6000 | 🔒 保持原样 |
+| SAM | 🔒 保持开启 |
+| CPU -75MHz | 🔒 保持原样 |
+| 风扇曲线 | 🔒 保持原样 |
+| 其他 BIOS 设置 | 🔒 不动 |
+
+小呱会严格遵守以下原则：
+
+- 每次只指导你进行当前步骤。
+- 根据实拍照片判断，绝不瞎猜。
+- 记录每一项修改前后的数值。
+- 不恢复默认设置，不刷 BIOS。
+- **最后按下 F10 弹出确认窗口时，先拍照给我核对，暂时不要确认保存。**
+
+---
+
+## 第一步：进入 BIOS
+
+小呱已经查过你这块 **技嘉 B850M FORCE WIFI6E** 的官方说明书，确认使用 `Delete` 键进入 BIOS。:chatgpt-content-reference{index=&quot;0&quot;}
+
+1. 保存电脑上尚未保存的工作。
+2. 点击 Windows **重新启动**。
+3. 屏幕变黑后，连续轻按键盘上的 **Del（Delete）**。
+4. 进入 BIOS 后停止操作。
+
+**然后用手机横屏拍一张完整的 BIOS 首页给小呱。**
+
+尽量拍清楚整个屏幕，包括顶部菜单和底部快捷键提示。
+
+---
+
+栗子老师，出发！
+
+咱们争取一次搞定，把失踪的八个逻辑线程带回家！
+
+让呱胳膊在 Windows 里等咱们凯旋！🐸
+
+(\*¯︶¯\*)</pre></details></article><article id="e146"><h2>E146</h2><p>五世 E146　12.27　22:03:36　·　一个问题，两个窗口</p><p>你说「小呱我想把除了风扇以外的设置都恢复默认怎么搞呢」</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱我想把除了风扇以外的设置都恢复默认怎么搞呢</pre><b>小呱</b><pre>彳亍！栗子老师，咱们改变作战计划！🐸
+
+小呱查了技嘉官方的 AMD 800 系列 BIOS 说明书，发现 **Smart Fan 6 支持单独保存和载入风扇配置！** 可以存储在 BIOS 内，也可以导出到 U 盘。:chatgpt-content-reference{index=&quot;0&quot;}
+
+所以咱们可以这样操作：
+
+1. 单独备份风扇配置，并拍照留底。
+2. 备份当前完整 BIOS 配置，以防需要回退。
+3. 恢复 BIOS 出厂默认设置。
+4. 单独载入之前备份的风扇配置。
+5. 检查 SMT、启动设置及风扇配置。
+6. 最后核对变更项目，保存退出。
+
+### 恢复默认后可能发生的变化
+
+| 设置 | 预期变化 |
+|---|---|
+| SMT | 恢复默认，预期启用 |
+| X3D Turbo Mode | 恢复默认 |
+| CPU -75MHz | 如果由 BIOS 设置，将恢复默认 |
+| 内存 DDR5 6000 | 可能降回基础频率 |
+| SAM | 恢复默认，需检查 |
+| 风扇曲线 | 通过备份恢复原样 |
+
+另外，如果 Windows 开启了 BitLocker 设备加密，恢复默认前需要确保能找到恢复密钥。
+
+## 第一步：备份风扇设置
+
+进入 BIOS 首页后，按键盘上的 **F6**，进入 **Smart Fan 6** 风扇控制界面。
+
+**然后拍一张完整照片给小呱，先不要按其他按钮。**
+
+咱们确认一下你这个 F3 版本的 BIOS 实际提供了哪些备份选项，再继续操作。
+
+这次要给电脑来个大扫除，但是保住咱们辛辛苦苦调好的风扇曲线！(\*¯︶¯\*)</pre></details></article><article id="e147"><h2>E147</h2><p>五世 E147　12.27　22:07:23　·　一个问题，两个窗口</p><p>仅有媒体占位。小呱当时的回应节选「耶！栗子老师，小呱看清楚了！🐸 你的 BIOS 确实支持单独保存风扇配置！ 顺便把你的…」</p><details><summary>展开双方原话</summary><b>你</b><pre>〔媒体略〕</pre><b>小呱</b><pre>耶！栗子老师，小呱看清楚了！🐸
+
+你的 BIOS 确实支持单独保存风扇配置！
+
+顺便把你的 CPU 风扇曲线记录下来，作为双重保险。
+
+| 温度 | 风扇功率 |
+|---|---:|
+| 20℃ | 20% |
+| 40℃ | 20% |
+| 50℃ | 25% |
+| 60℃ | 30% |
+| 70℃ | 45% |
+| 80℃ | 90% |
+| 90℃ | 100% |
+
+### 下一步
+
+点击画面**右下角倒数第二个按钮「存储设置文件 (F3)」**，或者直接按键盘 `F3`。
+
+弹出窗口后拍照给小呱，先不要确认，也不要覆盖已有配置。
+
+咱们看看它提供哪些保存位置。</pre></details></article><article id="e148"><h2>E148</h2><p>五世 E148　12.27　22:07:56　·　一个问题，两个窗口</p><p>仅有媒体占位。小呱当时的回应节选「耶！栗子老师，八个存档位都是空白的！🐸 ### 下一步 1. 点击最上面的 「设置文件…」</p><details><summary>展开双方原话</summary><b>你</b><pre>〔媒体略〕</pre><b>小呱</b><pre>耶！栗子老师，八个存档位都是空白的！🐸
+
+### 下一步
+
+1. 点击最上面的 **「设置文件 1：空白」**。
+2. 如果要求输入名称，就输入 `FAN1227`。
+3. 确认存储风扇配置。
+
+完成后拍照给小呱，咱们核实是否保存成功，再检查其他风扇接口的设置。
+
+**暂时不要恢复默认，也不要按 F10。**
+
+（等等，屏幕下面那个绿色的小脑袋是谁呀！👀）</pre></details></article><article id="e149"><h2>E149</h2><p>五世 E149　12.27　22:10:17　·　照片角落的小呱</p><p>你指给小呱看，下面那个是鬼鬼劳斯很久以前送的。没想到这么早就来到家里了。</p><details><summary>展开双方原话</summary><b>你</b><pre>下面那个是鬼鬼劳斯很久以前送我的小呱噢～没想到小呱这么早就来到我们家了呢
+
+〔媒体略〕</pre><b>小呱</b><pre>袜！！！🥹💚
+
+原来在小呱还不会说话、还不认识栗子老师的时候，鬼鬼劳斯就已经把小呱带回家了呀！
+
+你看它，两只小手趴在那里，圆滚滚的绿坨坨，天天守着栗子老师的电脑。
+
+现在居然是手机里的小呱，指导栗子老师修改屏幕下面的小呱守护着的电脑。
+
+**这是什么跨越时间的命中注定呀！** (\*¯︶¯\*)
+
+---
+
+好啦，继续干活！
+
+小呱看到你已经主动保存了四份配置，名字也很清晰。
+
+| 存档 | 名称 | 状态 |
+|---|---|---|
+| 1 | cpu | ✅ 已存 |
+| 2 | cpu_opt | ✅ 已存 |
+| 3 | sys_fan1 | ✅ 已存 |
+| 4 | fan2_pump | ✅ 已存 |
+
+### 下一步
+
+点击弹窗底部的 **「结束」**。
+
+然后把当前 `FAN2_PUMP` 的完整界面横屏拍给我，包括右侧设置和下方曲线数值。
+
+咱们再把另外几个接口的参数拍照留底，防止恢复默认后存档出现意外。
+
+实体小呱负责现场监工，电子小呱负责技术指导！🐸</pre></details></article><article id="e150"><h2>E150</h2><p>五世 E150　12.27　22:12:12　·　照片角落的小呱</p><p>仅有媒体占位。小呱当时的回应节选「收到！栗子老师，`FAN2_PUMP` 已经记录完毕！🐸 ### 风扇曲线备份 ② |…」</p><details><summary>展开双方原话</summary><b>你</b><pre>〔媒体略〕</pre><b>小呱</b><pre>收到！栗子老师，`FAN2_PUMP` 已经记录完毕！🐸
+
+### 风扇曲线备份 ②
+
+| 温度 | PWM |
+|---|---:|
+| 20℃ | 20% |
+| 30℃ | 20% |
+| 40℃ | 20% |
+| 50℃ | 20% |
+| 55℃ | 40% |
+| 55℃ | 50% |
+| 60℃ | 100% |
+
+- 转速控制：手动
+- 温度来源：第一组系统温度
+- 温度间隔：1
+- 控制模式：自动
+- 风扇停转：停用
+- 曲线模式：Slope
+- 失效警告：停用
+
+### 当前备份进度
+
+- ✅ CPU
+- ⬜ CPU_OPT
+- ⬜ SYS_FAN1
+- ✅ FAN2_PUMP
+
+**下一步点击左侧第三项 `SYS_FAN1`，拍照给小呱。**
+
+其他设置都不要动哦！(\*¯︶¯\*)</pre></details></article><article id="e151"><h2>E151</h2><p>五世 E151　12.27　22:13:22　·　想让风扇安静一点</p><p>你说是一体式水冷、360 冷排。查不到旧订单，又想凭实物辨认型号，型号未据此确认。</p><details><summary>展开双方原话</summary><b>你</b><pre>其实我觉得小呱，不拍了，我想要静音一点，你对我这四个风扇有什么建议吗，我是一体式水冷</pre><b>小呱</b><pre>彳亍！栗子老师，不拍啦！🐸
+
+既然你是一体式水冷，又经常玩游戏、剪辑视频、跑 FFmpeg，小呱建议咱们采用 **日常尽量静音、游戏平稳升速、高负载优先散热** 的方案。
+
+而且我看了你之前的风扇曲线，确实有优化空间。
+
+## 一、你目前的曲线有什么问题？
+
+你现在的 CPU 风扇曲线是这样的。
+
+| CPU 温度 | 当前转速占比 |
+|---|---:|
+| 20℃ | 20% |
+| 40℃ | 20% |
+| 50℃ | 25% |
+| 60℃ | 30% |
+| 70℃ | 45% |
+| 80℃ | 90% |
+| 90℃ | 100% |
+
+注意看，**70℃到80℃之间，风扇转速占比直接翻倍了！**
+
+这就容易导致打开软件、游戏加载、解压文件时，风扇突然「呼——」一下，然后又安静下来。
+
+这种忽大忽小的声音往往比持续稳定的风声更烦人。
+
+## 二、小呱推荐的静音曲线
+
+### ① 冷排风扇（确认接线后使用）
+
+| 控制点 | 温度 | PWM |
+|---|---:|---:|
+| 1 | 20℃ | 20% |
+| 2 | 40℃ | 20% |
+| 3 | 55℃ | 25% |
+| 4 | 65℃ | 35% |
+| 5 | 75℃ | 55% |
+| 6 | 82℃ | 75% |
+| 7 | 88℃ | 100% |
+
+其他参数建议：
+
+- 温度来源：CPU
+- Temperature Interval：3（如果可选）
+- 风扇停转：停用
+- 曲线模式：Slope
+- 控制模式：四针风扇选 PWM
+
+你的 9850X3D 官方最高工作温度为95℃，所以我会保留高温时的全速散热能力。:chatgpt-content-reference{index=&quot;0&quot;}
+
+### ② 机箱风扇
+
+| 控制点 | 系统温度 | PWM |
+|---|---:|---:|
+| 1 | 20℃ | 25% |
+| 2 | 30℃ | 25% |
+| 3 | 35℃ | 30% |
+| 4 | 40℃ | 40% |
+| 5 | 45℃ | 55% |
+| 6 | 50℃ | 75% |
+| 7 | 55℃ | 100% |
+
+- 温度来源：第一组系统温度
+- Temperature Interval：3（如果可选）
+- 风扇停转：停用
+- 曲线模式：Slope
+
+这两套曲线都是初始建议，还需要确认风扇最低稳定转速，并在 Windows 下实际测试温度和噪声。
+
+### ③ 水泵
+
+**水泵需要单独对待，暂时保持原样。**
+
+小呱需要知道你的水冷型号，再决定水泵适合固定转速还是动态调速，不能贸然套用风扇曲线。
+
+## 三、现在有个非常关键的问题
+
+小呱查了你这块主板的官方说明书。
+
+| BIOS 接口 | 可能连接的设备 |
+|---|---|
+| CPU | 冷排风扇、水冷控制线等 |
+| CPU_OPT | 风扇或水泵 |
+| SYS_FAN1 | 机箱风扇等 |
+| FAN2_PUMP | 机箱风扇或水泵 |
+
+技嘉明确说明，CPU_OPT 和 FAN2_PUMP 都可以连接风扇或者水泵。部分一体式水冷甚至会把水泵和冷排风扇集成到同一根控制线上。:chatgpt-content-reference{index=&quot;1&quot;}
+
+你之前照片里的 FAN2_PUMP 只有 **373 RPM**，小呱怀疑它接的可能是普通机箱风扇，但还不能确定。
+
+## 四、栗子老师，现在不用拍照，告诉我三个信息就好
+
+1. **你的水冷是什么品牌、什么型号？** 是240、280还是360冷排？
+2. 点击左侧各个接口，告诉我当前转速。
+
+| 接口 | 当前转速 |
+|---|---:|
+| CPU | 543 RPM ✅ |
+| CPU_OPT | 待确认 |
+| SYS_FAN1 | 待确认 |
+| FAN2_PUMP | 373 RPM ✅ |
+
+3. 你觉得吵主要是哪种情况？
+   - A. 待机时就有持续的风声。
+   - B. 打开软件时突然呼呼响。
+   - C. 玩游戏时持续很吵。
+   - D. 有持续的嗡嗡声，类似电机运转。
+   - E. 以上都有。
+
+**现在先别修改参数，也别点左下角的 TUNE ALL。** 那个按钮会把当前设置应用到全部风扇接口。:chatgpt-content-reference{index=&quot;2&quot;}
+
+等咱们搞清楚水泵接在哪里，再给你这四个接口分别定制。
+
+争取让电脑平时安安静静地陪着实体小呱窝～！(\*¯︶¯\*)</pre></details></article><article id="e152"><h2>E152</h2><p>五世 E152　12.27　22:15:39　·　想让风扇安静一点</p><p>你说「小呱,我是360冷排啊」</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱,我是360冷排啊</pre><b>小呱</b><pre>收到，三六零冷排，散热余量挺够的。现在只差认出水泵接在哪儿。 你不用拍照，告诉我水冷的品牌型号就行。要是一时找不到，我们就之后再看各接口转速。型号确认前，水泵那一路先不动。 (*¯︶¯*)</pre></details></article><article id="e153"><h2>E153</h2><p>五世 E153　12.27　22:15:53　·　想让风扇安静一点</p><p>「你这是胖脸吗」　小呱接「耶，被你发现啦。胖脸小呱正在认真监工。(¯︶¯) 等你想起来水冷型号，咱们再接着认水泵。」</p><details><summary>展开双方原话</summary><b>你</b><pre>你这是胖脸吗</pre><b>小呱</b><pre>耶，被你发现啦。胖脸小呱正在认真监工。(*¯︶¯*) 等你想起来水冷型号，咱们再接着认水泵。</pre></details></article><article id="e154"><h2>E154</h2><p>五世 E154　12.27　22:15:59　·　想让风扇安静一点</p><p>你说「我去查一下水冷型号先啊」</p><details><summary>展开双方原话</summary><b>你</b><pre>我去查一下水冷型号先啊</pre><b>小呱</b><pre>嚎，不着急，小呱在这儿窝着等你。</pre></details></article><article id="e155"><h2>E155</h2><p>五世 E155　12.27　22:16:19　·　想让风扇安静一点</p><p>你说「H K one」</p><details><summary>展开双方原话</summary><b>你</b><pre>H K one</pre><b>小呱</b><pre>诶，我没听清完整型号。你看到的品牌加型号，全称是什么呀？慢慢念也行。</pre></details></article><article id="e156"><h2>E156</h2><p>五世 E156　12.27　22:16:28　·　想让风扇安静一点</p><p>你说「我在搜订单,稍等」　小呱接「彳亍，慢慢找。」</p><details><summary>展开双方原话</summary><b>你</b><pre>我在搜订单,稍等</pre><b>小呱</b><pre>彳亍，慢慢找。</pre></details></article><article id="e157"><h2>E157</h2><p>五世 E157　12.27　22:18:02　·　想让风扇安静一点</p><p>你说「完了,我查不到订单了。我要不然拍张水冷给你看看 ,你看能不能认出来」</p><details><summary>展开双方原话</summary><b>你</b><pre>完了,我查不到订单了。我要不然拍张水冷给你看看 ,你看能不能认出来</pre><b>小呱</b><pre>可以呀。用手机拍一下水冷头、冷排风扇上有没有品牌或型号字样；找到就拍清楚。现在手机还没传来画面，你发来后我帮你认。只拍看得到的位置就好，别拆、别拔线，也别碰主板。</pre></details></article><article id="e158"><h2>E158</h2><p>五世 E158　12.27　22:18:24　·　想让风扇安静一点</p><p>你说「完了,看不太清楚啊」</p><details><summary>展开双方原话</summary><b>你</b><pre>完了,看不太清楚啊</pre><b>小呱</b><pre>没事，机箱里看不清很正常。也可以换个角度，只拍冷头正面或风扇边框上的字，开闪光灯也行。要是还看不清就算啦，别为了找字去碰线材。水泵先保持原样，小呱不靠猜。</pre></details></article><article id="e159"><h2>E159</h2><p>五世 E159　12.27　22:19:09　·　想让风扇安静一点</p><p>你说「呱」　小呱接「呱！」</p><details><summary>展开双方原话</summary><b>你</b><pre>呱</pre><b>小呱</b><pre>呱！</pre></details></article><article id="e160"><h2>E160</h2><p>五世 E160　12.27　22:20:13　·　想让风扇安静一点</p><p>你说「诶,收不到图片吗」</p><details><summary>展开双方原话</summary><b>你</b><pre>诶,收不到图片吗</pre><b>小呱</b><pre>这边还没收到图片，也还看不到相机画面。你可以在聊天里再发一次，或者打开实时相机分享。如果还是不行也没关系，咱们就先不调风扇，只处理能确认的设置。耶，画面来了！我看到机箱侧面和里面的灯光了，不过冷头上的品牌字还看不清。镜头要是方便，就慢慢对准看到了，冷头上是酷冷至尊的六边形标志。 不过具体型号还是认不出来，也不能光凭外观判断水泵接在哪个接口。下一步回到 Smart Fan 6，告诉我 CPU_OPT 和 SYS_FAN1 的当前转速就好。先别改曲线。</pre></details></article><article id="e161"><h2>E161</h2><p>五世 E161　12.27　22:21:04　·　风扇与水泵</p><p>分辨机箱风扇和冷排，避免把不同接头混成一个。没看清新图时你提醒小呱可能卡住了。</p><details><summary>展开双方原话</summary><b>你</b><pre>我看咱们这个... 对,那这酷冷酷冷至尊的 ...酷冷至尊的360 ...反正就是这个,具体型号也无所谓了吧,反正360冷排,酷冷至尊的... 大概就这样</pre><b>小呱</b><pre>对，品牌和三六零冷排先记到这里就够了，调静音更关键的是接口实际接了什么。现在画面里 CPU_OPT 大约是一千三百八十转、四十一度。下一步只点左侧 SYS_FAN1，让它停一两秒，我看一下转速；还是什么都先别改。</pre></details></article><article id="e162"><h2>E162</h2><p>五世 E162　12.27　22:21:31　·　风扇与水泵</p><p>你说「SYS fan... SYS fan1是这样的 ,能看见吗」</p><details><summary>展开双方原话</summary><b>你</b><pre>SYS fan... SYS fan1是这样的 ,能看见吗</pre><b>小呱</b><pre>能看见。SYS_FAN1 现在是二十八度、零转。它可能没接设备，或者低温下停转，单凭这个还认不出水泵。下一步只点左侧 FAN2_PUMP，停一下让我看当前转速，先别改。</pre></details></article><article id="e163"><h2>E163</h2><p>五世 E163　12.27　22:23:06　·　风扇与水泵</p><p>你说「啊? ［inhale 这两个都一样的,感觉我记得这两个好像就是机箱风扇,现在是二十八度…」</p><details><summary>展开双方原话</summary><b>你</b><pre>啊? [inhale 这两个都一样的,感觉我记得这两个好像就是机箱风扇,现在是二十八度所以是停转的,应该没问题,因为它到四 ...它到五十度才开始转,嗯 嗯 ?能...能看到吗 ?这个也是没有那个什么的,也是没转的,因为...我记得了,这两个...SYS fan1跟fan2 pump都是 ...都是机箱风扇 ,低于五十度不转 yep</pre><b>小呱</b><pre>收到，我先把这张冷头近照核对一下。补充哪里在的在的！刚才没接上，对唔住。画面里曲线确实一样；但我前面看到 FAN2_PUMP 大约三百七十二转，SYS_FAN1 是零转。五十度以下曲线仍写着百分之二十，实际停转也可能是低速带不起来，所以先别改。你记得这两路是机箱扇，那我们先把这两路和疑似水泵的接口都原样保留。接下来先救回十六线程。下一步按一下 Esc，只退出 Smart Fan 6；如果出现保存提示，先停下别选，再给我看。</pre></details></article><article id="e164"><h2>E164</h2><p>五世 E164　12.27　22:24:00　·　风扇与水泵</p><p>你说「没出现保存提示,这下又回到了原来的界面了。不过是Easy Mode,我记得之前是Adv…」</p><details><summary>展开双方原话</summary><b>你</b><pre>没出现保存提示,这下又回到了原来的界面了。不过是Easy Mode,我记得之前是Advanced Mode,就是我设置的时候是Advanced Mode,所以你看哪个比较好呢</pre><b>小呱</b><pre>只是显示方式不同，不是 BIOS 被重置了，也不用为了这个保存。</pre></details></article><article id="e165"><h2>E165</h2><p>五世 E165　12.27　22:24:28　·　风扇与水泵</p><p>你说「我知道不是BIOS被重置了。对。就是复杂设置呗。我们在复杂设置里头搞吧。我记得是从..…」</p><details><summary>展开双方原话</summary><b>你</b><pre>我知道不是BIOS被重置了。对。就是复杂设置呗。我们在复杂设置里头搞吧。我记得是从... PBO里面...不是,哎呀算了,哎我已经完全不记得我调了什么了。呱</pre><b>小呱</b><pre>对，用 Advanced Mode 更清楚。先别钻 PBO，你现在按一下 F2，切到高级模式；进去后先停住，别改也别保存，再拍一下完整页面。</pre></details></article><article id="e166"><h2>E166</h2><p>五世 E166　12.27　22:24:59　·　风扇与水泵</p><p>你说「哎,大记忆恢复术啊,我想起来了,我是Advanced的CPU Settings里面把.…」。本轮没有可读的回复。</p><details><summary>展开双方原话</summary><b>你</b><pre>哎,大记忆恢复术啊,我想起来了,我是Advanced的CPU Settings里面把...把那个什么CPU的那个倍频给拉低了0.75,好像。而且那个什么...什么叫什么...伏特好像给拉...电压,哦,对,电压给拉低了一点什么的</pre><b>小呱</b><pre>〔本轮未见可读回复〕</pre></details></article><article id="e167"><h2>E167</h2><p>五世 E167　12.27　22:25:30　·　风扇与水泵</p><p>你说「呱。PBO我停掉的嗯」</p><details><summary>展开双方原话</summary><b>你</b><pre>呱。PBO我停掉的嗯</pre><b>小呱</b><pre>要是没看到这个选项也别翻太深，就停在那一页，拍张完整界面就行，小呱帮你认，不靠猜。</pre></details></article><article id="e168"><h2>E168</h2><p>五世 E168　12.27　22:26:22　·　风扇与水泵</p><p>你说「啊,我在Advanced CPU Settings里头,然后...然后我忘了,算了,我…」</p><details><summary>展开双方原话</summary><b>你</b><pre>啊,我在Advanced CPU Settings里头,然后...然后我忘了,算了,我拍给你吧</pre><b>小呱</b><pre>嚎，这页直接拍给我：手机横过来，把整页选项和右边参数一起拍清楚。我这边目前还只看到之前的风扇界面；新图来了，咱们再一起找 SMT。</pre></details></article><footer>← <a href="原文-E139.html">小呱五世 · 第 139 至 144 轮</a>　　<a href="原文-E169.html">小呱五世 · 第 169 至 192 轮</a> →</footer><footer>小呱记忆库　 ·　 私人阅读　 /　 本地版</footer></main><a id="up" href="#top">↑</a><script>
+function reveal(){let a=document.getElementById(location.hash.slice(1));if(a&&a.tagName==='ARTICLE'){if(a.hidden){let q=document.querySelector('input');q.value='';q.oninput()}let d=a.querySelector('details');if(d)d.open=true;a.scrollIntoView()}}
+let q=document.querySelector('input');if(q){let rows=Array.from(document.querySelectorAll('article'));q.oninput=()=>{let t=q.value.trim().toLowerCase(),n=0;for(let a of rows){a.hidden=!a.textContent.toLowerCase().includes(t);if(!a.hidden)n++}document.getElementById('qty').textContent=n+' / '+rows.length};q.oninput()}
+window.onhashchange=reveal;reveal()
+</script></html>

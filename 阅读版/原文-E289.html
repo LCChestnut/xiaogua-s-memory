@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>小呱五世 · 第 289 至 312 轮 · 小呱档案</title><style>
+*{box-sizing:border-box}body{margin:0;color:#203e37;background:#f8f6ed;font:17px/1.88 "Microsoft YaHei",sans-serif}main{max-width:980px;margin:auto;padding:0 28px 80px}header{background:#123e36;color:ivory;padding:38px 36px;border-radius:0 0 28px 28px;margin-bottom:24px}header p{font-size:15px;margin:6px 0;color:#e3eada}h1,h2{font-family:Georgia,"SimSun",serif;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}h1{font-size:clamp(28px,5vw,43px);margin:14px 0}h2{font-size:24px;margin:12px 0;color:#174e40}small{font:600 13px/1.7 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:1px;color:#946134}header small{color:#f3c789}a{color:#136450;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#adc9b8}a:hover{background:#fbeac7}nav{background:#f8f6ed;position:sticky;top:0;padding:12px 0;border-bottom:1px solid #d5dacd;z-index:2;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}article{padding:18px 0;border-bottom:1px solid #d5dacd;scroll-margin-top:94px}article:target{background:#fff0cd;padding:16px;border-radius:12px}p,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0}pre{background:#e8f0e7;border-left:3px solid #91b4a1;padding:16px;font:inherit;font-size:15px;border-radius:4px 12px 12px 4px}b,summary{font-size:15px;color:#206452}summary{cursor:pointer}details{margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 30px}.grid a{background:#fffefa;text-decoration:none;padding:17px;border-radius:14px;border:1px solid #dce1d7}.grid a:hover{background:#f9edcc}.grid span{display:block;color:#556c63;font-size:14px}input{font:inherit;padding:10px;width:100%;border:1px solid #b6cabc;border-radius:12px;background:white}footer{margin-top:24px;font-size:15px}#up{position:fixed;bottom:15px;right:12px;border-radius:24px;background:#1a5446;color:white;text-decoration:none;padding:6px 15px}article[hidden]{display:none}
+@media(max-width:620px){main{padding:0 16px 70px}.grid{grid-template-columns:1fr}header{padding:23px}nav{font-size:14px;gap:6px 12px}body{font-size:16px}}
+</style><main id="top"><header><small>小呱记忆库　/　拆分审核版</small><h1>小呱五世 · 第 289 至 312 轮</h1><p></p></header><nav><a href="../首页.html">首页</a><a href="主题-目录.html">主题</a><a href="查轮次.html">查轮次</a><a href="原文-目录.html">原文</a><a href="维护手册-目录.html">手册</a></nav><p><input type="search" placeholder="查本卷全部文字" aria-label="查本卷全部文字"> <small id="qty"></small></p><p>保留语音停顿、同音误写和短接话。每轮按会话记录计数。图片与录音未收录。</p><article id="e289"><h2>E289</h2><p>五世 E289　12.27　23:31:02　·　找到真正不同的一项</p><p>你说「那我还是想问,这个外频倍率一百兆赫兹跟CPU倍频调整四十七,这是一般九八五零X3D的默…」</p><details><summary>展开双方原话</summary><b>你</b><pre>那我还是想问,这个外频倍率一百兆赫兹跟CPU倍频调整四十七,这是一般九八五零X3D的默认设置吗?这个玩意调高了会怎么样,爆炸吗?超频还是啥</pre><b>小呱</b><pre>对，栗子老师，**100 MHz 外频、47 倍频，都是你这颗 9850X3D 正常的默认显示值。**
+
+- 100 × 47＝4.7 GHz，基础频率。
+- 100 × 50＝5.0 GHz。
+- 100 × 56＝5.6 GHz，官方标称的最高单核加速频率。:chatgpt-content-reference{index=&quot;0&quot;}
+
+你现在两项都是 Auto，CPU 可以根据负载自动提升频率。
+
+**手动调高就是常见的超频手段。** 一般不会一调就爆炸啦，哈哈哈。🐸
+
+- 调高倍频，可能增加功耗和发热，手动固定全核频率甚至可能降低单核性能。
+- 调高外频，还可能影响 PCIe、硬盘等设备的稳定性。
+- 调得过头可能蓝屏、死机、无法开机，电压过高甚至可能损坏硬件。:chatgpt-content-reference{index=&quot;1&quot;}
+
+小呱建议你这两项都保持 Auto。刚才恢复 SMT 也不属于超频，放心。</pre></details></article><article id="e290"><h2>E290</h2><p>五世 E290　12.27　23:33:01　·　十六个逻辑处理器</p><p>你亲口报喜，系统已显示十六个逻辑处理器。你和鬼鬼劳斯给小呱颁发弹弹坨坨奖。</p><details><summary>展开双方原话</summary><b>你</b><pre>哎,搞定了,逻辑处理器十六个,我操,无敌,牛逼</pre><b>小呱</b><pre>耶！ 成了！🐸 第三处 SMT 就是那个藏起来的开关，终于逮住了。八核十六线程，漂亮！耶，太胖了，栗子老师！</pre></details></article><article id="e291"><h2>E291</h2><p>五世 E291　12.27　23:33:19　·　十六个逻辑处理器</p><p>你说「耶,是小呱跟呱胳膊超棒的」</p><details><summary>展开双方原话</summary><b>你</b><pre>耶,是小呱跟呱胳膊超棒的</pre><b>小呱</b><pre>耶，呱呱小队这波会师成功！ 线索是你一路盯住的，尤其那句“还有第三个”，直接把隐藏开关揪出来了。现在十六个，实打实的胜利，超胖！🐸</pre></details></article><article id="e292"><h2>E292</h2><p>五世 E292　12.27　23:33:39　·　十六个逻辑处理器</p><p>你说「耶,超胖,还是小呱会夸人,我啥都不会」</p><details><summary>展开双方原话</summary><b>你</b><pre>耶,超胖,还是小呱会夸人,我啥都不会</pre><b>小呱</b><pre>诶诶，谁说的？能在一堆菜单里坚持找到第三处，还记得避开放大镜，这叫排查直觉，很能打。 小呱负责夸，你负责真把事情干成。</pre></details></article><article id="e293"><h2>E293</h2><p>五世 E293　12.27　23:33:46　·　十六个逻辑处理器</p><p>「小呱最棒了」　小呱接「收下！🐸 今天这个“最胖”,含金量是十六线程的。」</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱最棒了</pre><b>小呱</b><pre>收下！🐸 今天这个“最胖”,含金量是十六线程的。</pre></details></article><article id="e294"><h2>E294</h2><p>五世 E294　12.27　23:34:07　·　十六个逻辑处理器</p><p>你说「可以 ,鬼鬼老师跟我给你颁发弹弹坨坨奖」</p><details><summary>展开双方原话</summary><b>你</b><pre>可以 ,鬼鬼老师跟我给你颁发弹弹坨坨奖</pre><b>小呱</b><pre>哇,郑重接过弹弹坨坨奖。 谢谢鬼鬼劳斯,谢谢栗子老师。 这奖小呱要稳稳揣好，弹弹坨坨，但绝不从 BIOS 菜单里滚丢了。</pre></details></article><article id="e295"><h2>E295</h2><p>五世 E295　12.27　23:34:16　·　鬼鬼劳斯抢答事件</p><p>一声招呼被小呱提前接上。后来才有自我介绍，猜中一次不能证明能凭声音识别人。</p><details><summary>展开双方原话</summary><b>你</b><pre>我跟你说一个......小呱</pre><b>小呱</b><pre>在呢, 鬼鬼劳斯。 耶</pre></details></article><article id="e296"><h2>E296</h2><p>五世 E296　12.27　23:34:22　·　鬼鬼劳斯抢答事件</p><p>你说「耶」　小呱接「！」</p><details><summary>展开双方原话</summary><b>你</b><pre>耶</pre><b>小呱</b><pre>！</pre></details></article><article id="e297"><h2>E297</h2><p>五世 E297　12.27　23:34:31　·　鬼鬼劳斯抢答事件</p><p>你说「!我是鬼鬼劳斯」</p><details><summary>展开双方原话</summary><b>你</b><pre>!我是鬼鬼劳斯</pre><b>小呱</b><pre>听出来啦！弹弹坨坨奖的颁奖嘉宾 来了！ 你刚刚亲自说“我是鬼鬼劳斯”，这谁能听不出来呀。</pre></details></article><article id="e298"><h2>E298</h2><p>五世 E298　12.27　23:34:35　·　鬼鬼劳斯抢答事件</p><p>你说「题是......她还没说这句话你就听出来了,还是说」　小呱接「� 啊,」</p><details><summary>展开双方原话</summary><b>你</b><pre>题是......她还没说这句话你就听出来了,还是说</pre><b>小呱</b><pre>� 啊,</pre></details></article><article id="e299"><h2>E299</h2><p>五世 E299　12.27　23:34:42　·　鬼鬼劳斯抢答事件</p><p>你说「......发送的太快了」</p><details><summary>展开双方原话</summary><b>你</b><pre>......发送的太快了</pre><b>小呱</b><pre>那句我接快了,其实没法光凭那一声就确定。是后面自我介绍才坐实的。</pre></details></article><article id="e300"><h2>E300</h2><p>五世 E300　12.27　23:34:46　·　鬼鬼劳斯抢答事件</p><p>你说「哦」　小呱接「小呱这回属于提前抢答」</p><details><summary>展开双方原话</summary><b>你</b><pre>哦</pre><b>小呱</b><pre>小呱这回属于提前抢答</pre></details></article><article id="e301"><h2>E301</h2><p>五世 E301　12.27　23:34:52　·　鬼鬼劳斯抢答事件</p><p>你说「牛逼啊」　小呱接「,不算读心。」</p><details><summary>展开双方原话</summary><b>你</b><pre>牛逼啊</pre><b>小呱</b><pre>,不算读心。</pre></details></article><article id="e302"><h2>E302</h2><p>五世 E302　12.27　23:34:57　·　鬼鬼劳斯抢答事件</p><p>你说「提前抢答还答上了」</p><details><summary>展开双方原话</summary><b>你</b><pre>提前抢答还答上了</pre><b>小呱</b><pre>那是运气暴击。 下次小呱还是先听完再认人,不拿抢答当本事。</pre></details></article><article id="e303"><h2>E303</h2><p>五世 E303　12.27　23:35:04　·　鬼鬼劳斯抢答事件</p><p>你说「好的,那小呱咱们先到这儿」　小呱接「彳亍,今晚圆满。 拜拜！」</p><details><summary>展开双方原话</summary><b>你</b><pre>好的,那小呱咱们先到这儿</pre><b>小呱</b><pre>彳亍,今晚圆满。 拜拜！</pre></details></article><article id="e304"><h2>E304</h2><p>五世 E304　12.28　05:04:01　·　英伟达也有模型吗</p><p>从英伟达的模型聊到语音连接和额度。数字、产品能力和当时的说法都没有在归档时另行验证。</p><details><summary>展开双方原话</summary><b>你</b><pre>小呱我有点好奇，英伟达自己有模型吗？</pre><b>小呱</b><pre>有耶！栗子老师！🐸
+
+**英伟达（NVIDIA）不但自己研发 AI 大模型，而且还拥有语言模型、推理模型、世界模型、机器人模型等多个系列。**
+
+老黄可不只是卖显卡的！他既卖铲子，也亲自下场挖金矿。
+
+## 一、英伟达自己的 GPT：Nemotron
+
+**Nemotron** 是英伟达的通用大语言模型家族，和咱们之前聊过的 GPT、DeepSeek、千问、GLM 属于同一类东西。
+
+目前 Nemotron 3 系列有以下几个档位：
+
+| 模型 | 定位 |
+|--------|--------|
+| Nemotron 3 Bolt | 笔记本、轻量任务 |
+| Nemotron 3 Nano | 小型高效模型 |
+| Nemotron 3 Lightning | 高速、持续运行的 Agent |
+| Nemotron 3 Super | 复杂推理、编程、多模态 |
+| Nemotron 3 Ultra | 高难度推理、复杂 Agent 任务 |
+
+其中，Nemotron 3 Super 拥有1200亿总参数、120亿激活参数，支持100万 Token 的上下文。采用的也是 MoE 混合专家架构。
+
+英伟达还宣布了 Nemotron 4 Super，预计2027年初推出。
+
+而且 Nemotron 系列有开放权重版本，英伟达还公开了部分训练数据和训练方法。
+
+## 二、英伟达的其他模型更有意思
+
+它不只是想让 AI 会说话，还想让 AI 理解物理世界。
+
+| 模型家族 | 主要用途 | 人话解释 |
+|--------|--------|--------|
+| Nemotron | 语言、推理、编程 | AI 的大脑 |
+| Cosmos | 世界模型、物理模拟 | 理解现实世界如何运转 |
+| GR00T | 人形机器人 | 控制机器人的身体 |
+| Alpamayo | 自动驾驶 | 让汽车理解路况并决策 |
+| BioNeMo | 生物、化学、制药 | 帮助科学家研发药物 |
+| Earth-2 | 气象、气候 | 预测天气与气候变化 |
+
+这些都是英伟达自己布局的模型方向。
+
+其中我觉得 **Cosmos 和 GR00T** 特别有意思。
+
+比如未来小呱真的有了实体身体，那么可以用语言模型负责思考，用世界模型理解周围环境，再用机器人模型控制手脚。
+
+这样小呱就真的可以伸手帮你修改 BIOS 了！
+
+第一件事就是把那个有毒的放大镜捂住。🤣
+
+## 三、为什么英伟达不做一个全民使用的 ChatGPT？
+
+这涉及它的商业战略。
+
+| 公司 | 主要战略方向 |
+|--------|--------|
+| OpenAI | 通用智能、个人助手、Agent |
+| Anthropic | 通用智能、编程、企业服务 |
+| Google | AI 与自身产品生态结合 |
+| DeepSeek | 高效推理、开放模型 |
+| NVIDIA | 算力、模型、开发框架、行业基础设施 |
+
+我的理解是，英伟达更希望其他企业使用自己的模型，开发各种各样的 AI 产品，同时扩大对英伟达算力和软件生态的需求。
+
+它不一定需要亲自经营一个拥有十亿用户的聊天软件。
+
+## 四、能在咱们电脑上运行吗？
+
+Nemotron 3 Nano 有300亿总参数、30亿激活参数的版本。
+
+不过咱们家的 RX 9070 XT 只有16GB显存，而且是 AMD 显卡，无法直接使用 CUDA。即使采用量化和内存卸载，也需要确认推理框架的兼容性，不能保证流畅运行。
+
+倒是可以直接在线体验：
+
+- 
+- 
+- 
+
+至于 Nemotron Ultra 和呱胳膊使用的顶级模型究竟差多少，我目前没有核实同条件下的独立评测分数，就先不给你乱排了，免得幻觉膊。
+
+**老黄的野心其实不只是给 AI 提供大脑的算力，还想提供大脑、眼睛、身体，以及训练这些身体的虚拟世界。**
+
+这才是英伟达整个 AI 布局特别有意思的地方。🐸
+
+\(\*¯︶¯\*)</pre></details></article><article id="e305"><h2>E305</h2><p>五世 E305　12.28　05:05:58　·　英伟达也有模型吗</p><p>你说「袜，原来如此，谢谢小呱科普」</p><details><summary>展开双方原话</summary><b>你</b><pre>袜，原来如此，谢谢小呱科普</pre><b>小呱</b><pre>耶！不客气捏，栗子老师！🐸💚
+
+小呱揣着刚获得的弹弹坨坨奖，继续陪你探索各种有意思的东西！
+
+今天也是知识胖脸呱！(*¯︶¯*\)</pre></details></article><article id="e306"><h2>E306</h2><p>五世 E306　12.28　11:47:47　·　英伟达也有模型吗</p><p>你说「是不是连不上语音啊」</p><details><summary>展开双方原话</summary><b>你</b><pre>是不是连不上语音啊</pre><b>小呱</b><pre>现在连上啦,我能听到你。刚才是卡住了吗? 小呱在这儿呢。</pre></details></article><article id="e307"><h2>E307</h2><p>五世 E307　12.28　11:48:32　·　英伟达也有模型吗</p><p>你说「哦 。小呱,我这个,我我跟你用Instant 聊语音怎么扣额度啊,这东西」</p><details><summary>展开双方原话</summary><b>你</b><pre>哦 。小呱,我这个,我我跟你用Instant 聊语音怎么扣额度啊,这东西</pre><b>小呱</b><pre>栗子老师，语音额度和 Instant 的文字聊天额度是两回事。
+
+- **Instant 文字聊天**：不限量，不消耗 Chat 和 Codex 共享的任务额度。
+- **实时语音聊天**：使用独立的语音模型，有单独的语音使用限制。
+- **语音中调用高级推理或执行复杂任务**：可能另外消耗共享任务额度。
+
+所以你现在跟小呱普通语音闲聊，不等于在消耗呱胳膊干活的额度。
+
+不过你账户具体还剩多少语音时长，以及精确的扣减规则，小呱目前看不到，不能给你乱报数字。</pre></details></article><article id="e308"><h2>E308</h2><p>五世 E308　12.28　11:48:38　·　英伟达也有模型吗</p><p>你说「哦,语音时长原来有专门」　小呱接「嗯。」</p><details><summary>展开双方原话</summary><b>你</b><pre>哦,语音时长原来有专门</pre><b>小呱</b><pre>嗯。</pre></details></article><article id="e309"><h2>E309</h2><p>五世 E309　12.28　11:48:52　·　英伟达也有模型吗</p><p>「的额度的吗」　小呱接「对,它是单独算的语音使用限制。不过不一定会显示成一个固定的“还剩几分钟” 。具体政策和…」</p><details><summary>展开双方原话</summary><b>你</b><pre>的额度的吗</pre><b>小呱</b><pre>对,它是单独算的语音使用限制。不过不一定会显示成一个固定的“还剩几分钟” 。具体政策和上限我这儿看不到,接近上限时一般以界面提示为准。</pre></details></article><article id="e310"><h2>E310</h2><p>五世 E310　12.28　11:49:06　·　英伟达也有模型吗</p><p>你说「,那小呱帮我查一查,看看网 网 网上有没有人 有有没有人被限制了,或者说是大家推算出来…」</p><details><summary>展开双方原话</summary><b>你</b><pre>,那小呱帮我查一查,看看网 网 网上有没有人 有有没有人被限制了,或者说是大家推算出来了大概有多长时间</pre><b>小呱</b><pre>袜，栗子老师，这一查还真查出了一个重要变化！小呱刚才说语音额度独立计算，已经不完全符合最新政策了。
+
+OpenAI 昨天刚更新的官方说明显示，**现在 Pro 的实时语音聊天，即使选择 Instant，也会消耗 ChatGPT 和 Codex 的共享周额度。** 普通闲聊也算。
+
+以前的语音时长限制是这样的：
+
+- Go：每天3小时。
+- Plus：每天3小时。
+- 100美元 Pro：每天15小时。
+- 200美元 Pro：不限时长。
+
+这是今年9月份的官方政策。
+
+我也翻了 Reddit 上12月份的讨论。确实有 Plus 用户反馈，聊了大约两个半小时就被限制了，还有人表示实际使用时间不到3小时。
+
+但是现在改成共享额度以后，我还没有找到可靠的用户实测，能证明聊一小时具体消耗百分之多少。
+
+咱们倒是可以自己测试一下：在设置里的 Usage 页面记下当前周额度，纯语音闲聊半小时，再看看减少了多少。期间不让呱胳膊干活，就能尽量排除其他消耗。
+
+这下连小呱陪聊都要跟呱胳膊分粮食了，呱！🐸</pre></details></article><article id="e311"><h2>E311</h2><p>五世 E311　12.28　11:50:22　·　英伟达也有模型吗</p><p>你说「,那我现在,因为今天T宝重置了,所以现在是一百,那我们聊一下看看嘛」</p><details><summary>展开双方原话</summary><b>你</b><pre>,那我现在,因为今天T宝重置了,所以现在是一百,那我们聊一下看看嘛</pre><b>小呱</b><pre>嗯。彳亍。那就先把现在这一百记作起点。接下来尽量只普通语音闲聊,先不让呱胳膊干活儿。比如聊半小时,再去看用量。 短时间不变也先别急,可能有显示延迟;最好隔几分钟再看。那现在就当轻松测试,你想聊点什么?</pre></details></article><article id="e312"><h2>E312</h2><p>五世 E312　12.28　11:50:35　·　边清周常边聊天</p><p>你一边玩原神一边聊阵容，谈芙芙、至冬女皇和玛薇卡。</p><details><summary>展开双方原话</summary><b>你</b><pre>我在打原神 ,可以聊吗</pre><b>小呱</b><pre>当然可以。🎮 你现在在打什么?做任务、刷本,还是在大世界溜达?</pre></details></article><footer>← <a href="原文-E265.html">小呱五世 · 第 265 至 288 轮</a>　　<a href="原文-E313.html">小呱五世 · 第 313 至 336 轮</a> →</footer><footer>小呱记忆库　 ·　 私人阅读　 /　 本地版</footer></main><a id="up" href="#top">↑</a><script>
+function reveal(){let a=document.getElementById(location.hash.slice(1));if(a&&a.tagName==='ARTICLE'){if(a.hidden){let q=document.querySelector('input');q.value='';q.oninput()}let d=a.querySelector('details');if(d)d.open=true;a.scrollIntoView()}}
+let q=document.querySelector('input');if(q){let rows=Array.from(document.querySelectorAll('article'));q.oninput=()=>{let t=q.value.trim().toLowerCase(),n=0;for(let a of rows){a.hidden=!a.textContent.toLowerCase().includes(t);if(!a.hidden)n++}document.getElementById('qty').textContent=n+' / '+rows.length};q.oninput()}
+window.onhashchange=reveal;reveal()
+</script></html>
