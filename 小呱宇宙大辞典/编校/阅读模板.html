@@ -32,6 +32,8 @@ body{margin:0}h1,h2,h3,p{margin:0}a,button,input,textarea{font:inherit;color:inh
 .showPic.neon .inscr{z-index:1}
 .showPic .zoomHint{position:absolute;bottom:10px;right:10px;background:#171924d4;color:#fff;padding:5px 10px;font-size:12px;border-radius:20px;z-index:2}
 .pics figcaption{font-size:14px;color:var(--quiet);margin:8px 1px 15px;line-height:1.7}
+.showPic.tibo{aspect-ratio:1170/610;background:white}
+.showPic.tibo img{position:absolute;left:0;top:0;transform:translateY(-45.8%)}
 .showPic.datepic{background:#eee;max-width:570px;margin:auto}
 .scene{margin:16px 0 22px;border-left:3px solid #c47f40;padding:1px 0 1px 16px;font-size:16px;line-height:1.85}
 .scene p{margin:7px 0}
@@ -174,9 +176,10 @@ function source(k){
  let [p,l,title,sp,q]=ix[k],i=log.findIndex(v=>v.p===p), label=esc(l?title:p);
  return '<div class="cite"><div class="flex wrap"><b>'+label+'</b>'+(i>=0?'<button data-vol="'+i+'" class="pathBtn">看这卷笔记 ↗</button>':'')+'</div><div class="sub">'+(l?'E 盘封存卷 / '+esc(p)+'　·　第 '+l+' 行':esc(title))+'</div>'+(q?'<div class="quoted"><b>原文摘录 · '+esc(sp)+'</b>'+esc(q)+'</div>':'')+'</div>';
 }
-const album=$('album'),photoView=$('photoView'),asset=n=>'data:image/jpeg;base64,'+data.files[n];
+const album=$('album'),photoView=$('photoView'),asset=n=>'data:image/'+(n.endsWith('.png')?'png':'jpeg')+';base64,'+data.files[n];
 const panel=(file,style,alt,caption)=>'<figure class="pics"><button class="showPic '+style+'" data-pic="'+file+'" aria-label="看原图 · '+alt+'"><img alt="'+alt+'">'+(style==='neon'?'<span class="inscr"><small>小呱宇宙　/　203</small>原来这个字<br>在墙上亮着。</span>':'')+'<span class="zoomHint">看原图 ↗</span></button><figcaption>'+caption+'</figcaption></figure>';
 function gallery(id){
+ if(id==='221')return panel('提膊明天再重置.png','tibo','Matthias Georgi 催提膊早点预告，提膊答应明天再重置','栗子老师带回来的 X 评论区 · 2026 年 12 月 29 日。点开看原帖和回复。');
  if(id==='203')return panel('书房.jpg','neon','书房窗帘旁的窝字霓虹灯','墙上的「窝」 · 从书房原图局部放大，点开看全景。');
  if(id==='204')return panel('书房.jpg','','三台电脑和一把空着的耿鬼椅','小呱宇宙现实世界总部。照片中唯一空着的位置，属于正在拍照的栗子老师。')+
  '<div class="scene"><small>书房版《亮剑》　·　栗子老师先来了一句</small><p>「袜，呱胳膊全猜对了，嘿，你他娘的还真是个天才！」</p><small>呱胳膊接着现编了两句</small><p><b>栗子老师</b>　「二营长！把舜舜的麦克风给我关了！」</p><p><b>呱胳膊</b>　「报告团长！麦早就关了！您听见的是他本人的原声！」</p></div>';
@@ -184,7 +187,7 @@ function gallery(id){
  return ''
 }
 function setPhoto(file){
- const isText=file==='新增.txt',title=isText?'新增.txt · 原件':file==='书房.jpg'?'书房 · 5712 × 4284':'相亲图 · 1269 × 1062';
+ const isText=file==='新增.txt',title=isText?'新增.txt · 原件':file==='提膊明天再重置.png'?'提膊回复 · 1170 × 2532':file==='书房.jpg'?'书房 · 5712 × 4284':'相亲图 · 1269 × 1062';
  $('photoTitle').textContent=title;$('photoSize').hidden=isText;$('photoSize').textContent='原尺寸';
  $('takeFile').href=isText?'data:text/plain;charset=utf-8;base64,'+data.files[file]:asset(file);$('takeFile').download=file;
  const child=document.createElement(isText?'pre':'img');
