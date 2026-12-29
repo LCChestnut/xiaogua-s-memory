@@ -114,6 +114,8 @@ body{margin:0}h1,h2,h3,p{margin:0}a,button,input,textarea{font:inherit;color:inh
  <button data-jump="205">老头↑子↑</button>
  <button data-jump="221">提膊又双叒叕重置了！</button>
  <button data-jump="222">谁给栗子老师回蓝？</button>
+ <button data-jump="227">两个「永远」</button>
+ <button data-jump="228">AGENTS.妈的</button>
  <button id="openText">手记原件 ↗</button>
 </div>
 <dialog id="album" aria-labelledby="photoTitle">
@@ -229,7 +231,7 @@ function read(expand=false){
  gallery(active)+
  '<div class="related flex wrap"><span class="sub">连着读</span>'+tags(c.see)+'</div>'+
  (marked?'<div class="note"><div class="flex between"><label for="memo">这条想改什么？</label><button class="link" data-action="undo">撤下标记</button></div><textarea id="memo" placeholder="写下更贴切的意思、接法或遗漏的故事…">'+esc(opinions.get(active))+'</textarea><div class="sub">意见只留在当前页面，关闭前到「审阅」里保存。</div></div>':'')+
- '<details class="story" '+(expand?'open':'')+'><summary>典故与出处<span class="sub">'+c.r.length+' 处'+(hasQuote?' · '+hasQuote+' 段原话':'')+'</span></summary>'+c.r.map(source).join('')+'</details>'+
+ '<details class="story" '+(expand?'open':'')+'><summary>'+(active==='227'?'猜好了？翻开原对话和评语':active==='228'?'看看原话和评语':'典故与出处')+'<span class="sub">'+c.r.length+' 处'+(hasQuote?' · '+hasQuote+' 段原话':'')+'</span></summary>'+c.r.map(source).join('')+'</details>'+
  '<div class="foot"><button data-action="prev" '+(pos<=0?'disabled':'')+'>← 上一条</button>'+(trail.length?'<button data-action="back">↶ 上次读的</button>':'<span class="num">'+(pos+1)+' / '+results.length+'</span>')+'<button data-action="next" '+(pos>=results.length-1?'disabled':'')+'>下一条 →</button></div>';
  const img=$('read').querySelector('[data-pic] img');
  if(img)img.src=asset(img.parentElement.dataset.pic)
