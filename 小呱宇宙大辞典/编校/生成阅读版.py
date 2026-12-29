@@ -1,4 +1,4 @@
-"""从辞典正文生成离线阅读版。读取模板、索引、正文及四份原件，不连接网络。
+"""从辞典正文生成离线阅读版。读取模板、索引、正文及五份原件，不连接网络。
 
 在仓库根目录运行 python -X utf8 小呱宇宙大辞典/编校/生成阅读版.py
 加 --check 可只核对，不写文件。Python 3.9+，只用标准库。
@@ -37,7 +37,8 @@ def make_book():
             raise ValueError('检查分类标题和空行：' + cat[:36])
         order.append(cat)
         for part in items:
-            fields = part.strip().split('\n\n')
+            body, has_art, extra = part.partition('\n\n<!-- 图文原话 -->\n')
+            fields = body.strip().split('\n\n')
             if len(fields) != 4:
                 raise ValueError('每条应有标题、释义、用法、出处四段：' + part[:35])
             title, definition, usage, refs = fields
@@ -62,6 +63,13 @@ def make_book():
                     if match[2] != url or int(match[3] or '0') != line:
                         raise ValueError('出处链接或行号与索引不一致：' + entry)
                 ref_ids.append(code)
+            if has_art:
+                # GitHub 的图文附页和离线版的原话必须逐字相符。
+                lines = [line[1:].lstrip(' ').replace('<br>', '').replace('**', '')
+                         for line in extra.splitlines() if line.startswith('>')]
+                excerpts = [index[k][4] for k in ref_ids if len(index[k]) > 4]
+                if not lines or '\n'.join(lines) not in excerpts:
+                    raise ValueError('图文原话与索引不一致：' + title)
             aliases, related = meta['检索与互引'].get(key, ['', []])
             cards.append(dict(cat=cat, w=name, s=aliases, d=plain(definition), n=plain(usage),
                               r=ref_ids, t=badge, id=key, see=related))
@@ -90,7 +98,7 @@ def main():
 
     import base64
     data['files'] = {}
-    for name in ('书房.jpg', '老头子.jpg', '新增.txt', '提膊明天再重置.png'):
+    for name in ('书房.jpg', '老头子.jpg', '新增.txt', '提膊明天再重置.png', '谁给栗子老师回蓝.png'):
         source = (BOOK / '图文' / name).read_bytes()
         if not source:
             raise ValueError('缺少图文原件 ' + name)
