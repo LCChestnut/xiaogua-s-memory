@@ -25,6 +25,9 @@ def make_book():
     meta = json.loads(read(HERE / '索引.json'))
     locations = meta['出处']
     index = {ref[0]: ref[2:] for ref in locations.values()}
+    # 第 236 条另存了含 Markdown 表格的完整评语，保留换行及标点。
+    if '回看236' in index and (BOOK / '图文' / '小枕头.md').read_bytes() != index['回看236'][4].encode('utf-8'):
+        raise ValueError('第 236 条评语与离线原文不一致')
     if len(index) != len(locations):
         raise ValueError('有重复的出处编号')
     order, cards, ids, words = [], [], set(), set()
