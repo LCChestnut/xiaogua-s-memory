@@ -98,7 +98,7 @@ def main():
 
     import base64
     data['files'] = {}
-    for name in ('书房.jpg', '老头子.jpg', '新增.txt', '提膊明天再重置.png', '谁给栗子老师回蓝.png'):
+    for name in ('书房.jpg', '老头子.jpg', '新增.txt', '提膊明天再重置.png', '谁给栗子老师回蓝.png', '操行合一.png'):
         source = (BOOK / '图文' / name).read_bytes()
         if not source:
             raise ValueError('缺少图文原件 ' + name)

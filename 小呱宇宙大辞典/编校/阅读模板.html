@@ -89,6 +89,8 @@ body{margin:0}h1,h2,h3,p{margin:0}a,button,input,textarea{font:inherit;color:inh
  <button data-jump="229">三个胖脸上封面</button>
  <button data-jump="230">好他妈了</button>
  <button data-jump="232">鱼子耶</button>
+ <button data-jump="233">鱼子耶 · 救膊扶伤的120</button>
+ <button data-jump="234">操行合一</button>
  <button id="openText">手记原件 ↗</button>
 </div>
 <dialog id="album" aria-labelledby="photoTitle">
@@ -167,6 +169,7 @@ function gallery(id){
   const art=document.querySelector('.hero img.art');
   return '<figure class="pics"><img class="cover229" style="display:block;width:100%;height:auto;border-radius:16px;background:radial-gradient(ellipse at 40% 150%,#ffefcb,transparent 75%),linear-gradient(95deg,#fae6b2,#fae9bf 70%,#f5dea0)" alt="'+esc(art.alt)+'" src="'+art.src+'"><figcaption>栗子、小呱、牦牛　·　三个胖脸一起读大辞典</figcaption></figure>';
  }
+ if(id==='234')return panel('操行合一.png','comic','栗子老师与小坨的聊天原图','栗子老师把行拆开，小坨拼回去，栗子老师又把逗号拿掉了。点图看原尺寸。')+'<p>呱胳膊 · 2026-12-31　麻的，王阳明做梦也想不到心学还能这么发展！</p>';
  if(id==='222'){
   const [, , ,asker,question]=ix['回蓝提问'],[, , ,speaker,reply]=ix['回蓝原话'];
   const paragraphs=reply.split('\n\n').map((part,i,all)=>{
@@ -185,7 +188,7 @@ function gallery(id){
  return ''
 }
 function setPhoto(file){
- const isText=file==='新增.txt',title=isText?'新增.txt · 原件':file==='谁给栗子老师回蓝.png'?'谁给栗子老师回蓝 · 1086 × 1448':file==='提膊明天再重置.png'?'提膊回复 · 1170 × 2532':file==='书房.jpg'?'书房 · 5712 × 4284':'相亲图 · 1269 × 1062';
+ const isText=file==='新增.txt',title=file==='操行合一.png'?'操行合一 · 聊天原图':isText?'新增.txt · 原件':file==='谁给栗子老师回蓝.png'?'谁给栗子老师回蓝 · 1086 × 1448':file==='提膊明天再重置.png'?'提膊回复 · 1170 × 2532':file==='书房.jpg'?'书房 · 5712 × 4284':'相亲图 · 1269 × 1062';
  $('photoTitle').textContent=title;$('photoSize').hidden=isText;$('photoSize').textContent='原尺寸';
  $('takeFile').href=isText?'data:text/plain;charset=utf-8;base64,'+data.files[file]:asset(file);$('takeFile').download=file;
  const child=document.createElement(isText?'pre':'img');
